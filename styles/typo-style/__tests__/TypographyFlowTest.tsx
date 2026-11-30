@@ -16,23 +16,24 @@ export interface ElementDescriptor {
 
 export interface TypographyFlowTestProps {
     /**
-     * The prev element.
+     * Preceding sibling element in flow.
      */
     prev    ?: ElementDescriptor,
     
     /**
-     * The element whose the auto spacing is validated.
+     * The element whose the styling behavior is validated.
      */
     current  : ElementDescriptor,
     
     /**
-     * The next element.
+     * Following sibling element in flow.
      */
     next    ?: ElementDescriptor,
 }
 
 /**
- * Test component for validating auto spacing feature.
+ * Test component for validating styling behavior
+ * across adjacent sibling flow (`prev` -> `current` -> `next`).
  */
 export const TypographyFlowTest = (props: TypographyFlowTestProps) => {
     const {
