@@ -15,10 +15,10 @@ import {
     toElementDescriptor,
 } from './utilities.js'
 import {
-    getExpectedTopMargin,
-    getExpectedBottomMargin,
-    getExpectedLeftMargin,
-    getExpectedRightMargin,
+    resolveExpectedTopMargin,
+    resolveExpectedBottomMargin,
+    resolveExpectedLeftMargin,
+    resolveExpectedRightMargin,
 } from './expected-margins.js'
 
 
@@ -159,8 +159,8 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
         axis           : 'block',
         targets        : blockTargets,
         neighbors      : unrecognizedElements,
-        getStartMargin : getExpectedTopMargin,
-        getEndMargin   : getExpectedBottomMargin,
+        getStartMargin : resolveExpectedTopMargin,
+        getEndMargin   : resolveExpectedBottomMargin,
         startMarginKey : 'top',
         endMarginKey   : 'bottom',
         startLabel     : 'block-start',
@@ -170,8 +170,8 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
         axis           : 'inline',
         targets        : inlineTargets,
         neighbors      : unrecognizedElements,
-        getStartMargin : getExpectedLeftMargin,
-        getEndMargin   : getExpectedRightMargin,
+        getStartMargin : resolveExpectedLeftMargin,
+        getEndMargin   : resolveExpectedRightMargin,
         startMarginKey : 'left',
         endMarginKey   : 'right',
         startLabel     : 'inline-start',

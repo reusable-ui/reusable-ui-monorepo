@@ -124,7 +124,7 @@ export const expectedMarginRight = expectedMarginLeft;
  * Resolves the expected top margin for `current` following `prev` in block flow,
  * accounting for heading/subheading adjacency suppression (`0px`).
  */
-export const getExpectedTopMargin = (current: TestTarget, prev: TestTarget): number => {
+export const resolveExpectedTopMargin    = (current: TestTarget, prev: TestTarget): number => {
     if (isHeadingOrDisplay(current) && isHeadingOrDisplay(prev)) return 0;
     
     
@@ -137,7 +137,7 @@ export const getExpectedTopMargin = (current: TestTarget, prev: TestTarget): num
  * Resolves the expected bottom margin for `current` preceding `next` in block flow,
  * accounting for heading/subheading adjacency suppression (`0px`).
  */
-export const getExpectedBottomMargin = (current: TestTarget, next: TestTarget): number => {
+export const resolveExpectedBottomMargin = (current: TestTarget, next: TestTarget): number => {
     if (isHeadingOrDisplay(current) && isHeadingOrDisplay(next)) return 0;
     
     
@@ -150,7 +150,7 @@ export const getExpectedBottomMargin = (current: TestTarget, next: TestTarget): 
  * Resolves the expected left margin for `current` following `prev` in inline flow,
  * returning `0` when either target is an inline formatting element or `.vr`.
  */
-export const getExpectedLeftMargin = (current: TestTarget, prev: TestTarget): number => {
+export const resolveExpectedLeftMargin   = (current: TestTarget, prev: TestTarget): number => {
     if (isInlineFormatting(current) || isInlineFormatting(prev) || isVerticalSeparator(current) || isVerticalSeparator(prev)) return 0;
     
     
@@ -163,7 +163,7 @@ export const getExpectedLeftMargin = (current: TestTarget, prev: TestTarget): nu
  * Resolves the expected right margin for `current` preceding `next` in inline flow,
  * returning `0` when either target is an inline formatting element or `.vr`.
  */
-export const getExpectedRightMargin = (current: TestTarget, next: TestTarget): number => {
+export const resolveExpectedRightMargin  = (current: TestTarget, next: TestTarget): number => {
     if (isInlineFormatting(current) || isInlineFormatting(next) || isVerticalSeparator(current) || isVerticalSeparator(next)) return 0;
     
     
