@@ -179,7 +179,7 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
 
 
 
-test.describe('usingAutoSpacing', () => {
+test.describe('auto spacing validation', () => {
     for (const { title, elements: props, expectedMargin } of autoSpacingTestCases) {
         test(title, async ({ mount }) => {
             const component = await mount(<TypographyFlowTest {...props} />);
