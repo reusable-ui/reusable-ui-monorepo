@@ -70,17 +70,17 @@ export default [
         
         
         // Subscript and superscript:
-        ...rule(['sub', 'sup', '.sub', '.sup'], { // Subscript and superscript
+        ...rule(['sub', 'sup', '.sub', '.sup'], {       // Subscript and superscript
             // Typos:
-            fontSize       : '0.75em',            // Reduces font size for subscript and superscript.
+            fontSize       : typoConfigVars.fontSizeSm, // Reduces font size for subscript and superscript.
         }),
-        ...rule(['sub', '.sub'], {                // Subscript
+        ...rule(['sub', '.sub'], {                      // Subscript
             // Typos:
-            verticalAlign  : 'sub',               // Adjusts vertical alignment for subscript.
+            verticalAlign  : 'sub',                     // Adjusts vertical alignment for subscript.
         }),
-        ...rule(['sup', '.sup'], {                // Superscript
+        ...rule(['sup', '.sup'], {                      // Superscript
             // Typos:
-            verticalAlign  : 'super',             // Adjusts vertical alignment for superscript.
+            verticalAlign  : 'super',                   // Adjusts vertical alignment for superscript.
         }),
     }),
 ];
