@@ -106,7 +106,7 @@ export const expectedMarginLeft = {
     'sup'           : 0    * BASE_REM_PX, // No inline auto-spacing.
     
     // Separators:
-    '.vr'           : 0    * BASE_REM_PX, // No inline auto-spacing.
+    'vr'            : 0    * BASE_REM_PX, // No inline auto-spacing.
 };
 
 /**
