@@ -49,6 +49,5 @@ export const expectedFontSize: Record<string, number | undefined> = {
  * falling back to `16px` (`1rem`) when no specific scale override applies.
  */
 export const resolveExpectedFontSize = (current: TestTarget): number => {
-    const key = semanticOf(current);
-    return expectedFontSize[key] ?? expectedFontSize[current] ?? BASE_REM_PX;
+    return expectedFontSize[semanticOf(current)] ?? BASE_REM_PX;
 };
