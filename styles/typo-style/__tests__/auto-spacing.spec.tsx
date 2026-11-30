@@ -52,10 +52,10 @@ interface AutoSpacingTestCase {
 
 
 
-type SpacingAxis = 'block' | 'inline';
+type FlowAxis = 'block' | 'inline';
 
 interface AxisTestConfig {
-    axis           : SpacingAxis;
+    axis           : FlowAxis;
     targets        : readonly TestTarget[];
     neighbors      : readonly TestTarget[];
     getStartMargin : (current: TestTarget, prev: TestTarget) => number;
