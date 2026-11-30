@@ -1,26 +1,6 @@
-import React, { useLayoutEffect } from 'react'
+import React from 'react'
 import { HydrateStyles } from '@cssfn/cssfn-react'
-import {
-    mountMany,
-    
-    mountTypographyStyle,
-    mountInlineFormattingStyle,
-    
-    mountParagraphStyle,
-    mountLeadStyle,
-    mountHeadingStyle,
-    mountDisplayStyle,
-    
-    mountBlockquoteStyle,
-    mountPlainListStyle,
-    
-    mountMarkStyle,
-    mountKbdStyle,
-    mountCodeStyle,
-    
-    mountHorzSeparatorStyle,
-    mountVertSeparatorStyle,
-} from '../dist/index.js'
+import { useMountTypographyStyles } from './useMountTypographyStyles.js'
 import {
     type ElementTarget,
     type TypographyClass,
@@ -63,35 +43,7 @@ export const AutoSpacingTest = (props: AutoSpacingTestProps) => {
     
     
     
-    useLayoutEffect(() => {
-        // Mounting multiple styles:
-        const mountedTypos = mountMany(
-            mountTypographyStyle,
-            mountInlineFormattingStyle,
-            
-            mountParagraphStyle,
-            mountLeadStyle,
-            mountHeadingStyle,
-            mountDisplayStyle,
-            
-            mountBlockquoteStyle,
-            mountPlainListStyle,
-            
-            mountMarkStyle,
-            mountKbdStyle,
-            mountCodeStyle,
-            
-            mountHorzSeparatorStyle,
-            mountVertSeparatorStyle,
-        );
-        
-        
-        
-        return () => {
-            // Unmounting:
-            mountedTypos.unmount();
-        };
-    }, []);
+    useMountTypographyStyles();
     
     
     
