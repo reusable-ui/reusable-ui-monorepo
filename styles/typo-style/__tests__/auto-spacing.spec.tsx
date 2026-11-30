@@ -13,11 +13,13 @@ import {
     zeroMargin,
     
     toElementDescriptor,
+} from './utilities.js'
+import {
     getExpectedTopMargin,
     getExpectedBottomMargin,
     getExpectedLeftMargin,
     getExpectedRightMargin,
-} from './utilities.js'
+} from './expected-margins.js'
 
 
 /**
