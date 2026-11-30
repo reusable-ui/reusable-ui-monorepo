@@ -14,14 +14,14 @@ export interface ElementDescriptor {
     text      ?: string
 }
 
-export interface AutoSpacingTestProps {
+export interface TypographyFlowTestProps {
     /**
      * The prev element.
      */
     prev    ?: ElementDescriptor,
     
     /**
-     * The element to validate.
+     * The element whose the auto spacing is validated.
      */
     current  : ElementDescriptor,
     
@@ -32,9 +32,9 @@ export interface AutoSpacingTestProps {
 }
 
 /**
- * Test component for auto spacing feature.
+ * Test component for validating auto spacing feature.
  */
-export const AutoSpacingTest = (props: AutoSpacingTestProps) => {
+export const TypographyFlowTest = (props: TypographyFlowTestProps) => {
     const {
         prev,
         current,
@@ -61,7 +61,7 @@ export const AutoSpacingTest = (props: AutoSpacingTestProps) => {
             </Prev>}
             
             <Current
-                data-testid="auto-spacing-test"
+                data-testid="typography-flow-test"
                 className={current.className}
             >
                 {(Current === 'hr') ? undefined : (current.text ?? 'Current element')}

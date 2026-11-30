@@ -1,6 +1,6 @@
 import React from 'react'
 import { test, expect } from '@playwright/experimental-ct-react';
-import { type AutoSpacingTestProps, AutoSpacingTest } from './AutoSpacingTest.js';
+import { type TypographyFlowTestProps, TypographyFlowTest } from './TypographyFlowTest.js';
 import {
     unrecognizedElements,
     
@@ -35,7 +35,7 @@ interface AutoSpacingTestCase {
     /**
      * Elements to test in flow order (`prev` -> `current` -> `next`).
      */
-    elements       : AutoSpacingTestProps,
+    elements       : TypographyFlowTestProps,
     
     
     
@@ -182,8 +182,8 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
 test.describe('usingAutoSpacing', () => {
     for (const { title, elements: props, expectedMargin } of autoSpacingTestCases) {
         test(title, async ({ mount }) => {
-            const component = await mount(<AutoSpacingTest {...props} />);
-            const box = component.getByTestId('auto-spacing-test');
+            const component = await mount(<TypographyFlowTest {...props} />);
+            const box = component.getByTestId('typography-flow-test');
             
             
             

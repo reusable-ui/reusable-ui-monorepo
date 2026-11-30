@@ -22,7 +22,7 @@ import {
     expectedMarginLeft,
     expectedMarginRight,
 } from './expected-margins.js'
-import { type ElementDescriptor } from './AutoSpacingTest.js';
+import { type ElementDescriptor } from './TypographyFlowTest.js';
 
 
 
