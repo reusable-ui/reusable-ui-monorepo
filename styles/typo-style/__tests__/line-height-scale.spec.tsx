@@ -41,7 +41,7 @@ interface LineHeightScalingTestCase {
     // Expected Outcomes:
     
     /**
-     * Expected computed `lineHeight` in pixels (`px`).
+     * Expected computed `lineHeight` in unit, scaled to current fontSize.
      */
     expectedLineHeight : number
 }
