@@ -57,7 +57,7 @@ type FlowAxis = 'block' | 'inline';
 interface AxisTestConfig {
     axis           : FlowAxis;
     targets        : readonly TestTarget[];
-    neighbors      : readonly TestTarget[];
+    foreigns       : readonly TestTarget[];
     getStartMargin : (current: TestTarget, prev: TestTarget) => number;
     getEndMargin   : (current: TestTarget, next: TestTarget) => number;
     startMarginKey : 'top' | 'left';
@@ -69,7 +69,7 @@ interface AxisTestConfig {
 const buildAdjacencyTestCases = (config: AxisTestConfig): AutoSpacingTestCase[] => {
     const {
         targets,
-        neighbors,
+        foreigns,
         getStartMargin,
         getEndMargin,
         startMarginKey,
@@ -123,7 +123,7 @@ const buildAdjacencyTestCases = (config: AxisTestConfig): AutoSpacingTestCase[] 
     );
     
     const unrecognizedCases = targets.flatMap((current): AutoSpacingTestCase[] =>
-        neighbors.map((other): AutoSpacingTestCase => ({
+        foreigns.map((other): AutoSpacingTestCase => ({
             title          : `${current} next to non-typography ${other} receives no spacing`,
             elements       : {
                 prev       : toElementDescriptor(other),
@@ -158,7 +158,7 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
     ...buildAdjacencyTestCases({
         axis           : 'block',
         targets        : blockTargets,
-        neighbors      : unrecognizedElements,
+        foreigns       : unrecognizedElements,
         getStartMargin : resolveExpectedTopMargin,
         getEndMargin   : resolveExpectedBottomMargin,
         startMarginKey : 'top',
@@ -169,7 +169,7 @@ const autoSpacingTestCases: AutoSpacingTestCase[] = [
     ...buildAdjacencyTestCases({
         axis           : 'inline',
         targets        : inlineTargets,
-        neighbors      : unrecognizedElements,
+        foreigns       : unrecognizedElements,
         getStartMargin : resolveExpectedLeftMargin,
         getEndMargin   : resolveExpectedRightMargin,
         startMarginKey : 'left',
