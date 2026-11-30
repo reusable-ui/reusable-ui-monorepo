@@ -1,6 +1,8 @@
 import {
+    blockHeadingElements,
     blockTypographyElements,
     inlineTypographyElements,
+    blockHeadingEquivalentClasses,
     blockTypographyEquivalentClasses,
     inlineTypographyEquivalentClasses,
     blockTypographyOnlyClasses,
@@ -35,6 +37,13 @@ export const inlineTargets = [
     ...inlineTypographyEquivalentClasses,
     ...inlineTypographyOnlyClasses,
 ] as const;
+
+export const headingTargets = [
+    ...blockHeadingElements,
+    ...blockHeadingEquivalentClasses,
+] as const;
+
+export const nonHeadingTargets = Array.from(new Set(standaloneTargets).difference(new Set(headingTargets)));
 
 export const zeroMargin = { top: 0, bottom: 0, left: 0, right: 0 } as const;
 
