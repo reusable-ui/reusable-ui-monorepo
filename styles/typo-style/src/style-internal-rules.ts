@@ -492,6 +492,11 @@ export const plainListRule = (options: PlainListRuleOptions): CssRule => {
     
     // Generate a list-like styling rule:
     return blockElementRule(options, {
+        // Resets:
+        padding : 0, // Resets default paddings (top, bottom, left, and right).
+        
+        
+        
         // Appearances:
         ...rule(['ul', '.ul'], {
             // Configs:
@@ -501,11 +506,6 @@ export const plainListRule = (options: PlainListRuleOptions): CssRule => {
             // Configs:
             ...usesCssProps(usesPrefixedProps(configVars, 'ordered')), // Apply config's cssProps starting with `ordered**`.
         }, { specificityWeight: 0 }), // Zero specificity to allow easy overrides.
-        
-        
-        
-        // Spacings:
-        padding : 0, // Resets default padding.
         
         
         
