@@ -126,12 +126,16 @@ const elementRule = (isBlock: boolean, options: ElementRuleOptions, extendedLayo
          */
         ...rule(exclusionElements ? `:not(:where(${exclusionElements}))` : '&', {
             // Resets:
-            margin: 0, // Resets default margins (top, bottom, left, and right).
-            
-            
-            
-            // Layouts:
-            display : isBlock ? 'block' : 'inline',
+            // - Ensures the reset properties are placed at the top of the rule for easy overrides.
+            ...fallback({
+                // Layouts:
+                display : isBlock ? 'block' : 'inline',
+                
+                
+                
+                // Spacings:
+                margin: 0, // Resets default margins (top, bottom, left, and right).
+            }),
             
             
             
@@ -493,7 +497,11 @@ export const plainListRule = (options: PlainListRuleOptions): CssRule => {
     // Generate a list-like styling rule:
     return blockElementRule(options, {
         // Resets:
-        padding : 0, // Resets default paddings (top, bottom, left, and right).
+        // - Ensures the reset properties are placed at the top of the rule for easy overrides.
+        ...fallback({
+            // Spacings:
+            padding : 0, // Resets default paddings (top, bottom, left, and right).
+        }),
         
         
         
