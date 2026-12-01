@@ -83,7 +83,7 @@ export const resolveExpectedBottomBorderWidth = (current: TestTarget): number =>
  */
 export const resolveExpectedLeftBorderWidth   = (current: TestTarget): number => {
     const borderWidths: Record<string, number | undefined> = expectedBorderWidthLeft;
-    return borderWidths[semanticOf(current)] ?? borderWidths[current] ?? 0;
+    return borderWidths[semanticOf(current)] ?? 0;
 };
 
 /**
@@ -92,5 +92,5 @@ export const resolveExpectedLeftBorderWidth   = (current: TestTarget): number =>
  */
 export const resolveExpectedRightBorderWidth  = (current: TestTarget): number => {
     const borderWidths: Record<string, number | undefined> = expectedBorderWidthRight;
-    return borderWidths[semanticOf(current)] ?? borderWidths[current] ?? 0;
+    return borderWidths[semanticOf(current)] ?? 0;
 };
