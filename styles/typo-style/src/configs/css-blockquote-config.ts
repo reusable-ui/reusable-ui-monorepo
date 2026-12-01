@@ -31,16 +31,16 @@ const config = cssConfig(() => {
         // Borders:
         
         /**
-         * Defines the **left border style** for blockquotes.
-         * Typically uses a **solid border** to visually distinguish quotes.
-         */
-        borderInlineStartStyle : 'solid'                    as CssKnownProps['borderInlineStartStyle'],
-        
-        /**
          * Defines the **left border width** for blockquotes.
          * Typically uses a **thick border** to visually distinguish quotes.
          */
         borderInlineStartWidth : '0.25em'                   as CssKnownProps['borderInlineStartWidth'],
+        
+        /**
+         * Defines the **left border style** for blockquotes.
+         * Typically uses a **solid border** to visually distinguish quotes.
+         */
+        borderInlineStartStyle : 'solid'                    as CssKnownProps['borderInlineStartStyle'],
         
         
         
@@ -334,8 +334,8 @@ const config = cssConfig(() => {
  * Example of CSS variables generated:
  * ```css
  * :root {
- *     --bq-borderInlineStartStyle: solid;
  *     --bq-borderInlineStartWidth: 0.25em;
+ *     --bq-borderInlineStartStyle: solid;
  *     --bq-marginInlineStart: 0em;
  *     --bq-marginInlineEnd: 0em;
  *     --bq-prevMarginBlockStart: 1em;
@@ -445,8 +445,8 @@ export const blockquoteVars       = config[0];
  * Example of CSS variables generated:
  * ```css
  * :root {
- *     --bq-borderInlineStartStyle: solid;
  *     --bq-borderInlineStartWidth: 0.25em;
+ *     --bq-borderInlineStartStyle: solid;
  *     --bq-marginInlineStart: 0em;
  *     --bq-marginInlineEnd: 0em;
  *     --bq-prevMarginBlockStart: 1em;
@@ -498,8 +498,8 @@ export const blockquoteVarDefs    = config[1];
  * Example of CSS variables generated:
  * ```css
  * :root {
- *     --bq-borderInlineStartStyle: solid;
  *     --bq-borderInlineStartWidth: 0.25em;
+ *     --bq-borderInlineStartStyle: solid;
  *     --bq-marginInlineStart: 0em;
  *     --bq-marginInlineEnd: 0em;
  *     --bq-prevMarginBlockStart: 1em;

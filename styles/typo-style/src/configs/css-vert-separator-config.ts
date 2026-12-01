@@ -31,16 +31,16 @@ const config = cssConfig(() => {
         // Borders:
         
         /**
-         * Defines the **border style** for vertical separators.
-         * Typically uses the default border style for consistency.
-         */
-        borderStyle            : horzSeparatorVars.borderStyle          as CssKnownProps['borderStyle'       ],
-        
-        /**
          * Defines the **border width** for vertical separators.
          * Typically uses the default border width for visual clarity.
          */
         borderWidth            : horzSeparatorVars.borderWidth          as CssKnownProps['borderWidth'       ],
+        
+        /**
+         * Defines the **border style** for vertical separators.
+         * Typically uses the default border style for consistency.
+         */
+        borderStyle            : horzSeparatorVars.borderStyle          as CssKnownProps['borderStyle'       ],
         
         /**
          * Defines the **border color** for vertical separators.
@@ -193,8 +193,8 @@ const config = cssConfig(() => {
  * ```css
  * :root {
  *     --hr-opacity: 0.25;
- *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderWidth: var(--bor-defaultWidth);
+ *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderColor: currentcolor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
@@ -296,8 +296,8 @@ export const vertSeparatorVars       = config[0];
  * ```css
  * :root {
  *     --hr-opacity: 0.25;
- *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderWidth: var(--bor-defaultWidth);
+ *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderColor: currentcolor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
@@ -341,8 +341,8 @@ export const vertSeparatorVarDefs    = config[1];
  * ```css
  * :root {
  *     --hr-opacity: 0.25;
- *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderWidth: var(--bor-defaultWidth);
+ *     --hr-borderStyle: var(--bor-style);
  *     --hr-borderColor: currentcolor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;

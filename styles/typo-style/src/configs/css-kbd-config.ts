@@ -54,16 +54,16 @@ const config = cssConfig(() => {
         // Borders:
         
         /**
-         * Defines the **border style** for `<kbd>` elements.
-         * Typically uses the default border style for consistency.
-         */
-        borderStyle           : markVars.borderStyle                as CssKnownProps['borderStyle'       ],
-        
-        /**
          * Defines the **border width** for `<kbd>` elements.
          * Typically uses the default border width for visual clarity.
          */
         borderWidth           : markVars.borderWidth                as CssKnownProps['borderWidth'       ],
+        
+        /**
+         * Defines the **border style** for `<kbd>` elements.
+         * Typically uses the default border style for consistency.
+         */
+        borderStyle           : markVars.borderStyle                as CssKnownProps['borderStyle'       ],
         
         /**
          * Defines the **border color** for `<kbd>` elements.
@@ -297,8 +297,8 @@ const config = cssConfig(() => {
  * :root {
  *     --kbd-backgroundColor: var(--col-primaryBase);
  *     --kbd-color: var(--col-primaryFlip);
- *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderWidth: var(--mrk-borderWidth);
+ *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderColor: var(--col-primaryBold);
  *     --kbd-borderRadius: var(--mrk-borderRadius);
  *     --kbd-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);
@@ -406,8 +406,8 @@ export const kbdVars       = config[0];
  * :root {
  *     --kbd-backgroundColor: var(--col-primaryBase);
  *     --kbd-color: var(--col-primaryFlip);
- *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderWidth: var(--mrk-borderWidth);
+ *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderColor: var(--col-primaryBold);
  *     --kbd-borderRadius: var(--mrk-borderRadius);
  *     --kbd-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);
@@ -457,8 +457,8 @@ export const kbdVarDefs    = config[1];
  * :root {
  *     --kbd-backgroundColor: var(--col-primaryBase);
  *     --kbd-color: var(--col-primaryFlip);
- *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderWidth: var(--mrk-borderWidth);
+ *     --kbd-borderStyle: var(--mrk-borderStyle);
  *     --kbd-borderColor: var(--col-primaryBold);
  *     --kbd-borderRadius: var(--mrk-borderRadius);
  *     --kbd-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);

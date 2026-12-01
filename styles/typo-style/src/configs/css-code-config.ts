@@ -59,16 +59,16 @@ const config = cssConfig(() => {
         // Borders:
         
         /**
-         * Defines the **border style** for `<code>` elements.
-         * Typically uses the default border style for consistency.
-         */
-        borderStyle           : markVars.borderStyle                    as CssKnownProps['borderStyle'       ],
-        
-        /**
          * Defines the **border width** for `<code>` elements.
          * Typically uses the default border width for visual clarity.
          */
         borderWidth           : markVars.borderWidth                    as CssKnownProps['borderWidth'       ],
+        
+        /**
+         * Defines the **border style** for `<code>` elements.
+         * Typically uses the default border style for consistency.
+         */
+        borderStyle           : markVars.borderStyle                    as CssKnownProps['borderStyle'       ],
         
         /**
          * Defines the **border color** for `<code>` elements.
@@ -302,8 +302,8 @@ const config = cssConfig(() => {
  * :root {
  *     --code-backgroundColor: var(--col-secondaryMild);
  *     --code-color: var(--col-secondaryText);
- *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderWidth: var(--mrk-borderWidth);
+ *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderColor: var(--col-secondaryThin);
  *     --code-borderRadius: var(--mrk-borderRadius);
  *     --code-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);
@@ -412,8 +412,8 @@ export const codeVars       = config[0];
  * :root {
  *     --code-backgroundColor: var(--col-secondaryMild);
  *     --code-color: var(--col-secondaryText);
- *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderWidth: var(--mrk-borderWidth);
+ *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderColor: var(--col-secondaryThin);
  *     --code-borderRadius: var(--mrk-borderRadius);
  *     --code-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);
@@ -464,8 +464,8 @@ export const codeVarDefs    = config[1];
  * :root {
  *     --code-backgroundColor: var(--col-secondaryMild);
  *     --code-color: var(--col-secondaryText);
- *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderWidth: var(--mrk-borderWidth);
+ *     --code-borderStyle: var(--mrk-borderStyle);
  *     --code-borderColor: var(--col-secondaryThin);
  *     --code-borderRadius: var(--mrk-borderRadius);
  *     --code-prevMarginInlineStart: var(--mrk-prevMarginInlineStart);

@@ -57,16 +57,16 @@ const config = cssConfig(() => {
         // Borders:
         
         /**
-         * Defines the **border style** for `<mark>` elements.
-         * Typically uses the default border style for consistency.
-         */
-        borderStyle           : borderConfigVars.style          as CssKnownProps['borderStyle'       ],
-        
-        /**
          * Defines the **border width** for `<mark>` elements.
          * Typically uses the default border width for visual clarity.
          */
         borderWidth           : borderConfigVars.width          as CssKnownProps['borderWidth'       ],
+        
+        /**
+         * Defines the **border style** for `<mark>` elements.
+         * Typically uses the default border style for consistency.
+         */
+        borderStyle           : borderConfigVars.style          as CssKnownProps['borderStyle'       ],
         
         /**
          * Defines the **border color** for `<mark>` elements.
@@ -300,8 +300,8 @@ const config = cssConfig(() => {
  * :root {
  *     --mrk-backgroundColor: var(--col-warningMild);
  *     --mrk-color: var(--col-warningText);
- *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderWidth: var(--bor-defaultWidth);
+ *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderColor: var(--col-warningThin);
  *     --mrk-borderRadius: var(--bor-r-sm);
  *     --mrk-prevMarginInlineStart: 0.25em;
@@ -409,8 +409,8 @@ export const markVars       = config[0];
  * :root {
  *     --mrk-backgroundColor: var(--col-warningMild);
  *     --mrk-color: var(--col-warningText);
- *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderWidth: var(--bor-defaultWidth);
+ *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderColor: var(--col-warningThin);
  *     --mrk-borderRadius: var(--bor-r-sm);
  *     --mrk-prevMarginInlineStart: 0.25em;
@@ -460,8 +460,8 @@ export const markVarDefs    = config[1];
  * :root {
  *     --mrk-backgroundColor: var(--col-warningMild);
  *     --mrk-color: var(--col-warningText);
- *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderWidth: var(--bor-defaultWidth);
+ *     --mrk-borderStyle: var(--bor-style);
  *     --mrk-borderColor: var(--col-warningThin);
  *     --mrk-borderRadius: var(--bor-r-sm);
  *     --mrk-prevMarginInlineStart: 0.25em;

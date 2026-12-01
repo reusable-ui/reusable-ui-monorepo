@@ -330,8 +330,8 @@ Here are the default blockquote settings you can customize:
 
 | Token                    | Value                       | Description                                                                                                |
 | ------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `borderInlineStartStyle` | `solid`                     | Inline-start (left in LTR) decorative border style for blockquotes.                                        |
 | `borderInlineStartWidth` | `0.25em`                    | Inline-start (left in LTR) decorative border width for blockquotes.                                        |
+| `borderInlineStartStyle` | `solid`                     | Inline-start (left in LTR) decorative border style for blockquotes.                                        |
 | `paddingInlineStart`     | `3em`                       | Inline-start (left in LTR) padding for blockquotes.                                                        |
 | `paddingInlineEnd`       | `1em`                       | Inline-end (right in LTR) padding for blockquotes.                                                         |
 | `paddingBlockStart`      | `1em`                       | Block-start (top) padding for blockquotes.                                                                 |
@@ -419,8 +419,8 @@ Here are the default `<mark>` settings you can customize:
 | ----------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `backgroundColor`       | `colorConfigVars.warningMild` | Background color for `<mark>` elements.                                                                          |
 | `color`                 | `colorConfigVars.warningText` | Text color for `<mark>` elements.                                                                                |
-| `borderStyle`           | `borderConfigVars.style`      | Border style for `<mark>` elements.                                                                              |
 | `borderWidth`           | `borderConfigVars.width`      | Border width for `<mark>` elements.                                                                              |
+| `borderStyle`           | `borderConfigVars.style`      | Border style for `<mark>` elements.                                                                              |
 | `borderColor`           | `colorConfigVars.warningThin` | Border color for `<mark>` elements.                                                                              |
 | `borderRadius`          | `radiusConfigVars.radiusSm`   | Border radius for `<mark>` elements.                                                                             |
 | `paddingInlineStart`    | `0.125em`                     | Inline-start (left in LTR) padding for `<mark>` elements.                                                        |
@@ -462,8 +462,8 @@ Here are the default `<kbd>` settings you can customize:
 | ----------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `backgroundColor`       | `colorConfigVars.primaryBase` | Background color for `<kbd>` elements.                                                                          |
 | `color`                 | `colorConfigVars.primaryFlip` | Text color for `<kbd>` elements.                                                                                |
-| `borderStyle`           | `markVars.borderStyle`        | Border style for `<kbd>` elements.                                                                              |
 | `borderWidth`           | `markVars.borderWidth`        | Border width for `<kbd>` elements.                                                                              |
+| `borderStyle`           | `markVars.borderStyle`        | Border style for `<kbd>` elements.                                                                              |
 | `borderColor`           | `colorConfigVars.primaryBold` | Border color for `<kbd>` elements.                                                                              |
 | `borderRadius`          | `markVars.borderRadius`       | Border radius for `<kbd>` elements.                                                                             |
 | `paddingInlineStart`    | `markVars.paddingInlineStart` | Inline-start (left in LTR) padding for `<kbd>` elements.                                                        |
@@ -505,8 +505,8 @@ Here are the default `<code>` settings you can customize:
 | ----------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | `backgroundColor`       | `colorConfigVars.secondaryMild`      | Background color for `<code>` elements.                                                                          |
 | `color`                 | `colorConfigVars.secondaryText`      | Text color for `<code>` elements.                                                                                |
-| `borderStyle`           | `markVars.borderStyle`               | Border style for `<code>` elements.                                                                              |
 | `borderWidth`           | `markVars.borderWidth`               | Border width for `<code>` elements.                                                                              |
+| `borderStyle`           | `markVars.borderStyle`               | Border style for `<code>` elements.                                                                              |
 | `borderColor`           | `colorConfigVars.secondaryThin`      | Border color for `<code>` elements.                                                                              |
 | `borderRadius`          | `markVars.borderRadius`              | Border radius for `<code>` elements.                                                                             |
 | `paddingInlineStart`    | `markVars.paddingInlineStart`        | Inline-start (left in LTR) padding for `<code>` elements.                                                        |
@@ -546,8 +546,8 @@ Here are the default horizontal separator settings you can customize:
 
 | Token                  | Value                    | Description                                                                                                          |
 | ---------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `borderStyle`          | `borderConfigVars.style` | Border style for horizontal separators.                                                                              |
 | `borderWidth`          | `borderConfigVars.width` | Border width for horizontal separators.                                                                              |
+| `borderStyle`          | `borderConfigVars.style` | Border style for horizontal separators.                                                                              |
 | `borderColor`          | `currentcolor`           | Border color for horizontal separators.                                                                              |
 | `opacity`              | `0.25`                   | The opacity level for horizontal separators.                                                                         |
 | `marginInlineStart`    | `0em`                    | Inline-start (left in LTR) margin for horizontal separators.                                                         |
@@ -577,8 +577,8 @@ Here are the default vertical separator settings you can customize:
 
 | Token               | Value                           | Description                                                |
 | ------------------- | ------------------------------- | ---------------------------------------------------------- |
-| `borderStyle`       | `horzSeparatorVars.borderStyle` | Border style for vertical separators.                      |
 | `borderWidth`       | `horzSeparatorVars.borderWidth` | Border width for vertical separators.                      |
+| `borderStyle`       | `horzSeparatorVars.borderStyle` | Border style for vertical separators.                      |
 | `borderColor`       | `horzSeparatorVars.borderColor` | Border color for vertical separators.                      |
 | `opacity`           | `horzSeparatorVars.opacity`     | The opacity level for vertical separators.                 |
 | `marginInlineStart` | `0em`                           | Inline-start (left in LTR) margin for vertical separators. |
