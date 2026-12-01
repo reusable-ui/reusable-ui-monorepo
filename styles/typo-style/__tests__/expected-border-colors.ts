@@ -82,7 +82,7 @@ export const resolveExpectedBottomBorderColor = (current: TestTarget): string =>
  */
 export const resolveExpectedLeftBorderColor   = (current: TestTarget): string => {
     const borderColors: Record<string, string | undefined> = expectedBorderColorLeft;
-    return borderColors[semanticOf(current)] ?? borderColors[current] ?? 'currentcolor';
+    return borderColors[semanticOf(current)] ?? 'currentcolor';
 };
 
 /**
@@ -91,5 +91,5 @@ export const resolveExpectedLeftBorderColor   = (current: TestTarget): string =>
  */
 export const resolveExpectedRightBorderColor  = (current: TestTarget): string => {
     const borderColors: Record<string, string | undefined> = expectedBorderColorRight;
-    return borderColors[semanticOf(current)] ?? borderColors[current] ?? 'currentcolor';
+    return borderColors[semanticOf(current)] ?? 'currentcolor';
 };
