@@ -79,7 +79,7 @@ export const resolveExpectedBottomBorderStyle = (current: TestTarget): string =>
  */
 export const resolveExpectedLeftBorderStyle   = (current: TestTarget): string => {
     const borderStyles: Record<string, string | undefined> = expectedBorderStyleLeft;
-    return borderStyles[semanticOf(current)] ?? borderStyles[current] ?? 'none';
+    return borderStyles[semanticOf(current)] ?? 'none';
 };
 
 /**
@@ -88,5 +88,5 @@ export const resolveExpectedLeftBorderStyle   = (current: TestTarget): string =>
  */
 export const resolveExpectedRightBorderStyle  = (current: TestTarget): string => {
     const borderStyles: Record<string, string | undefined> = expectedBorderStyleRight;
-    return borderStyles[semanticOf(current)] ?? borderStyles[current] ?? 'none';
+    return borderStyles[semanticOf(current)] ?? 'none';
 };
