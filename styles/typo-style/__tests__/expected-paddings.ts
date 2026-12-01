@@ -111,7 +111,7 @@ export const resolveExpectedBottomPadding = (current: TestTarget): number => {
  */
 export const resolveExpectedLeftPadding   = (current: TestTarget): number => {
     const paddings: Record<string, number | undefined> = expectedPaddingLeft;
-    return paddings[semanticOf(current)] ?? paddings[current] ?? 0;
+    return paddings[semanticOf(current)] ?? 0;
 };
 
 /**
@@ -120,5 +120,5 @@ export const resolveExpectedLeftPadding   = (current: TestTarget): number => {
  */
 export const resolveExpectedRightPadding  = (current: TestTarget): number => {
     const paddings: Record<string, number | undefined> = expectedPaddingRight;
-    return paddings[semanticOf(current)] ?? paddings[current] ?? 0;
+    return paddings[semanticOf(current)] ?? 0;
 };
