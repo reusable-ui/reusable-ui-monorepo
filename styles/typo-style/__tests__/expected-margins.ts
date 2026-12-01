@@ -156,7 +156,7 @@ export const resolveExpectedLeftMargin   = (current: TestTarget, prev: TestTarge
     
     
     const margins: Record<string, number | undefined> = expectedMarginLeft;
-    return margins[semanticOf(current)] ?? margins[current] ?? 0;
+    return margins[semanticOf(current)] ?? 0;
 };
 
 /**
@@ -169,5 +169,5 @@ export const resolveExpectedRightMargin  = (current: TestTarget, next: TestTarge
     
     
     const margins: Record<string, number | undefined> = expectedMarginRight;
-    return margins[semanticOf(current)] ?? margins[current] ?? 0;
+    return margins[semanticOf(current)] ?? 0;
 };
