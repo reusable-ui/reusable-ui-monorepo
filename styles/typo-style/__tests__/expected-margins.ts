@@ -15,7 +15,7 @@ const BASE_REM_PX = 16;
 
 
 /**
- * Expected top margin (in `px`) for block-level typography elements
+ * Expected top margin (in `px`) for block-level typography elements and classes,
  * when follow to matching previous block siblings,
  * keyed by semantic target name or class selector.
  * 
@@ -52,7 +52,7 @@ export const expectedMarginTop = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected bottom margin (in `px`) for block-level typography elements
+ * Expected bottom margin (in `px`) for block-level typography elements and classes,
  * when precede to matching next block siblings,
  * keyed by semantic target name or class selector.
  * 
@@ -78,7 +78,7 @@ export const expectedMarginBottom = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected left margin (in `px`) for inline-level typography elements
+ * Expected left margin (in `px`) for inline-level typography elements and classes,
  * when follow to matching previous inline siblings,
  * keyed by semantic target name or class selector.
  * 
@@ -110,7 +110,7 @@ export const expectedMarginLeft = {
 };
 
 /**
- * Expected right margin (in `px`) for inline-level typography elements
+ * Expected right margin (in `px`) for inline-level typography elements and classes,
  * when precede to matching next inline siblings,
  * keyed by semantic target name or class selector.
  * 
