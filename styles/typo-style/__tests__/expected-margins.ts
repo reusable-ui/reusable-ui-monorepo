@@ -107,7 +107,7 @@ export const expectedMarginLeft = {
     
     // Separators:
     'vr'            : 0    * BASE_REM_PX, // No inline auto-spacing.
-};
+} as const satisfies Record<string, number>;
 
 /**
  * Expected right margin (in `px`) for inline-level typography elements and classes,

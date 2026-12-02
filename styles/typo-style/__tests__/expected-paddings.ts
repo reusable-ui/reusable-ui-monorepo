@@ -65,7 +65,7 @@ export const expectedPaddingLeft = {
     'code'          : 0.125 * BASE_REM_PX,
     'var'           : 0.125 * BASE_REM_PX,
     'samp'          : 0.125 * BASE_REM_PX,
-};
+} as const satisfies Record<string, number>;
 
 /**
  * Expected right padding (in `px`) for typography elements and classes,
@@ -83,7 +83,7 @@ export const expectedPaddingRight = {
     'code'          : 0.125 * BASE_REM_PX,
     'var'           : 0.125 * BASE_REM_PX,
     'samp'          : 0.125 * BASE_REM_PX,
-};
+} as const satisfies Record<string, number>;
 
 
 
