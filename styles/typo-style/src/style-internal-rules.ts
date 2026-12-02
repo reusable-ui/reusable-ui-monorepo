@@ -605,6 +605,11 @@ export const horzSeparatorRule = (options: HorzSeparatorRuleOptions): CssRule =>
         ...fallback({
             inlineSize : 'stretch',
         }),
+        
+        
+        
+        // Foregrounds:
+        color: 'inherit', // The `currentColor` is used for the separator's color, inheriting from the parent element.
     });
 };
 
@@ -658,6 +663,11 @@ export const vertSeparatorRule = (options: VertSeparatorRuleOptions): CssRule =>
         ...fallback({
             blockSize : 'stretch',
         }),
+        
+        
+        
+        // Foregrounds:
+        color: 'inherit', // The `currentColor` is used for the separator's color, inheriting from the parent element.
     });
 };
 
