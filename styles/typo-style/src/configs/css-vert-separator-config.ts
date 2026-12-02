@@ -44,7 +44,7 @@ const config = cssConfig(() => {
         
         /**
          * Defines the **border color** for vertical separators.
-         * Typically uses the **current text color** (`currentcolor`) for subtle emphasis.
+         * Typically uses the **current text color** (`currentColor`) for subtle emphasis.
          */
         borderColor            : horzSeparatorVars.borderColor          as CssKnownProps['borderColor'       ],
     };
@@ -195,7 +195,7 @@ const config = cssConfig(() => {
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-marginBlockStart: 1em;
@@ -298,7 +298,7 @@ export const vertSeparatorVars       = config[0];
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-marginBlockStart: 1em;
@@ -343,7 +343,7 @@ export const vertSeparatorVarDefs    = config[1];
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-marginBlockStart: 1em;

@@ -44,9 +44,9 @@ const config = cssConfig(() => {
         
         /**
          * Defines the **border color** for horizontal separators.
-         * Typically uses the **current text color** (`currentcolor`) for subtle emphasis.
+         * Typically uses the **current text color** (`currentColor`) for subtle emphasis.
          */
-        borderColor          : 'currentcolor'           as CssKnownProps['borderColor'       ],
+        borderColor          : 'currentColor'           as CssKnownProps['borderColor'       ],
     };
     
     
@@ -207,7 +207,7 @@ const config = cssConfig(() => {
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-prevMarginBlockStart: 1em;
@@ -310,7 +310,7 @@ export const horzSeparatorVars       = config[0];
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-prevMarginBlockStart: 1em;
@@ -355,7 +355,7 @@ export const horzSeparatorVarDefs    = config[1];
  *     --hr-opacity: 0.25;
  *     --hr-borderWidth: var(--bor-defaultWidth);
  *     --hr-borderStyle: var(--bor-style);
- *     --hr-borderColor: currentcolor;
+ *     --hr-borderColor: currentColor;
  *     --hr-marginInlineStart: 0em;
  *     --hr-marginInlineEnd: 0em;
  *     --hr-prevMarginBlockStart: 1em;

@@ -26,9 +26,9 @@ export const expectedForegroundColor = {
 
 /**
  * Resolves the expected foreground color for `current` following `prev` in block flow,
- * falling back to `currentcolor` when no specific padding override applies.
+ * falling back to `currentColor` when no specific padding override applies.
  */
 export const resolveExpectedForegroundColor    = (current: TestTarget): string => {
     const foregroundColors: Record<string, string | undefined> = expectedForegroundColor;
-    return foregroundColors[semanticOf(current)] ?? 'currentcolor';
+    return foregroundColors[semanticOf(current)] ?? 'currentColor';
 };

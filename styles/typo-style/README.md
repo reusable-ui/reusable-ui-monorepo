@@ -548,7 +548,7 @@ Here are the default horizontal separator settings you can customize:
 | ---------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | `borderWidth`          | `borderConfigVars.width` | Border width for horizontal separators.                                                                              |
 | `borderStyle`          | `borderConfigVars.style` | Border style for horizontal separators.                                                                              |
-| `borderColor`          | `currentcolor`           | Border color for horizontal separators.                                                                              |
+| `borderColor`          | `currentColor`           | Border color for horizontal separators.                                                                              |
 | `opacity`              | `0.25`                   | The opacity level for horizontal separators.                                                                         |
 | `marginInlineStart`    | `0em`                    | Inline-start (left in LTR) margin for horizontal separators.                                                         |
 | `marginInlineEnd`      | `0em`                    | Inline-end (right in LTR) margin for horizontal separators.                                                          |
