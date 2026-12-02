@@ -10,7 +10,7 @@ import {
 
 
 /**
- * Expected top border color for block-level typography elements,
+ * Expected top border color for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderColorTop = {
@@ -27,13 +27,13 @@ export const expectedBorderColorTop = {
 } as const satisfies Record<string, string>;
 
 /**
- * Expected bottom border color for block-level typography elements,
+ * Expected bottom border color for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderColorBottom = expectedBorderColorTop;
 
 /**
- * Expected left border color for inline-level typography elements,
+ * Expected left border color for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderColorLeft = {
@@ -45,7 +45,7 @@ export const expectedBorderColorLeft = {
 } as const satisfies Record<string, string>;
 
 /**
- * Expected right border color for inline-level typography elements,
+ * Expected right border color for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderColorRight = {

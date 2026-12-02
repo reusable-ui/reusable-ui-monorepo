@@ -11,7 +11,7 @@ const BASE_REM_PX = 16;
 
 
 /**
- * Expected top-left border radius (in `px`) for block-level typography elements,
+ * Expected top-left border radius (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  * 
  * Formula per entry: `<configured radius in rem> * <base 1rem in px>`
@@ -26,19 +26,19 @@ export const expectedBorderRadiusTopLeft = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected top-right border radius (in `px`) for block-level typography elements,
+ * Expected top-right border radius (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderRadiusTopRight = expectedBorderRadiusTopLeft;
 
 /**
- * Expected bottom-left border radius (in `px`) for inline-level typography elements,
+ * Expected bottom-left border radius (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderRadiusBottomLeft = expectedBorderRadiusTopLeft;
 
 /**
- * Expected bottom-right border radius (in `px`) for inline-level typography elements,
+ * Expected bottom-right border radius (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderRadiusBottomRight = expectedBorderRadiusTopLeft;

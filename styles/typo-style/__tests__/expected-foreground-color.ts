@@ -10,7 +10,7 @@ import {
 
 
 /**
- * Expected foreground color for block-level typography elements,
+ * Expected foreground color for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedForegroundColor = {

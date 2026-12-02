@@ -11,7 +11,7 @@ const BASE_REM_PX = 16;
 
 
 /**
- * Expected top border width (in `px`) for block-level typography elements,
+ * Expected top border width (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderWidthTop = {
@@ -28,13 +28,13 @@ export const expectedBorderWidthTop = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected bottom border width (in `px`) for block-level typography elements,
+ * Expected bottom border width (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderWidthBottom = expectedBorderWidthTop;
 
 /**
- * Expected left border width (in `px`) for inline-level typography elements,
+ * Expected left border width (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderWidthLeft = {
@@ -46,7 +46,7 @@ export const expectedBorderWidthLeft = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected right border width (in `px`) for inline-level typography elements,
+ * Expected right border width (in `px`) for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderWidthRight = {

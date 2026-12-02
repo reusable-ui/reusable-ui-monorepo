@@ -7,7 +7,7 @@ import {
 
 
 /**
- * Expected top border style for block-level typography elements,
+ * Expected top border style for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderStyleTop = {
@@ -24,13 +24,13 @@ export const expectedBorderStyleTop = {
 } as const satisfies Record<string, string>;
 
 /**
- * Expected bottom border style for block-level typography elements,
+ * Expected bottom border style for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderStyleBottom = expectedBorderStyleTop;
 
 /**
- * Expected left border style for inline-level typography elements,
+ * Expected left border style for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderStyleLeft = {
@@ -42,7 +42,7 @@ export const expectedBorderStyleLeft = {
 } as const satisfies Record<string, string>;
 
 /**
- * Expected right border style for inline-level typography elements,
+ * Expected right border style for typography elements and classes,
  * keyed by semantic target name or class selector.
  */
 export const expectedBorderStyleRight = {
