@@ -9,7 +9,8 @@ import {
 
 
 /**
- * Expected baseline opacity for typography elements when not acting as a subheading,
+ * Expected baseline opacity for typography elements and classes,
+ * when not acting as a subheading,
  * keyed by semantic target name or class selector.
  */
 export const expectedRegularOpacity = {
@@ -19,7 +20,8 @@ export const expectedRegularOpacity = {
 } as const satisfies Record<string, number>;
 
 /**
- * Expected opacity for headings/display elements when preceded by another heading or display element,
+ * Expected opacity for headings/display elements and classes,
+ * when preceded by another heading or display element,
  * keyed by semantic target name or class selector.
  */
 export const expectedSubOpacity = {
