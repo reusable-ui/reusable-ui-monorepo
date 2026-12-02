@@ -72,12 +72,12 @@ test.describe('border color validation', () => {
             
             
             const actual = await box.evaluate((el: HTMLElement) => {
-                const color = getComputedStyle(el);
+                const style = getComputedStyle(el);
                 return {
-                    top    : color.borderBlockStartColor,
-                    bottom : color.borderBlockEndColor,
-                    left   : color.borderInlineStartColor,
-                    right  : color.borderInlineEndColor,
+                    top    : style.borderBlockStartColor,
+                    bottom : style.borderBlockEndColor,
+                    left   : style.borderInlineStartColor,
+                    right  : style.borderInlineEndColor,
                 };
             });
             const expected = await box.evaluate((el: HTMLElement, expectedBorderColor) => {
@@ -85,12 +85,12 @@ test.describe('border color validation', () => {
                 el.style.borderBlockEndColor    = expectedBorderColor.bottom;
                 el.style.borderInlineStartColor = expectedBorderColor.left;
                 el.style.borderInlineEndColor   = expectedBorderColor.right;
-                const color = getComputedStyle(el);
+                const style = getComputedStyle(el);
                 return {
-                    top    : color.borderBlockStartColor,
-                    bottom : color.borderBlockEndColor,
-                    left   : color.borderInlineStartColor,
-                    right  : color.borderInlineEndColor,
+                    top    : style.borderBlockStartColor,
+                    bottom : style.borderBlockEndColor,
+                    left   : style.borderInlineStartColor,
+                    right  : style.borderInlineEndColor,
                 };
             }, expectedBorderColor);
             
