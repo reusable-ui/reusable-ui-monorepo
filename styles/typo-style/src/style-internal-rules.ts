@@ -520,13 +520,15 @@ export const plainListRule = (options: PlainListRuleOptions): CssRule => {
         // Children:
         
         // List item elements (`<li>`, `.li`):
-        ...plainListItemRule({
-            elementFilter  : getPlainListItemFilter(),
-            spacingFilters : [{
-                selectors  : '*',
-                exclusions : [],
-            }],
-            configVars     : usesPrefixedProps(configVars, 'item'), // Extract config's cssProps starting with `item**`.
+        ...children('*', {
+            ...plainListItemRule({
+                elementFilter  : getPlainListItemFilter(),
+                spacingFilters : [{
+                    selectors  : '*',
+                    exclusions : [],
+                }],
+                configVars     : usesPrefixedProps(configVars, 'item'), // Extract config's cssProps starting with `item**`.
+            }),
         }),
     });
 };
