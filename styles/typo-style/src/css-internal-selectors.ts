@@ -35,7 +35,7 @@ export const ifFollows = (selector: string, styles: CssStyleCollection): CssRule
     
     
     
-    return rule(`:where(${selector})+&`, styles); // Uses `:where()` for **zero specificity** to allow easy overrides.
+    return rule(`&:where(:is(${selector})+*)`, styles); // Uses `:where()` for **zero specificity** to allow easy overrides.
 };
 
 /**
