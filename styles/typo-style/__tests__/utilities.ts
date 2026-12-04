@@ -45,6 +45,13 @@ export const headingTargets = [
 
 export const nonHeadingTargets = Array.from(new Set(standaloneTargets).difference(new Set(headingTargets)));
 
+export const configurableTargets = Array.from(new Set(standaloneTargets).difference(new Set(inlineTypographyElements)).difference(new Set(inlineTypographyEquivalentClasses)));
+
+/**
+ * Configurable element type.
+ */
+export type ConfigurableTarget = typeof configurableTargets[number];
+
 export const zeroMargin = { top: 0, bottom: 0, left: 0, right: 0 } as const;
 
 
