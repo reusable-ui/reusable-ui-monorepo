@@ -168,7 +168,7 @@ Only pure typographic style primitives and inline formatting elements do not exp
 
 #### Customization Timing & Setup
 
-Perform all variable customizations — whether **assigning/updating**, **adding**, or **deleting** variables — **before** calling `mount*Style` or `mountMany(...)`.
+Perform all variable (token) customizations — whether **assigning/updating**, **adding**, or **deleting** variables — **before** calling `mount*Style` or `mountMany(...)`.
 
 Adding or deleting variables **after** styles have already been mounted leaves generated stylesheets *out of sync*:
 newly added variables will not be included in generated stylesheets,
