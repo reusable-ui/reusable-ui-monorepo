@@ -678,6 +678,8 @@ Any matching CSS properties you provide are automatically picked up and applied 
 All style variable objects (`paragraphVars`, `leadVars`, `headingVars`, `displayVars`, `horzSeparatorVars`, etc.) support adding custom tokens dynamically.
 How a new token is applied depends on whether its name matches a known CSS property.
 
+> **Note:** Perform token customizations (assigning, adding, or deleting tokens) **before** mounting styles so new tokens are included in generated stylesheets. See [Customization Timing & Setup](#customization-timing--setup).
+
 ##### Known CSS Property Names
 
 When you assign a token whose name matches a known CSS property (such as `boxShadow` or `cursor`),
@@ -750,6 +752,8 @@ paragraphVars.cursorDisabled = undefined;
 
 Deleting a token (or setting it to `null` or `undefined`) **removes** the corresponding CSS custom property (such as `--p-marginBlockStart`, `--p-fontFamily`, `--p-boxShadow`, `--p-cursor`, and `--p-cursorDisabled`),
 making any style rule referencing that variable invalid.
+
+> **Note:** Perform token customizations (assigning, adding, or deleting tokens) **before** mounting styles so new tokens are included in generated stylesheets. See [Customization Timing & Setup](#customization-timing--setup).
 
 ##### Deleting vs. Assigning `'initial'`
 
