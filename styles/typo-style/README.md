@@ -13,10 +13,10 @@ With **typo-style**, you can:
 
 ## ✨ Features
 
-✔ **Selective Mounting** — Mount all typography styles at once or include only individual styles as needed.
-✔ **Granular Customization** — Customize predefined element styles and add/remove custom configuration variables.
-✔ **Smart Auto Spacing** — Automatically adds spacing between typography elements.
-✔ **Reset-Aware & Consistent** — Normalizes browser defaults for consistent appearance.
+✔ **Selective Mounting** — Mount all typography styles at once or include only individual styles as needed.  
+✔ **Granular Customization** — Customize predefined element styles and add/remove custom configuration variables.  
+✔ **Smart Auto Spacing** — Automatically adds spacing between typography elements.  
+✔ **Reset-Aware & Consistent** — Normalizes browser defaults for consistent appearance.  
 ✔ **Powered by @cssfn/core** — Efficient CSS-in-JS rendering supporting AOT for fast page loads and JIT for dynamic styling.  
 
 ## Auto Spacing Behavior
