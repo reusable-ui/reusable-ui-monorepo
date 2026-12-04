@@ -166,6 +166,67 @@ mountedTypos.unmount();
 Most typography styles in `@reusable-ui/typo-style` expose configurable CSS variables so you can tailor spacing and text properties to your design system.
 Only pure typographic style primitives and inline formatting elements do not expose customization variables.
 
+#### Customization Timing & Setup
+
+Perform all variable customizations — whether **assigning/updating**, **adding**, or **deleting** variables — **before** calling `mount*Style` or `mountMany(...)`.
+
+Adding or deleting variables **after** styles have already been mounted leaves generated stylesheets *out of sync*:
+newly added variables will not be included in generated stylesheets,
+and deleted variables can leave stylesheets referencing CSS variables that no longer exist.
+Completing all variable setup before mounting ensures stylesheets are generated accurately from the start.
+
+Configuring variables up front also aligns with the CSS engine (`@cssfn/core`),
+which can leverage static analysis for build-time (AOT) stylesheet generation to improve runtime performance and reduce overhead.
+
+In practice, place your variable customizations and style mounting in your **application entry point** (such as `index.js`, `index.ts`, `index.tsx`, or Next.js `layout.jsx` / `layout.tsx`),
+or group them in a dedicated module (such as `ui.config.ts` or `theme.config.ts`) and import it as a side effect:
+
+```ts
+// theme.config.ts
+import {
+    paragraphVars,
+    headingVars,
+    mountMany,
+    mountTypographyStyle,
+    mountInlineFormattingStyle,
+    mountParagraphStyle,
+    mountHeadingStyle,
+} from '@reusable-ui/typo-style';
+
+// 1. Customize global design variables (colors, borders, spacing, etc.) if needed.
+
+// 2. Customize typography variables before mounting styles:
+paragraphVars.marginBlockStart = '1.5em';
+paragraphVars.boxShadow        = '10px 5px 5px red';
+headingVars.subOpacity         = 0.8;
+headingVars.color              = 'darkblue';
+
+// 3. Mount styles after all variable customizations are complete:
+export const mountedTypos = mountMany( // Mount the full suite or selectively mount only the styles your app uses.
+    mountTypographyStyle,
+    mountInlineFormattingStyle,
+    mountParagraphStyle,
+    mountHeadingStyle,
+);
+
+// 4. Optionally, add component-level customizations here.
+```
+
+```tsx
+// App entry point (e.g., index.tsx or layout.tsx)
+import react from 'react';
+import './theme.config.js'; // Side-effect import runs all token customizations and mounts styles at startup.
+
+export default function App() {
+    return (
+        <div>
+            <h1>Welcome to My App</h1>
+            <p>This is a sample application using customized typography styles.</p>
+        </div>
+    );
+}
+```
+
 #### Customize Paragraphs
 
 Using `paragraphVars`, you can read, update, or compute paragraph styles directly in your code.
