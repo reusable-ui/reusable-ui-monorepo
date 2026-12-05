@@ -1,14 +1,22 @@
-# @reusable-ui/flow-direction-variant 📦  
+# @reusable-ui/flow-direction-variant 📦
 
-A utility for managing flow directions consistently across React components.  
-Provides hooks and CSS helpers for flow direction resolution, placement flow, and conditional styling — ideal for dropdowns, tooltips, and other flow-aware UI elements.
+**flow-direction-variant** varies component appearance by flow direction toward the start or end edge.
+
+It resolves `start` and `end` flow direction and exposes CSS variables (`--isFlowDirectionStart`, `--isFlowDirectionEnd`, `--flowDirectionFactor`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional layout and visual rules.
+
+With **flow-direction-variant**, you can:
+
+- **Build flow-aware components** such as dropdowns, progressbars, sliders, and directional UI elements.
+- **Support flexible `flowDirection` prop modes** including `start`, `end`, or `inherit` / `invert` relative to the parent.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Direction-aware edge placement support (`start`, `end`)  
-✔ Hook-based resolution with customizable fallback behavior  
+✔ Declarative flow direction modes including `start`, `end`, or `inherit` / `invert`  
+✔ Boolean-like flag variables for conditional, gated styling  
+✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for direction-aware styling  
 ✔ Works with LTR/RTL and vertical writing modes  
-✔ Seamless integration across layout, appearance, and alignment systems
 
 ## 📦 Installation
 Install **@reusable-ui/flow-direction-variant** via npm or yarn:
