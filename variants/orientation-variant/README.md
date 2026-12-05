@@ -1,14 +1,22 @@
-# @reusable-ui/orientation-variant 📦  
+# @reusable-ui/orientation-variant 📦
 
-A utility for managing orientations consistently across React components.  
-Provides hooks and CSS helpers for orientation resolution and conditional styling — ideal for dropdowns, lists, cards, tooltips, and layout-adaptive UI elements.
+**orientation-variant** varies component appearance by horizontal or vertical orientation.
+
+It resolves `inline` (horizontal) and `block` (vertical) orientation and exposes CSS variables (`--isOrientationInline`, `--isOrientationBlock`, `--orientationFactor`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional layout and visual rules.
+
+With **orientation-variant**, you can:
+
+- **Build orientation-aware components** such as dropdowns, lists, cards, tooltips, and layout-adaptive UI elements.
+- **Support flexible `orientation` prop modes** including `inline`, `block`, or `inherit` / `invert` relative to the parent.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Orientation-aware layout primitives (`inline`, `block`)  
-✔ Hook-based resolution with customizable fallback behavior  
-✔ ARIA-compliant orientation attributes  
+✔ Declarative orientation modes including `inline`, `block`, or `inherit` / `invert`  
+✔ Boolean-like flag variables for conditional, gated styling  
+✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for orientation-aware styling  
-✔ Seamless integration across layout, appearance, and alignment systems
+✔ ARIA-compliant orientation accessibility attributes  
 
 ## 📦 Installation
 Install **@reusable-ui/orientation-variant** via npm or yarn:
