@@ -1,15 +1,17 @@
-# @reusable-ui/config-variant 📦  
+# @reusable-ui/config-variant 📦
 
-**config-variant** is a reusable abstraction for building **config-driven variants** such as `size-variant`, `featured-variant`, and `density-variant`.  
-It provides a shared `usingConfigVariant` helper that automatically overrides base CSS configuration variables (e.g. `--fontSize`, `--rounded`) with their variant-specific counterparts (e.g. `--fontSizeSm`, `--roundedSm`) for the currently active variant.
+**config-variant** creates config-driven variants that override base CSS configuration variables with variant-specific counterparts.
+
+It provides a `usingConfigVariant` CSS helper that maps active variant tokens to scoped overrides (e.g., overriding `--fontSize` or `--rounded` with `--fontSizeSm` or `--roundedSm`) — powering `*-variant` packages across the ecosystem (such as `size-variant`, `featured-variant`, and `density-variant`).
 
 With **config-variant**, you can:
-- Reduce boilerplate for defining size-aware or config-aware variants.  
-- Ensure consistent behavior across all config-driven variant packages.  
-- Declaratively override base CSS configuration variables with variant-specific ones.  
+
+- **Reduce boilerplate** when defining size-aware or configuration-aware variants.
+- **Keep behavior consistent** across config-driven variant packages.
+- **Declaratively map variant tokens** to suffixed CSS variable overrides.
 
 ## ✨ Features
-✔ Declarative API for defining config-driven variants (e.g. size-variant, featured-variant, density-variant)  
+✔ Declarative configuration API for defining config-driven variants  
 ✔ Automatically maps variant-specific variables to their base counterparts  
 ✔ Works with any union of string literal tokens (e.g. `sm | md | lg` or `eco | regular | premium`)  
 
