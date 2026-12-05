@@ -46,7 +46,7 @@ export * from '@reusable-ui/effective-variant'                  // Resolves effe
 // Variant bases:
 // - Not directly ready-to-use to be implemented in components.
 // - Used for creating any variant implementations with minimal code.
-export * from '@reusable-ui/switch-variant'                     // Creates switch-based variants for driving boolean-like flag variables and numeric factor variable.
+export * from '@reusable-ui/switch-variant'                     // Creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.
 export * from '@reusable-ui/config-variant'                     // Creates config-driven variants that overrides base CSS configuration variables with their variant-specific counterparts.
 
 // Variant implementations:

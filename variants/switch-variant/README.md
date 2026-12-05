@@ -1,16 +1,20 @@
-# @reusable-ui/switch-variant 📦  
+# @reusable-ui/switch-variant 📦
 
-**switch-variant** is a reusable abstraction for building **switch-based variants** such as `orientation-variant`, `emphasized-variant`, `mild-variant`, and `outlined-variant`.  
-It provides a shared `usingSwitchVariant` helper that drives **boolean-like flag variables** and an optional **numeric factor variable** for algebraic styling.
+**switch-variant** creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.
+
+It provides a reactive CSS helper (`usingSwitchVariant`) that exposes CSS variables signaling active variant states — powering `*-variant` packages across the ecosystem (such as `orientation-variant`, `mild-variant`, and `outlined-variant`).
+Downstream features and styles can then consume these variables to drive target CSS properties (e.g., via algebraic formulas like `opacity: calc(100% * var(--factor));`).
 
 With **switch-variant**, you can:
-- Reduce boilerplate when defining mutually exclusive variants.  
-- Ensure consistent behavior across all switch-based variant packages.  
+
+- **Reduce boilerplate** when defining prop-driven, mutually exclusive variants.
+- **Drive discrete conditional styles** via boolean-like variable gates (e.g., `opacity: var(--gate) 100%;`, `color: var(--gate) red;`).
+- **Drive smooth-transitioning styles** via algebraic CSS formulas (e.g., `opacity: calc(100% * var(--factor));`, `color: oklch(... * var(--factor));`).
 
 ## ✨ Features
-✔ Declarative API for defining mutually exclusive, switch-based variants  
-✔ Provides boolean-like flag variables for conditional styling  
-✔ Provides optional factor variable for algebraic styling in `calc(...)` or other CSS functions  
+✔ Declarative configuration API for defining mutually exclusive, prop-driven variants  
+✔ Boolean-like flag variables for conditional, non-interpolated styling  
+✔ Numeric factor variable for smooth-transitioning styling  
 
 ## 📦 Installation
 Install **@reusable-ui/switch-variant** via npm or yarn:
