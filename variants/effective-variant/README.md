@@ -1,27 +1,14 @@
-# @reusable-ui/effective-variant 📦  
+# @reusable-ui/effective-variant 📦
 
-**effective-variant** provides a collection of reusable **effective variant resolvers** for various kinds of props.  
-It abstracts recurring variant resolution patterns found across many `*-variant` packages — from controlled inputs to advanced behaviors such as context inheriting and inverting.
+**effective-variant** resolves effective variant values from component props — with optional contextual inheritance and inversion.
 
-By centralizing these patterns, you avoid duplicating logic across components and ensure consistency, predictability, and maintainability throughout your UI ecosystem.
+It provides a three-layer set of reusable variant resolver hooks — controlled, inheritable, and invertable — powering `*-variant` packages across the ecosystem.
 
-With **effective-variant**, you can build:  
-- **Controlled variants** — extract values from controlled props.  
-- **Inheritance variants** — controlled variants that can inherit from context when 'inherit' token is encountered.  
-- **Inversion variants** — controlled variants that can invert from context when 'invert' token is encountered.  
+With **effective-variant**, you can:
 
-Currently, three main variant resolvers are provided.  
-Future variant resolvers can be added as new patterns emerge, keeping the package extensible and adaptable.
-
-## 🔗 Ecosystem Integration
-
-The effective variant values produced by these resolvers can be fed directly into other `@reusable-ui` packages:
-
-- [`@reusable-ui/orientation-variant`](https://www.npmjs.com/package/@reusable-ui/orientation-variant)
-- [`@reusable-ui/emphasized-variant`](https://www.npmjs.com/package/@reusable-ui/emphasized-variant)
-- [`@reusable-ui/theme-variant`](https://www.npmjs.com/package/@reusable-ui/theme-variant)
-
-This makes **@reusable-ui/effective-variant** the foundational layer for consistent variant resolution across transitions, feedback, and interaction behaviors.
+- **Resolve controlled variants** from component props with fallback, option, and definition defaults.
+- **Inherit from parent** when an `inherit` token is encountered.
+- **Invert from parent** when an `invert` token is encountered.
 
 ## ✨ Features
 ✔ Controlled variant management mode  

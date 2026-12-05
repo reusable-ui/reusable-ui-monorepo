@@ -41,7 +41,7 @@ export * from '@reusable-ui/semantics'                          // Resolves sema
 
 // Variant resolvers:
 // - Not directly ready-to-use to be implemented in components.
-export * from '@reusable-ui/effective-variant'                  // Resolves effective variant value from component's props — with optional contextual inheritance and inverting.
+export * from '@reusable-ui/effective-variant'                  // Resolves effective variant values from component props — with optional contextual inheritance and inversion.
 
 // Variant bases:
 // - Not directly ready-to-use to be implemented in components.

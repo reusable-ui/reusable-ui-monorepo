@@ -1,11 +1,14 @@
 {
   "name": "@reusable-ui/effective-variant",
   "version": "7.0.0",
-  "description": "Reusable resolvers for deriving effective variant from props, with optional behaviors like context inheriting and inverting.",
+  "description": "Resolves effective variant values from component props — with optional contextual inheritance and inversion.",
   "keywords": [
     "effective-variant",
+    "variant-resolvers",
+    "variants",
     "variant-management",
-    "ui-variant",
+    "context-inheritance",
+    "context-inversion",
     "react-hooks",
     "react",
     "ui",
