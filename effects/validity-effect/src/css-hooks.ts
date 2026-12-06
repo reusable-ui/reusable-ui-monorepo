@@ -141,6 +141,9 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                         
                         
                         
+                        // Resolve the shade token for the current variant and surface:
+                        const shadeToken = colorTokenMap[variantToken][surfaceToken];
+                        
                         // Override component surface colors across all variants with validity-aware colors:
                         return vars({
                             /**
@@ -169,11 +172,11 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                                 // Step 1: resolve discrete validity color (valid vs. invalid).
                                 colorMix(
                                     // Valid color:
-                                    colorConfigVars[`${validTheme}${colorTokenMap[variantToken][surfaceToken]}`],
+                                    colorConfigVars[`${validTheme}${shadeToken}`],
                                     validSwitch,
                                     
                                     // Invalid color:
-                                    colorConfigVars[`${invalidTheme}${colorTokenMap[variantToken][surfaceToken]}`],
+                                    colorConfigVars[`${invalidTheme}${shadeToken}`],
                                     invalidSwitch
                                 ),
                                 validityWeight,
