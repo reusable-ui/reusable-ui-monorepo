@@ -6,13 +6,26 @@ import {
     
     
     // Writes css in javascript:
+    rules,
     variants,
+    neverRule,
     style,
     vars,
+    
+    
+    
+    // Utilities:
+    startsCapitalized,
 }                           from '@cssfn/core'                  // Writes css in javascript.
 
 // Reusable-ui configs:
 import {
+    // Utilities:
+    colorTokenMap,
+    
+    
+    
+    // Configs:
     getThemes,
     colorConfigVars,
 }                           from '@reusable-ui/color-config'    // A flexible and themeable color management system for web components, utilizing CSS custom properties to enable dynamic styling and easy customization.
@@ -58,30 +71,34 @@ export const usingThemeVariant = (): CssThemeVariant => {
                 .map((theme) =>
                     // Create a scoped rule for the current theme (e.g. `.t-primary`):
                     ifTheme(theme,
-                        // Within the scope, define theme-specific variables:
-                        vars({
-                            // 🎨 Regular Style:
-                            [themeVariantVars.regularBackg  ] : colorConfigVars[`${theme}Base`], // base strong color
-                            [themeVariantVars.regularForeg  ] : colorConfigVars[`${theme}Flip`], // max-contrast color
-                            [themeVariantVars.regularDecor  ] : colorConfigVars[`${theme}Flip`], // max-contrast color
-                            [themeVariantVars.regularBorder ] : colorConfigVars[`${theme}Bold`], // strong separator
-                            [themeVariantVars.regularRing   ] : colorConfigVars[`${theme}Soft`], // attention color
-                            
-                            
-                            
-                            // 🌸 Mild Style:
-                            [themeVariantVars.mildBackg     ] : colorConfigVars[`${theme}Mild`], // comfort background
-                            [themeVariantVars.mildForeg     ] : colorConfigVars[`${theme}Text`], // readable foreground
-                            [themeVariantVars.mildDecor     ] : colorConfigVars[`${theme}Face`], // fair-contrast icon
-                            [themeVariantVars.mildBorder    ] : colorConfigVars[`${theme}Thin`], // fair separator
-                            
-                            
-                            
-                            // 🧊 Outlined Style:
-                            [themeVariantVars.outlinedForeg ] : colorConfigVars[`${theme}Face`], // edge-contrast foreground
-                            [themeVariantVars.outlinedDecor ] : colorConfigVars[`${theme}Face`], // edge-contrast icon
-                            [themeVariantVars.outlinedBorder] : colorConfigVars[`${theme}Edge`], // edge separator
-                        })
+                        // Within this theme scope, define component surface colors across all variants:
+                        rules(
+                            (['regular', 'mild', 'outlined'] as const).flatMap((variantToken) =>
+                                (['backg', 'foreg', 'decor', 'border', 'ring'] as const).map((surfaceToken) => {
+                                    // Skip cases where no specific surface is needed:
+                                    if (
+                                        // Outlined background is always transparent → no specific surface needed:
+                                        ((surfaceToken === 'backg') && (variantToken === 'outlined'))
+                                        
+                                        ||
+                                        
+                                        // Rings always use the regular surface → no mild/outlined surface needed:
+                                        ((surfaceToken === 'ring') && (variantToken !== 'regular'))
+                                    ) return neverRule(); // Nothing to render.
+                                    
+                                    
+                                    
+                                    // Resolve the shade token for the current variant and surface:
+                                    const shadeToken = colorTokenMap[variantToken][surfaceToken];
+                                    
+                                    // Define component surface color with the appropriate shade color:
+                                    return vars({
+                                        [themeVariantVars[`${variantToken}${startsCapitalized(surfaceToken)}` as keyof typeof themeVariantVars]]:
+                                            colorConfigVars[`${theme}${shadeToken}`],
+                                    });
+                                })
+                            )
+                        ),
                     )
                 )
             ),
@@ -104,28 +121,35 @@ export const usingThemeVariant = (): CssThemeVariant => {
  */
 export const usingThemeOverride = <TTheme extends string = BasicTheme>(theme: TTheme | null): CssRule => { /* eslint css-hooks/enforce-hook-conventions: 'off' */
     return style(
-        vars({
-            // 🎨 Regular Style:
-            [themeVariantVars.regularBackgOverride  ] : theme ? colorConfigVars[`${theme}Base`] : 'unset', // base strong color
-            [themeVariantVars.regularForegOverride  ] : theme ? colorConfigVars[`${theme}Flip`] : 'unset', // max-contrast color
-            [themeVariantVars.regularDecorOverride  ] : theme ? colorConfigVars[`${theme}Flip`] : 'unset', // max-contrast color
-            [themeVariantVars.regularBorderOverride ] : theme ? colorConfigVars[`${theme}Bold`] : 'unset', // strong separator
-            [themeVariantVars.regularRingOverride   ] : theme ? colorConfigVars[`${theme}Soft`] : 'unset', // attention color
-            
-            
-            
-            // 🌸 Mild Style:
-            [themeVariantVars.mildBackgOverride     ] : theme ? colorConfigVars[`${theme}Mild`] : 'unset', // comfort background
-            [themeVariantVars.mildForegOverride     ] : theme ? colorConfigVars[`${theme}Text`] : 'unset', // readable foreground
-            [themeVariantVars.mildDecorOverride     ] : theme ? colorConfigVars[`${theme}Face`] : 'unset', // fair-contrast icon
-            [themeVariantVars.mildBorderOverride    ] : theme ? colorConfigVars[`${theme}Thin`] : 'unset', // fair separator
-            
-            
-            
-            // 🧊 Outlined Style:
-            [themeVariantVars.outlinedForegOverride ] : theme ? colorConfigVars[`${theme}Face`] : 'unset', // edge-contrast fore
-            [themeVariantVars.outlinedDecorOverride ] : theme ? colorConfigVars[`${theme}Face`] : 'unset', // edge-contrast icon
-            [themeVariantVars.outlinedBorderOverride] : theme ? colorConfigVars[`${theme}Edge`] : 'unset', // edge separator
-        })
+        // Override component surface colors across all variants:
+        rules(
+            (['regular', 'mild', 'outlined'] as const).flatMap((variantToken) =>
+                (['backg', 'foreg', 'decor', 'border', 'ring'] as const).map((surfaceToken) => {
+                    // Skip cases where no color override is needed:
+                    if (
+                        // Outlined background is always transparent → no override needed:
+                        ((surfaceToken === 'backg') && (variantToken === 'outlined'))
+                        
+                        ||
+                        
+                        // Rings always use the regular override → no mild/outlined overrides:
+                        ((surfaceToken === 'ring') && (variantToken !== 'regular'))
+                    ) return neverRule(); // Nothing to render.
+                    
+                    
+                    
+                    // Resolve the shade token for the current variant and surface:
+                    const shadeToken = colorTokenMap[variantToken][surfaceToken];
+                    
+                    // Define component surface color with the appropriate shade color:
+                    return vars({
+                        [themeVariantVars[`${variantToken}${startsCapitalized(surfaceToken)}Override` as keyof typeof themeVariantVars]]:
+                            theme
+                                ? colorConfigVars[`${theme}${shadeToken}`] // Use the specified theme's shade color.
+                                : 'unset', // Clear the existing override.
+                    });
+                })
+            )
+        ),
     );
 };
