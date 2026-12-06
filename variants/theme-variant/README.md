@@ -1,14 +1,21 @@
-# @reusable-ui/theme-variant 📦  
+# @reusable-ui/theme-variant 📦
 
-A utility for managing themes consistently across React components.  
-Provides hooks and CSS helpers for theme resolution and conditional styling — ideal for buttons, cards, badges, input fields, and any themeable UI elements.
+**theme-variant** varies component appearance by theme color options (`primary`, `secondary`, `success`, `warning`, `danger`, etc.).
+
+It maps component surface colors (background, foreground, decoration, border, and ring) across `regular`, `mild`, and `outlined` variants to the shades of the active theme, exposing them as CSS variables.
+It does not implement visual styling itself — built-in features, styling authors, and downstream features consume these resolved surface colors to style backgrounds, text, icons and graphics, borders, focus indicators, shadows, and more, while keeping everything in harmony with the active theme.
+
+With **theme-variant**, you can:
+
+- **Build themeable components** such as buttons, cards, badges, and input fields.
+- **Keep component visuals harmonious** by driving backgrounds, text, icons/graphics, borders, focus indicators, and shadows from a cohesive theme.
+- **Drive conditional styles** by targeting theme-specific CSS selectors.
 
 ## ✨ Features
-✔ Declarative theme tokens (`primary`, `secondary`, `danger`, etc.) with support for custom values  
-✔ Automatic CSS class generation (`.t-primary`, `.t-secondary`, etc.)  
-✔ Fallback mechanism for default theme resolution  
-✔ CSS selectors and conditional rule helpers for theme-aware styling  
-✔ Seamless integration across layout, appearance, and color systems
+✔ Semantic theme tokens including `primary`, `secondary`, `success`, `warning`, `danger`, and custom themes  
+✔ Surface color variables (background, foreground, decoration, border, and ring) across `regular`, `mild`, and `outlined` variants  
+✔ CSS selectors and conditional rule helpers for theme-specific styling  
+✔ Temporarily override the active theme for conditional states such as **error**, **success**, or **warning**  
 
 ## 📦 Installation
 Install **@reusable-ui/theme-variant** via npm or yarn:

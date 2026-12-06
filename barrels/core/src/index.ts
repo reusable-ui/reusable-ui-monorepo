@@ -55,7 +55,7 @@ export * from '@reusable-ui/config-variant'                     // Creates confi
 /*peer*/ export * from '@reusable-ui/orientation-variant'       // Varies component appearance by horizontal or vertical orientation.
 /*peer*/ export * from '@reusable-ui/flow-direction-variant'    // Varies component appearance by flow direction toward the start or end edge.
 /*peer*/ export * from '@reusable-ui/size-variant'              // Varies component appearance by size options (sm, md, lg).
-/*peer*/ export * from '@reusable-ui/theme-variant'             // Varies component appearance by thematic color options (primary, success, danger, etc).
+/*peer*/ export * from '@reusable-ui/theme-variant'             // Varies component appearance by theme color options (primary, secondary, success, warning, danger, etc.).
 /*peer*/ export * from '@reusable-ui/emphasized-variant'        // Varies component appearance by emphasizing its visual presentation (a bolder look).
 /*peer*/ export * from '@reusable-ui/mild-variant'              // Varies component appearance by optimize for reading experience (increase contrast and desaturate its color).
 /*peer*/ export * from '@reusable-ui/outlined-variant'          // Varies component appearance for preserving background content or image (transparent body with constrast border).
