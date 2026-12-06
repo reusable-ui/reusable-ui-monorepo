@@ -127,8 +127,9 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
             
             ...rules(
                 (['backg', 'foreg', 'decor', 'border', 'ring'] as const).flatMap((surfaceToken) =>
-                    (['regular', 'mild', 'outlined'] as const).map((variantToken) =>
-                        (
+                    (['regular', 'mild', 'outlined'] as const).map((variantToken) => {
+                        // Skip cases where no color override is needed:
+                        if (
                             // Outlined background is always transparent → no override needed:
                             ((surfaceToken === 'backg') && (variantToken === 'outlined'))
                             
@@ -136,9 +137,12 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                             
                             // Rings always use the regular override → no mild/outlined overrides:
                             ((surfaceToken === 'ring') && (variantToken !== 'regular'))
-                        )
-                        ? neverRule() // Nothing to render.
-                        : vars({
+                        ) return neverRule(); // Nothing to render.
+                        
+                        
+                        
+                        // Override component surface colors across all variants with validity-aware colors:
+                        return vars({
                             /**
                              * Color override logic:
                              * - Fully unvalidated              → `unset` (no color override, use current theme color).
@@ -178,8 +182,8 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                                 themeVariantVars[`${variantToken}${startsCapitalized(surfaceToken)}` as keyof typeof themeVariantVars],
                                 unvalidatedWeight
                             ),
-                        })
-                    )
+                        });
+                    })
                 )
             ),
         }),
