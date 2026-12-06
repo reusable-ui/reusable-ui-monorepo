@@ -54,7 +54,7 @@ export const colorTokenMap = (() => {
         decor  : 'Flip',       // A high-contrast decoration color.
         border : 'Bold',       // A strong border color.
         ring   : 'Soft',       // An effect color.
-    };
+    } as const;
     
     const mild = {
         backg  : 'Mild',       // A softer background color.
@@ -62,7 +62,7 @@ export const colorTokenMap = (() => {
         decor  : 'Face',       // A high-saturation decoration color.
         border : 'Thin',       // A softer border color.
         ring   : regular.ring, // No mild-specific ring color (use regular).
-    };
+    } as const;
     
     const outlined = {
         backg  : null,         // No background color (transparent).
@@ -70,7 +70,7 @@ export const colorTokenMap = (() => {
         decor  : 'Face',       // A high-saturation decoration color.
         border : 'Edge',       // A high-saturation border color.
         ring   : regular.ring, // No outlined-specific ring color (use regular).
-    };
+    } as const;
     
     return {
         regular,
