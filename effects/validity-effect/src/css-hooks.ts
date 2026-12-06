@@ -126,6 +126,7 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
             }),
             
             ...rules(
+                // Override component surface colors across all variants with validity-aware interpolation colors:
                 (['regular', 'mild', 'outlined'] as const).flatMap((variantToken) =>
                     (['backg', 'foreg', 'decor', 'border', 'ring'] as const).map((surfaceToken) => {
                         // Skip cases where no color override is needed:
@@ -144,7 +145,7 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                         // Resolve the shade token for the current variant and surface:
                         const shadeToken = colorTokenMap[variantToken][surfaceToken];
                         
-                        // Override component surface colors across all variants with validity-aware colors:
+                        // Define component surface color override with validity-aware interpolation color:
                         return vars({
                             /**
                              * Color override logic:
