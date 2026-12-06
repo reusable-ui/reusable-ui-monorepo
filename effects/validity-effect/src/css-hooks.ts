@@ -126,16 +126,16 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
             }),
             
             ...rules(
-                (['backg', 'foreg', 'decor', 'border', 'ring'] as const).flatMap((surfaceRole) =>
-                    (['regular', 'mild', 'outlined'] as const).map((variantRole) =>
+                (['backg', 'foreg', 'decor', 'border', 'ring'] as const).flatMap((surfaceToken) =>
+                    (['regular', 'mild', 'outlined'] as const).map((variantToken) =>
                         (
                             // Outlined background is always transparent → no override needed:
-                            ((surfaceRole === 'backg') && (variantRole === 'outlined'))
+                            ((surfaceToken === 'backg') && (variantToken === 'outlined'))
                             
                             ||
                             
                             // Rings always use the regular override → no mild/outlined overrides:
-                            ((surfaceRole === 'ring') && (variantRole !== 'regular'))
+                            ((surfaceToken === 'ring') && (variantToken !== 'regular'))
                         )
                         ? neverRule() // Nothing to render.
                         : vars({
@@ -161,21 +161,21 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
                              *   Preserves smooth transitions while keeping opacity stable.
                              * - This two-stage process preserves smooth transitions while ensuring opacity remains stable.
                              */
-                            [themeVariantVars[`${variantRole}${startsCapitalized(surfaceRole)}Override` as keyof typeof themeVariantVars]]: colorMix(
+                            [themeVariantVars[`${variantToken}${startsCapitalized(surfaceToken)}Override` as keyof typeof themeVariantVars]]: colorMix(
                                 // Step 1: resolve discrete validity color (valid vs. invalid).
                                 colorMix(
                                     // Valid color:
-                                    colorConfigVars[`${validTheme}${colorTokenMap[variantRole][surfaceRole]}`],
+                                    colorConfigVars[`${validTheme}${colorTokenMap[variantToken][surfaceToken]}`],
                                     validSwitch,
                                     
                                     // Invalid color:
-                                    colorConfigVars[`${invalidTheme}${colorTokenMap[variantRole][surfaceRole]}`],
+                                    colorConfigVars[`${invalidTheme}${colorTokenMap[variantToken][surfaceToken]}`],
                                     invalidSwitch
                                 ),
                                 validityWeight,
                                 
                                 // Step 2: blend with current theme color (smooth interpolation).
-                                themeVariantVars[`${variantRole}${startsCapitalized(surfaceRole)}` as keyof typeof themeVariantVars],
+                                themeVariantVars[`${variantToken}${startsCapitalized(surfaceToken)}` as keyof typeof themeVariantVars],
                                 unvalidatedWeight
                             ),
                         })
