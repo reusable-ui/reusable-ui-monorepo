@@ -126,8 +126,8 @@ export const usingValidityEffect = (options?: CssValidityEffectOptions): CssVali
             }),
             
             ...rules(
-                (['backg', 'foreg', 'decor', 'border', 'ring'] as const).flatMap((surfaceToken) =>
-                    (['regular', 'mild', 'outlined'] as const).map((variantToken) => {
+                (['regular', 'mild', 'outlined'] as const).flatMap((variantToken) =>
+                    (['backg', 'foreg', 'decor', 'border', 'ring'] as const).map((surfaceToken) => {
                         // Skip cases where no color override is needed:
                         if (
                             // Outlined background is always transparent → no override needed:
