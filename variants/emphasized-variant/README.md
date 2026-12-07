@@ -12,7 +12,7 @@ With **emphasized-variant**, you can:
 - **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Declarative emphasized modes including `true`, `false`, or `inherit` / `invert`  
+✔ Declarative emphasized modes including `true` (emphasized), `false` (not-emphasized), or `inherit` / `invert`  
 ✔ Boolean-like flag variables for conditional, gated styling  
 ✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for emphasized-aware styling  
