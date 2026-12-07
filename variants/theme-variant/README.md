@@ -2,7 +2,7 @@
 
 **theme-variant** varies component appearance by theme color options (`primary`, `secondary`, `success`, `warning`, `danger`, etc.).
 
-It maps component surface colors (background, foreground, decoration, border, and ring) across `regular`, `mild`, and `outlined` variants to the shades of the active theme, exposing them as CSS variables.
+It maps component surface colors (background, foreground, decoration, border, and ring) across `regular`, `mild`, and `outlined` variants to the color shades of the active theme, exposing them as CSS variables.
 It does not implement visual styling itself — built-in features, styling authors, and downstream features consume these resolved surface colors to style backgrounds, text, icons and graphics, borders, focus indicators, shadows, and more, while keeping everything in harmony with the active theme.
 
 With **theme-variant**, you can:
