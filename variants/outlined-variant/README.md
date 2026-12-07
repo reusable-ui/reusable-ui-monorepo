@@ -1,13 +1,21 @@
-# @reusable-ui/outlined-variant 📦  
+# @reusable-ui/outlined-variant 📦
 
-A utility for managing visual outline consistently across React components.  
-Provides hooks and CSS helpers for outline resolution and conditional styling — ideal for buttons, cards, badges, alerts, or any component that benefits from bordered emphasis.
+**outlined-variant** varies component appearance by outlined mode (backgroundless, sharp border presentation).
+
+It resolves outlined state and exposes CSS variables (`--isOutlined`, `--notOutlined`, `--outlinedFactor`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional outlined mode and visual rules.
+
+With **outlined-variant**, you can:
+
+- **Build outline-aware components** such as buttons, cards, badges, alerts, and components that preserve underlying backgrounds or imagery.
+- **Support flexible `outlined` prop modes** including boolean states (`true` / `false`), or `inherit` / `invert` relative to the parent.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Boolean-based outlined variant with inheritance and inversion  
-✔ Hook-based resolution with customizable fallback behavior  
+✔ Declarative outlined modes including `true` (outlined), `false` (not-outlined), or `inherit` / `invert`  
+✔ Boolean-like flag variables for conditional, gated styling  
+✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for outlined-aware styling  
-✔ Seamless integration across appearance, layout, and interaction systems
 
 ## 📦 Installation
 Install **@reusable-ui/outlined-variant** via npm or yarn:

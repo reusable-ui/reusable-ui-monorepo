@@ -58,7 +58,7 @@ export * from '@reusable-ui/config-variant'                     // Creates confi
 /*peer*/ export * from '@reusable-ui/theme-variant'             // Varies component appearance by theme color options (primary, secondary, success, warning, danger, etc.).
 /*peer*/ export * from '@reusable-ui/emphasized-variant'        // Varies component appearance by visual emphasis.
 /*peer*/ export * from '@reusable-ui/mild-variant'              // Varies component appearance by mild mode (reading-friendly presentation).
-/*peer*/ export * from '@reusable-ui/outlined-variant'          // Varies component appearance for preserving background content or image (transparent body with constrast border).
+/*peer*/ export * from '@reusable-ui/outlined-variant'          // Varies component appearance by outlined mode (backgroundless, sharp border presentation).
 /*peer*/ export * from '@reusable-ui/stripped-variant'          // Varies component appearance to blend with parent layout (stripping out the border and padding).
 
 // Variant utilities:
