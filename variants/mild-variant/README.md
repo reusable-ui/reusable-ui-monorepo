@@ -1,13 +1,21 @@
-# @reusable-ui/mild-variant 📦  
+# @reusable-ui/mild-variant 📦
 
-A utility for managing mild styling (reading friendly) consistently across React components.  
-Provides hooks and CSS helpers for mild-enabled resolution and conditional styling — ideal for text fields, cards, descriptions, and any content-focused elements.
+**mild-variant** varies component appearance by mild mode (reading-friendly presentation).
+
+It resolves mild state and exposes CSS variables (`--isMild`, `--notMild`, `--mildFactor`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional reading mode and visual rules.
+
+With **mild-variant**, you can:
+
+- **Build reading-friendly components** such as text fields, cards, descriptions, and content-focused UI elements.
+- **Support flexible `mild` prop modes** including boolean states (`true` / `false`), or `inherit` / `invert` relative to the parent.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Boolean-based mild variant with inheritance and inversion  
-✔ Hook-based resolution with customizable fallback behavior  
+✔ Declarative mild modes including `true` (mild), `false` (not-mild), or `inherit` / `invert`  
+✔ Boolean-like flag variables for conditional, gated styling  
+✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for mild-aware styling  
-✔ Seamless integration across appearance, layout, and interaction systems
 
 ## 📦 Installation
 Install **@reusable-ui/mild-variant** via npm or yarn:
