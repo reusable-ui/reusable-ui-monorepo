@@ -54,7 +54,7 @@ export * from '@reusable-ui/config-variant'                     // Creates confi
 // - Requires to be installed as peer dependencies as these variants act as single source of truth and may contain React Context for inheritance mechanism.
 /*peer*/ export * from '@reusable-ui/orientation-variant'       // Varies component appearance by horizontal or vertical orientation.
 /*peer*/ export * from '@reusable-ui/flow-direction-variant'    // Varies component appearance by flow direction toward the start or end edge.
-/*peer*/ export * from '@reusable-ui/size-variant'              // Varies component appearance by size options (sm, md, lg).
+/*peer*/ export * from '@reusable-ui/size-variant'              // Varies component appearance by size options (sm, md, lg, or custom sizes).
 /*peer*/ export * from '@reusable-ui/theme-variant'             // Varies component appearance by theme color options (primary, secondary, success, warning, danger, etc.).
 /*peer*/ export * from '@reusable-ui/emphasized-variant'        // Varies component appearance by visual emphasis.
 /*peer*/ export * from '@reusable-ui/mild-variant'              // Varies component appearance by mild mode (reading-friendly presentation).

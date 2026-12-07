@@ -1,15 +1,21 @@
-# @reusable-ui/size-variant 📦  
+# @reusable-ui/size-variant 📦
 
-A utility for managing sizes consistently across React components.  
-Provides hooks and CSS helpers for size resolution and conditional styling — ideal for buttons, cards, badges, input fields, and any scalable UI elements.
+**size-variant** varies component appearance by size options (`sm`, `md`, `lg`, or custom sizes).
+
+It resolves the active size and overrides base CSS configuration variables with size-specific suffixed counterparts (e.g., overriding `--fontSize` or `--rounded` with `--fontSizeSm` or `--roundedSm`).
+It does not implement visual styling itself — styling authors and downstream features consume the overridden configuration variables to drive scalable layout and visual rules.
+
+With **size-variant**, you can:
+
+- **Build scalable components** such as buttons, cards, badges, input fields, and scalable UI elements.
+- **Support flexible `size` prop options** including size tokens (`sm`, `md`, `lg`, or custom tokens) and parent inheritance (`inherit`).
+- **Drive size-aware styles** using CSS selectors, conditional rule helpers, and size-mapped configuration variables.
 
 ## ✨ Features
-✔ Declarative size tokens (`sm`, `md`, `lg`) with support for custom values  
-✔ Relative size inheritance via `size='inherit'`  
-✔ Automatic CSS class generation (`s-sm`, `s-md`, `s-lg`, etc.)  
-✔ Fallback mechanism for default size resolution  
+✔ Declarative size tokens including `sm`, `md`, `lg`, custom tokens, or `inherit`  
+✔ Automatic resolution of size-specific configuration variables with fallback to base values  
+✔ Fallback handling when `size` is omitted or unsupported  
 ✔ CSS selectors and conditional rule helpers for size-aware styling  
-✔ Seamless integration across layout, appearance, and spacing systems
 
 ## 📦 Installation
 Install **@reusable-ui/size-variant** via npm or yarn:
