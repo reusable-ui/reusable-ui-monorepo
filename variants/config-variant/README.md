@@ -2,7 +2,7 @@
 
 **config-variant** creates config-driven variants that override base CSS configuration variables with variant-specific counterparts.
 
-It provides a reactive CSS helper (`usingConfigVariant`) that maps active variant tokens to scoped overrides (e.g., overriding `--fontSize` or `--rounded` with `--fontSizeSm` or `--roundedSm`) — powering `*-variant` packages across the ecosystem (such as `size-variant`, `featured-variant`, and `density-variant`).
+It provides a reactive CSS helper (`usingConfigVariant`) that maps variant tokens to scoped overrides (e.g., overriding `--fontSize` or `--rounded` with `--fontSizeSm` or `--roundedSm`) — powering `*-variant` packages across the ecosystem (such as `size-variant`, `featured-variant`, and `density-variant`).
 
 With **config-variant**, you can:
 
