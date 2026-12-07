@@ -1,13 +1,21 @@
-# @reusable-ui/emphasized-variant 📦  
+# @reusable-ui/emphasized-variant 📦
 
-A utility for managing visual emphasis consistently across React components.  
-Provides hooks and CSS helpers for emphasis resolution and conditional styling — ideal for buttons, cards, badges, alerts, or any component that requires visual prioritization.
+**emphasized-variant** varies component appearance by visual emphasis.
+
+It resolves emphasized state and exposes CSS variables (`--isEmphasized`, `--notEmphasized`, `--emphasizedFactor`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional emphasis and visual rules.
+
+With **emphasized-variant**, you can:
+
+- **Build emphasis-aware components** such as buttons, cards, badges, alerts, and prioritized UI elements.
+- **Support flexible `emphasized` prop modes** including boolean states (`true` / `false`), or `inherit` / `invert` relative to the parent.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Boolean-based emphasized variant with inheritance and inversion  
-✔ Hook-based resolution with customizable fallback behavior  
+✔ Declarative emphasized modes including `true`, `false`, or `inherit` / `invert`  
+✔ Boolean-like flag variables for conditional, gated styling  
+✔ Numeric factor variable for conditional, formula-driven styling  
 ✔ CSS selectors and conditional rule helpers for emphasized-aware styling  
-✔ Seamless integration across appearance, layout, and interaction systems
 
 ## 📦 Installation
 Install **@reusable-ui/emphasized-variant** via npm or yarn:
