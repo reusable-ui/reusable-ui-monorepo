@@ -1,13 +1,20 @@
-# @reusable-ui/stripped-variant 📦  
+# @reusable-ui/stripped-variant 📦
 
-A utility for managing stripped styling (frameless, minimal layout) consistently across React components.  
-Provides hooks and CSS helpers for stripped resolution and conditional styling — ideal for lists, cards, tables, and any layout elements.
+**stripped-variant** varies component appearance for seamless embedding (frameless, minimal layout) within parent layouts.
+
+It resolves stripped state and exposes CSS variables (`--isStripped`, `--notStripped`) for conditional styling.
+It does not implement visual styling itself — styling authors and downstream features consume these variables to drive conditional framing and layout rules.
+
+With **stripped-variant**, you can:
+
+- **Build seamlessly embedded components** such as lists, cards, tables, and frameless layout elements.
+- **Support flexible `stripped` prop modes** including boolean states (`true` / `false`), or custom string tokens (`'flat'`, `'flush'`, `'joined'`, etc.).
+- **Drive conditional styles** using boolean-like flag gates, CSS selectors, and conditional rule helpers.
 
 ## ✨ Features
-✔ Boolean-based stripped variant (default), extendable to string tokens for advanced layout modes
-✔ Hook-based resolution with customizable fallback behavior  
+✔ Declarative stripped modes including `true` (fully stripped), `false` (normally framed), or custom string tokens (`'flat'`, `'flush'`, `'joined'`, etc.)  
+✔ Boolean-like flag variables for conditional, gated styling  
 ✔ CSS selectors and conditional rule helpers for stripped-aware styling  
-✔ Seamless integration across appearance, spacings, and layout systems
 
 ## 📦 Installation
 Install **@reusable-ui/stripped-variant** via npm or yarn:
