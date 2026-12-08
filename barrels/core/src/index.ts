@@ -61,9 +61,6 @@ export * from '@reusable-ui/config-variant'                     // Creates confi
 /*peer*/ export * from '@reusable-ui/outlined-variant'          // Varies component appearance by outlined mode (backgroundless, sharp border presentation).
 /*peer*/ export * from '@reusable-ui/stripped-variant'          // Varies component appearance for seamless embedding (frameless, minimal layout) within parent layouts.
 
-// Variant utilities:
-export * from '@reusable-ui/styling-variants'                   // Clones a component variant set (size, theme, emphasized, mild, and outlined) to sibling companion component for unifying the whole theming appearance.
-
 
 
 // Reusable-ui features:

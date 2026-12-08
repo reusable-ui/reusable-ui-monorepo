@@ -80,7 +80,6 @@
     "variants/mild-variant",
     "variants/outlined-variant",
     "variants/stripped-variant",
-    "variants/styling-variants",
     "features/background-feature",
     "features/foreground-feature",
     "features/decoration-feature",

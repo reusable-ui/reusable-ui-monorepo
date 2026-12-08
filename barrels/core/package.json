@@ -92,7 +92,6 @@
     "@reusable-ui/stacked-layout": "^7.0.0",
     "@reusable-ui/strict-props": "^7.0.0",
     "@reusable-ui/styles": "^7.0.0",
-    "@reusable-ui/styling-variants": "^7.0.0",
     "@reusable-ui/switch-variant": "^7.0.0",
     "@reusable-ui/timers": "^7.0.0",
     "@reusable-ui/transition-state": "^7.0.0",

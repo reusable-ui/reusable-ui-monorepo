@@ -40,7 +40,6 @@
 @reusable-ui/mild-variant               SWITCH_BASED
 @reusable-ui/outlined-variant           SWITCH_BASED
 @reusable-ui/stripped-variant           SWITCH_BASED
-@reusable-ui/styling-variants
 
 // Reusable-ui variants: (planned):
 |-----------------------------|-----------------|----------------------------------|-----------|----------|----------------|------------------|---------------------------------------------------------------|
