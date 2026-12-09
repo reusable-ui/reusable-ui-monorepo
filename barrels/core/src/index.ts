@@ -151,7 +151,7 @@ export * from '@reusable-ui/interaction-state'                  // Creates user-
 
 // Effect interpolations:
 // - Not directly ready-to-use to be implemented in components.
-export * from '@reusable-ui/filter-effect'                      // Applies the configured CSS-filter values proportional to the given active factor (0 → unapplied, 0.5 → partially applied, 1 → fully applied).
+export * from '@reusable-ui/filter-effect'                      // Applies configured CSS filter values proportionally to the given active factor (0 → unapplied, 0.5 → partially applied, 1 → fully applied), smoothly animating as the factor progresses.
 
 // Effect implementations:
 // - Ready-to-use to be implemented in components.
