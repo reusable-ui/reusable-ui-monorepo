@@ -105,40 +105,41 @@ export * from '@reusable-ui/padding-feature'                    // Resolves the 
 
 // State resolvers:
 // - Not directly ready-to-use to be implemented in components.
-export * from '@reusable-ui/effective-state'                    // Resolves effective state value from props, with optional behaviors like range clamping, context cascading, and external observation.
-export * from '@reusable-ui/observer-state'                     // Observes live conditions (typically a DOM interaction) and reactively emits a resolved state whenever that condition changes.
+export * from '@reusable-ui/effective-state'                    // Resolves effective state values from component props — with optional behaviors like range clamping, contextual cascading, and external observation.
+export * from '@reusable-ui/observer-state'                     // Observes live conditions (such as DOM events or external signals) and reactively emits state updates.
 
 // State bases:
 // - Not directly ready-to-use to be implemented in components.
 // - Used for creating any state implementations with minimal code.
 
 // Animation state bases:
-export * from '@reusable-ui/animation-state'                    // Tracks whenever a given animation is still running or has been ended.
+export * from '@reusable-ui/animation-state'                    // Tracks animation lifecycle phases (started, running, ended, canceled) to coordinate state progression.
 
-// Task state bases:
-export * from '@reusable-ui/ephemeral-state'                    // Tracks whether a task has been completed and animates short-lived UI feedback whenever a new activity status (e.g, copied, deleted) is set. Base: animation-state.
-export * from '@reusable-ui/activity-state'                     // Tracks whether a task is still in progress and repeatedly animates ongoing activity as long as the activity status (e.g, downloading, processing) remains active. Base: animation-state.
+// Status & activity state bases:
+export * from '@reusable-ui/ephemeral-state'                    // Creates one-shot notification states for brief events or completions (e.g., saved, copied, deleted).
+export * from '@reusable-ui/activity-state'                     // Creates ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).
 
-// Flip-flop state bases:
-export * from '@reusable-ui/transition-state'                   // Tracks whether a status has been changed and animates the change transition whenever the status (either by system or user) changes (e.g, offline → online, unselected → selected). Base: animation-state.
-export * from '@reusable-ui/feedback-state'                     // Tracks whether a system's status has been updated and animates the change transition whenever the system's status updates (e.g, offline → online, enabled → disabled). Base: transition-state.
-export * from '@reusable-ui/interaction-state'                  // Tracks the user's state intent and animates the change transition whenever it changes (e.g, unselected → selected, collapsed → expanded). Base: transition-state.
+// Transition state bases:
+export * from '@reusable-ui/transition-state'                   // Creates discrete transition states that track value changes between distinct modes or statuses.
+export * from '@reusable-ui/feedback-state'                     // Creates system-driven feedback states that reflect external or system condition updates (e.g., offline → online, enabled → disabled).
+export * from '@reusable-ui/interaction-state'                  // Creates user-driven interaction states that respond to direct user intent to change (e.g., unselected → selected, collapsed → expanded).
 
 // State implementations:
 // - Ready-to-use to be implemented in components.
 // - Requires to be installed as peer dependencies as these states act as single source of truth and may contain React Context for inheritance mechanism.
-/*peer*/ export * from '@reusable-ui/sort-state'                // Tracks whether some items are currently being sorted while also provides the original positions of unsorted items to be animated. Base: ephemeral-state.
-/*peer*/ export * from '@reusable-ui/excited-state'             // Tracks whether a component is continously in excited state and repeatedly animates the excitement. Base: activity-state.
-/*peer*/ export * from '@reusable-ui/disabled-state'            // Tracks whether a component is in enabled or disabled state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/read-only-state'           // Tracks whether a component is in editable or read-only state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/focus-state'               // Tracks whether a component is in focused or blurred state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/hover-state'               // Tracks whether a component is in hovered or unhovered state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/press-state'               // Tracks whether a component is in pressed or released state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/validity-state'            // Tracks whether a component is in valid, invalid, or unvalidated (unchecked) state and animates the change transition whenever it changes. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/drag-state'                // Tracks pointer coordinates continously during press-and-hold gestures and animates the change transition whenever the gesture activates or releases. Base: feedback-state.
-/*peer*/ export * from '@reusable-ui/active-state'              // Tracks the user's activation intent and animates the change transition whenever it changes. Base: interaction-state.
-/*peer*/ export * from '@reusable-ui/collapse-state'            // Tracks the user's expansion intent and animates the change transition whenever it changes. Base: interaction-state.
-/*peer*/ export * from '@reusable-ui/view-state'                // Tracks the user's view-switching intent and animates the view transition whenever it switches. Base: interaction-state.
+// - Helping users understand what's happening on the component (user-aided state).
+/*peer*/ export * from '@reusable-ui/sort-state'                // Allows component items to reorder smoothly to give users clear visual confirmation of sorting.
+/*peer*/ export * from '@reusable-ui/excited-state'             // Allows components to enter an excited state to draw user attention.
+/*peer*/ export * from '@reusable-ui/disabled-state'            // Allows components to become disabled to show that interaction is unavailable.
+/*peer*/ export * from '@reusable-ui/read-only-state'           // Allows components to enter read-only mode to show that content cannot be edited.
+/*peer*/ export * from '@reusable-ui/focus-state'               // Allows components to become focused to show which element is currently targeted for interaction.
+/*peer*/ export * from '@reusable-ui/hover-state'               // Allows components to enter a hover state to signal interactivity and distinguish them from static content.
+/*peer*/ export * from '@reusable-ui/press-state'               // Allows components to enter a pressed state to give visual confirmation of a user action.
+/*peer*/ export * from '@reusable-ui/validity-state'            // Allows components to enter a valid or invalid state to show whether user input or selection is valid.
+/*peer*/ export * from '@reusable-ui/drag-state'                // Allows components to enter a drag state to show that the element is actively being moved or repositioned.
+/*peer*/ export * from '@reusable-ui/active-state'              // Allows components to enter an active state to show that the element is currently engaged.
+/*peer*/ export * from '@reusable-ui/collapse-state'            // Allows components to collapse into a compact form to save space.
+/*peer*/ export * from '@reusable-ui/view-state'                // Allows components to switch between views for in-component navigation.
 
 
 
