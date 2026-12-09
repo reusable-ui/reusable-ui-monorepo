@@ -155,17 +155,17 @@ export * from '@reusable-ui/filter-effect'                      // Applies the c
 
 // Effect implementations:
 // - Ready-to-use to be implemented in components.
-export * from '@reusable-ui/sort-effect'                        // Animates items into their new sorted order to make components visually rearranged during sorting.
-export * from '@reusable-ui/excited-effect'                     // Blinks the component surface by zooming in and flashing color to make components visually highlighted when excited. Base: filter-effect.
-export * from '@reusable-ui/disabled-effect'                    // De-emphasizes the entire component surface to make components visually muted when disabled. Base: filter-effect.
-export * from '@reusable-ui/focus-effect'                       // Highlights components with a ring indicator to make components visually distinct and signaling readiness for interaction.
-export * from '@reusable-ui/hover-effect'                       // Signals interactivity to make components visually responsive and clearly distinguishable from static content. Base: filter-effect.
-export * from '@reusable-ui/press-effect'                       // Acknowledges user input to make components visually confirming command when pressed (clicked). Base: filter-effect.
-export * from '@reusable-ui/validity-effect'                    // Switches component's theme colors to success/danger to make components visually verified when valid/invalid.
-export * from '@reusable-ui/drag-effect'                        // Follows the cursor movement to make components visually carried and repositioned while being dragged. Base: filter-effect.
-export * from '@reusable-ui/active-effect'                      // Emphasizes theme colors to make components visually stand out when active. Base: filter-effect.
-export * from '@reusable-ui/collapse-effect'                    // Slides-down/up the entire component surface to make components visually revealed or hidden as they expand or collapse.
-export * from '@reusable-ui/view-effect'                        // Slides between views to make components visually transitioned to the next view or step.
+export * from '@reusable-ui/sort-effect'                        // Styles and animates item reordering smoothly to give users clear visual confirmation of sorting.
+export * from '@reusable-ui/excited-effect'                     // Styles and animates components to draw user attention with lively visual emphasis.
+export * from '@reusable-ui/disabled-effect'                    // Styles and animates disabled components to show that interaction is unavailable.
+export * from '@reusable-ui/focus-effect'                       // Styles and animates focused components to show which element is currently targeted for interaction.
+export * from '@reusable-ui/hover-effect'                       // Styles and animates hovered components to signal interactivity and distinguish them from static content.
+export * from '@reusable-ui/press-effect'                       // Styles and animates pressed components to give visual confirmation of a user action.
+export * from '@reusable-ui/validity-effect'                    // Styles and animates editable components to show whether user input or selection is valid or invalid.
+export * from '@reusable-ui/drag-effect'                        // Styles and animates dragged components to show that the element is actively being moved or repositioned.
+export * from '@reusable-ui/active-effect'                      // Styles and animates active components to show that the element is currently engaged.
+export * from '@reusable-ui/collapse-effect'                    // Styles and animates collapsed components to save space cleanly.
+export * from '@reusable-ui/view-effect'                        // Styles and animates view transitions to support clear in-component navigation.
 
 
 
