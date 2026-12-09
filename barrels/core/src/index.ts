@@ -128,17 +128,17 @@ export * from '@reusable-ui/interaction-state'                  // Creates user-
 // - Ready-to-use to be implemented in components.
 // - Requires to be installed as peer dependencies as these states act as single source of truth and may contain React Context for inheritance mechanism.
 // - Helping users understand what's happening on the component (user-aided state).
-/*peer*/ export * from '@reusable-ui/sort-state'                // Allows component items to reorder smoothly to give users clear visual confirmation of sorting.
+/*peer*/ export * from '@reusable-ui/sort-state'                // Allows components to reorder items smoothly to give users clear visual confirmation of sorting.
 /*peer*/ export * from '@reusable-ui/excited-state'             // Allows components to enter an excited state to draw user attention.
 /*peer*/ export * from '@reusable-ui/disabled-state'            // Allows components to become disabled to show that interaction is unavailable.
 /*peer*/ export * from '@reusable-ui/read-only-state'           // Allows components to enter read-only mode to show that content cannot be edited.
 /*peer*/ export * from '@reusable-ui/focus-state'               // Allows components to become focused to show which element is currently targeted for interaction.
-/*peer*/ export * from '@reusable-ui/hover-state'               // Allows components to enter a hover state to signal interactivity and distinguish them from static content.
+/*peer*/ export * from '@reusable-ui/hover-state'               // Allows components to enter a hovered state to signal interactivity and distinguish them from static content.
 /*peer*/ export * from '@reusable-ui/press-state'               // Allows components to enter a pressed state to give visual confirmation of a user action.
-/*peer*/ export * from '@reusable-ui/validity-state'            // Allows components to enter a valid or invalid state to show whether user input or selection is valid.
+/*peer*/ export * from '@reusable-ui/validity-state'            // Allows components to enter a valid or invalid state to show whether user input or selection is valid or invalid.
 /*peer*/ export * from '@reusable-ui/drag-state'                // Allows components to enter a drag state to show that the element is actively being moved or repositioned.
 /*peer*/ export * from '@reusable-ui/active-state'              // Allows components to enter an active state to show that the element is currently engaged.
-/*peer*/ export * from '@reusable-ui/collapse-state'            // Allows components to collapse into a compact form to save space.
+/*peer*/ export * from '@reusable-ui/collapse-state'            // Allows components to collapse into a compact form to save space cleanly.
 /*peer*/ export * from '@reusable-ui/view-state'                // Allows components to switch between views for in-component navigation.
 
 
