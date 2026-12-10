@@ -131,7 +131,7 @@ export * from '@reusable-ui/interaction-state'                  // Creates user-
 /*peer*/ export * from '@reusable-ui/sort-state'                // Allows component items to reorder smoothly to give users clear visual confirmation of sorting.
 /*peer*/ export * from '@reusable-ui/excited-state'             // Allows components to enter an excited state to draw user attention.
 /*peer*/ export * from '@reusable-ui/disabled-state'            // Allows components to become disabled to signal that interaction is unavailable.
-/*peer*/ export * from '@reusable-ui/read-only-state'           // Allows components to enter read-only mode to show that content cannot be edited.
+/*peer*/ export * from '@reusable-ui/read-only-state'           // Allows components to enter read-only mode to signal that content cannot be edited.
 /*peer*/ export * from '@reusable-ui/focus-state'               // Allows components to become focused to show which element is currently targeted for interaction.
 /*peer*/ export * from '@reusable-ui/hover-state'               // Allows components to enter a hovered state to signal interactivity and distinguish them from static content.
 /*peer*/ export * from '@reusable-ui/press-state'               // Allows components to enter a pressed state to give visual confirmation of a user action.

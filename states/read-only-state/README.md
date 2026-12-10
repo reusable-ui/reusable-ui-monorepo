@@ -1,22 +1,23 @@
-# @reusable-ui/read-only-state 📦  
+# @reusable-ui/read-only-state 📦
 
-**read-only-state** is a reusable abstraction for managing editable/read-only states in UI components.  
-It provides a lifecycle-aware way to animate transitions between *editable* and *read-only* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**read-only-state** allows components to enter read-only mode to signal that content cannot be edited.
 
-Instead of manually toggling classes or setting up read-only context, read-only-state automatically manages editable/read-only classes and cascaded context, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for editable components — such as inputs, text areas, and editors — where editing must be constrained, while still giving implementors the flexibility to propagate or override read-only state across contexts.  
+It tracks read-only state and exposes CSS variables (`--isEditable`, `--isReadOnly`, `--readOnlyFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional read-only appearance and supporting transitions.
 
-With **read-only-state**, you get:  
-- Controlled editable/read-only constraints  
-- Transition animations tied to the read-only lifecycle  
-- Semantic styling variables (`isEditable`, `isReadOnly`, etc.) for fine-grained control  
-- Cascaded context support for parent-driven read-only state  
+With **read-only-state**, you can:
+
+- **Signal non-editable content** clearly on inputs, text areas, editors, and form fields with supporting transition animations.
+- **Propagate or override read-only state** cleanly across component hierarchies with context cascading and controlled prop.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware editable/read-only animations based on current read-only state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ Contextual override via `cascadeReadOnly` for parent-driven read-only state  
+✔ Tracks editable and read-only state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Supports context propagation and per-component overrides for parent-driven read-only state  
+✔ CSS selectors and conditional rule helpers for read-only-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/read-only-state** via npm or yarn:
