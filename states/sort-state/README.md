@@ -1,24 +1,26 @@
-# @reusable-ui/sort-state 📦  
+# @reusable-ui/sort-state 📦
 
-**sort-state** animates sorting transitions in sortable UI components (e.g. lists, galleries, grids) whenever a sorting activity occurs.  
-It makes the changes feel visible and intuitive by animating the items from their original unsorted positions into their new sorted order,
-instead of instantly reordering them with no feedback.  
+**sort-state** allows component items to reorder smoothly to give users clear visual confirmation of sorting.
 
-Without sort-state, updating items directly (e.g. `setItems(items.toSorted(...))`)
-reorders items immediately, without visual feedback of *how* items moved.  
-With sort-state, item positions are snapshotted before and after the sort,
-and each item smoothly animates into place — clearly conveying the change.  
+It makes sorting transitions feel visible and intuitive by animating items from their original unsorted positions into their new sorted order, rather than reordering them abruptly with no feedback.
 
-With **sort-state**, you get:  
-- Smooth animated sorting transitions  
-- Declarative sorting workflow with staged data and commit/clear callbacks  
+Without sort-state, updating items directly (e.g., `setItems(items.toSorted(...))`) reorders items immediately without showing *how* items moved.  
+With sort-state, item positions are snapshotted before and after the sort, and each item smoothly animates into place — clearly conveying what changed.
+
+It tracks sorting state and exposes CSS variables (`--sortItemOffsetX`, `--sortItemOffsetY`, `--sortFactor`) to drive item offset transitions.
+It does not implement visual animation itself — styling authors and downstream features consume these variables to animate items from their previous positions into their new sorted order.
+
+With **sort-state**, you can:
+
+- **Animate sorting transitions smoothly** in lists, galleries, grids, and other sortable components.
+- **Follow a declarative sorting workflow** using staged data, commit, and clear callbacks.
 
 ## ✨ Features
-✔ Animated transitions whenever a sorting activity occurs  
+✔ Animates item reordering smoothly whenever a sorting activity occurs  
 ✔ Declarative workflow via staged sort data → commit callback → clear staged data  
-✔ Queues animations to handle rapid consecutive sorting actions gracefully  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across animations and feedback systems  
+✔ Queues consecutive sorting actions so rapid updates stay smooth and predictable  
+✔ Exposes per-item offset and sorting progress CSS variables for straightforward sorting animations  
+✔ CSS selectors and conditional rule helpers for sort-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/sort-state** via npm or yarn:
