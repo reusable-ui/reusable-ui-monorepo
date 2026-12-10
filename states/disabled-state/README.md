@@ -1,22 +1,23 @@
-# @reusable-ui/disabled-state 📦  
+# @reusable-ui/disabled-state 📦
 
-**disabled-state** is a reusable abstraction for managing enabled/disabled states in UI components.  
-It provides a lifecycle-aware way to animate transitions between *enabled* and *disabled* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**disabled-state** allows components to become disabled to signal that interaction is unavailable.
 
-Instead of manually toggling classes or setting up disabled context, disabled-state automatically manages enabled/disabled classes and cascaded context, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for controllable components — such as buttons, inputs, and toggles — where interactivity must be constrained, while still giving implementors the flexibility to propagate or override disabled state across contexts.  
+It tracks disabled state and exposes CSS variables (`--isEnabled`, `--isDisabled`, `--disabledFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional disabled appearance and supporting transitions.
 
-With **disabled-state**, you get:  
-- Controlled enabled/disabled constraints  
-- Transition animations tied to the disabled lifecycle  
-- Semantic styling variables (`isEnabled`, `isDisabled`, etc.) for fine-grained control  
-- Cascaded context support for parent-driven disabled state  
+With **disabled-state**, you can:
+
+- **Signal unavailable interaction** clearly on buttons, inputs, toggles, and form controls with supporting transition animations.
+- **Propagate or override disabled state** cleanly across component hierarchies with context cascading and controlled prop.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware enabled/disabled animations based on current disabled state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ Contextual override via `cascadeDisabled` for parent-driven disabled state  
+✔ Tracks enabled and disabled state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Supports context propagation and per-component overrides for parent-driven disabled state  
+✔ CSS selectors and conditional rule helpers for disabled-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/disabled-state** via npm or yarn:
