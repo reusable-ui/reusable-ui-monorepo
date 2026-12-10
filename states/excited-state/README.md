@@ -1,20 +1,23 @@
-# @reusable-ui/excited-state 📦  
+# @reusable-ui/excited-state 📦
 
-**excited-state** is a reusable abstraction for managing excitement feedback in UI components.  
-It provides a lifecycle-aware way to manage the *excited* state, exposing semantic variables that make styling and contributor reasoning clear.  
+**excited-state** allows components to enter an excited state to draw user attention.
 
-When active, excited-state continuously replays its attention-grabbing animation until the component is no longer excited, ensuring feedback is smooth, predictable, and easy to maintain. This makes it ideal for components that need to grab user attention — such as badges, notifications, and alerts — whether triggered by user action or system events.  
+When active, it repeatedly replays its attention-grabbing animation until the component is no longer excited,
+making it well-suited for badges, notifications, animated status indicators, and similar components.
 
-With **excited-state**, you get:  
-- Controlled excitement feedback  
-- Continuous animation replay tied to the excitement lifecycle  
+It tracks excited state and exposes a repeating progression CSS variable (`--excitedFactor`, cycling e.g. `0 → 0.25 → 0.75 → 1 → 0 → 0.25 → ...`) to drive looped excitement animations.
+It does not implement visual animation itself — styling authors and downstream features consume this variable to animate visual emphasis while excited.
+
+With **excited-state**, you can:
+
+- **Draw user attention** with repeating excitement animations on badges, notifications, and status indicators.
+- **Start and stop animations** cleanly with graceful completion when excitement ends.
 
 ## ✨ Features
-✔ Dynamically displays excitement animation based on current excited state  
-✔ Supports controlled excitement with automatic animation replay  
-✔ Gracefully completes running animations before stopping  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
+✔ Automatically replays completed animations from the start while the excited state remains active  
+✔ Allows running animations to finish gracefully when excitement ends  
+✔ Exposes a repeating progression CSS variable (`--excitedFactor`) for looped animations  
+✔ CSS selectors and conditional rule helpers for excitement-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/excited-state** via npm or yarn:
