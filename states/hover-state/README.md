@@ -1,23 +1,24 @@
-# @reusable-ui/hover-state 📦  
+# @reusable-ui/hover-state 📦
 
-**hover-state** is a reusable abstraction for managing hover feedback in UI components.  
-It provides a lifecycle-aware way to animate transitions between *hovered* and *unhovered* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**hover-state** allows components to enter a hovered state to signal interactivity and distinguish them from static content.
 
-Instead of manually toggling classes or wiring one-off hover logic, hover-state automatically manages hover/unhover classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for components that need expressive hover feedback — such as buttons, selects, and menu items — while still giving implementors the flexibility to override hover resolution with custom logic.  
+It tracks hover state and exposes CSS variables (`--isHovered`, `--isUnhovered`, `--hoverFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional hover appearance and supporting transitions.
 
-With **hover-state**, you get:  
-- Controlled hover/unhover feedback  
-- Transition animations tied to the hover lifecycle  
-- Semantic styling variables (`isHovered`, `isUnhovered`, etc.) for fine-grained control  
+With **hover-state**, you can:
+
+- **Signal interactive targets** clearly on buttons, cards, selects, and clickable items with supporting transition animations.
+- **Support flexible `hovered` prop modes** with explicit control (`true` / `false`), or let the system manage hover (`'auto'`) using internal or external `computedHover`.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware hover/unhover animations based on current hover state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and accessibility systems  
-✔ Built-in internal hover observer via `ref`, `handleMouseEnter()`, and `handleMouseLeave()` — no need for external state unless desired  
-✔ Optional `computedHover` override for custom hover resolution logic in advanced use cases  
-✔ Deterministic disabled handling: always unhovered when disabled, with immediate recomputation on re-enable  
+✔ Tracks hovered and unhovered state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Explicit hover control (`true` / `false`), or system-managed hover (`'auto'`)  
+✔ Override the internal hover observer via `computedHover`  
+✔ CSS selectors and conditional rule helpers for hover-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/hover-state** via npm or yarn:
