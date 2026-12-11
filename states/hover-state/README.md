@@ -7,7 +7,7 @@ It does not implement visual styling or animation itself — styling authors and
 
 With **hover-state**, you can:
 
-- **Signal interactive targets** clearly on buttons, cards, selects, and clickable items with supporting transition animations.
+- **Signal interactive targets** clearly on buttons, cards, selects, and clickable controls with supporting transition animations.
 - **Support flexible `hovered` prop modes** with explicit control (`true` / `false`), or let the system manage hover (`'auto'`) using internal or external `computedHover`.
 - **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
