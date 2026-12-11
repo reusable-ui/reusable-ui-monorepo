@@ -1,14 +1,15 @@
-# @reusable-ui/press-state 📦  
+# @reusable-ui/press-state 📦
 
-**press-state** is a reusable abstraction for managing press feedback in UI components.  
-It provides a lifecycle-aware way to animate transitions between *pressed* and *released* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**press-state** allows components to enter a pressed state to give visual confirmation of a user action.
 
-Instead of manually toggling classes or wiring one-off press logic, press-state automatically manages press/release classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for components that need expressive press feedback — such as buttons, selects, and menu items — while still giving implementors the flexibility to override press resolution with custom logic.  
+It tracks press state and exposes CSS variables (`--isPressed`, `--isReleased`, `--pressFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional press appearance and supporting transitions.
 
-With **press-state**, you get:  
-- Controlled press/release feedback  
-- Transition animations tied to the press lifecycle  
-- Semantic styling variables (`isPressed`, `isReleased`, etc.) for fine-grained control  
+With **press-state**, you can:
+
+- **Confirm press actions** clearly on buttons, cards, selects, and clickable controls with supporting transition animations.
+- **Support flexible `pressed` prop modes** with explicit control (`true` / `false`), or let the system manage press (`'auto'`) using internal or external `computedPress`.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## Why Use `@reusable-ui/press-state` Instead of `:active`
 
@@ -27,15 +28,14 @@ With this hook, you can:
 Whether you're building a design system, onboarding flow, or accessibility-first UI, `press-state` gives you the semantic hooks and lifecycle clarity that `:active` simply can't.
 
 ## ✨ Features
-✔ Lifecycle-aware press/release animations based on current press state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and accessibility systems  
-✔ Built-in internal press observer via pointer and keyboard handlers — no need for external state unless desired  
-✔ Optional `computedPress` override for custom press resolution logic in advanced use cases  
-✔ Built-in keyboard observer for `[Space]` and `[Enter]` keys — simulates press and click behavior with lifecycle consistency  
-✔ Built-in pointer observer for for mouse, touch, and pen devices  
-✔ Deterministic disabled handling: always released when disabled, with clear contracts across auto, explicit, and external modes  
+✔ Tracks pressed and released state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Explicit press control (`true` / `false`), or system-managed press (`'auto'`)  
+✔ Override the internal press observer via `computedPress`  
+✔ Built-in pointer and keyboard observers across mouse, touch, pen, and key interactions  
+✔ CSS selectors and conditional rule helpers for press-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/press-state** via npm or yarn:
