@@ -1,24 +1,25 @@
-# @reusable-ui/focus-state 📦  
+# @reusable-ui/focus-state 📦
 
-**focus-state** is a reusable abstraction for managing focus feedback in UI components.  
-It provides a lifecycle-aware way to animate transitions between *focused* and *blurred* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**focus-state** allows components to become focused to show which element is currently targeted for interaction.
 
-Instead of manually toggling classes or wiring one-off focus logic, focus-state automatically manages focus/blur classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for components that need expressive focus feedback — such as inputs, buttons, and selects — while still giving implementors the flexibility to override focus resolution with custom logic.  
+It tracks focus state and exposes CSS variables (`--isFocused`, `--isBlurred`, `--focusFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional focus appearance and supporting transitions.
 
-With **focus-state**, you get:  
-- Controlled focus/blur feedback  
-- Transition animations tied to the focus lifecycle  
-- Semantic styling variables (`isFocused`, `isBlurred`, etc.) for fine-grained control  
+With **focus-state**, you can:
+
+- **Indicate focused targets** clearly on inputs, buttons, selects, and interactive controls with supporting transition animations.
+- **Support flexible `focused` prop modes** with explicit control (`true` / `false`), or let the system manage focus (`'auto'`) using internal or external `computedFocus`.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware focus/blur animations based on current focus state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and accessibility systems  
-✔ Built-in internal focus observer via `ref`, `handleFocus()`, `handleBlur()`, and `handleKeyDown()` — no need for external state unless desired  
-✔ Optional `computedFocus` override for custom focus resolution logic in advanced use cases  
-✔ Declarative `inputLikeFocus` flag for input-style focus ring behavior — mimics native `<input>` semantics even on mouse click  
-✔ Deterministic disabled handling: always blurred when disabled, with clear contracts across auto, explicit, and external modes  
+✔ Tracks focused and blurred state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Explicit focus control (`true` / `false`), or system-managed focus (`'auto'`)  
+✔ Override the internal focus observer via `computedFocus`  
+✔ Enforces focus ring visibility via `inputLikeFocus` for text inputs and keyboard-heavy controls  
+✔ CSS selectors and conditional rule helpers for focus-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/focus-state** via npm or yarn:
