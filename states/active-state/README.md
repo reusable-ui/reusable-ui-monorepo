@@ -1,24 +1,25 @@
-# @reusable-ui/active-state 📦  
+# @reusable-ui/active-state 📦
 
-**active-state** is a reusable abstraction for managing activation and selection in UI components.  
-It provides a lifecycle-aware way to animate transitions between *active* and *inactive* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**active-state** allows components to enter an active state to show that the element is currently engaged.
 
-Instead of manually toggling classes or setting up activation context, active-state automatically manages active/inactive classes and cascaded context, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for interactive components — such as toggles, switches, and selections — where users can directly control activation, while still giving implementors the flexibility to handle the activation.  
+It tracks active state and exposes CSS variables (`--isActive`, `--isInactive`, and `--activeFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional active appearance and supporting transitions.
 
-With **active-state**, you get:  
-- Controlled activation feedback  
-- Transition animations tied to the activation lifecycle  
-- Semantic styling variables (`isActive`, `isInactive`, etc.) for fine-grained control  
-- Cascaded context support for parent-driven active state  
+With **active-state**, you can:
+
+- **Signal engaged states** clearly on toggles, switches, tabs, buttons, and selectable controls with supporting transition animations.
+- **Support controlled or uncontrolled activation** with a change dispatcher (`dispatchActiveChange`), change callback (`onActiveChange`), and optional `cascadeActive` context propagation.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware activate/deactivate animations based on current active state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ Supports controlled, uncontrolled, and hybrid activation behavior  
-✔ Contextual override via `cascadeActive` for parent-driven active state  
-✔ Restricted state handling — blocks user interaction while restricted (disabled or readonly), preserving the last known state until unrestricted  
+✔ Tracks active and inactive state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Supports controlled and uncontrolled activation with a change dispatcher (`dispatchActiveChange`) and change callback (`onActiveChange`)  
+✔ Contextual activation propagation via `<ActiveStateProvider>` and `cascadeActive`  
+✔ Blocks state changes while restricted (`disabled` or `readOnly`), preserving the last known state until unrestricted  
+✔ CSS selectors and conditional rule helpers for active-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/active-state** via npm or yarn:
