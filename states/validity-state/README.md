@@ -1,24 +1,27 @@
-# @reusable-ui/validity-state 📦  
+# @reusable-ui/validity-state 📦
 
-**validity-state** is a reusable abstraction for managing validation feedback in UI components.  
-It provides a lifecycle-aware way to animate transitions between *valid*, *invalid*, and *unvalidated* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**validity-state** allows components to enter a valid or invalid state to show whether user input or selection is valid or invalid.
 
-Instead of manually toggling classes, validity-state automatically manages validity classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for components that need expressive validation feedback — such as inputs, selections, and options — while still giving implementors the flexibility to define their own validation logic.  
+It tracks validity state and exposes CSS variables (`--isValid`, `--isInvalid`, `--isUnvalidated`, `--wasValid`, `--wasInvalid`, `--wasUnvalidated`, `--validityFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional validation appearance and supporting transitions.
 
-With **validity-state**, you get:  
-- Controlled validation feedback  
-- Transition animations tied to validity lifecycle  
-- Semantic styling variables (`isValid`, `isInvalid`, `isUnvalidated`, `wasValid`, etc.) for fine-grained control  
+With **validity-state**, you can:
+
+- **Signal validation status** clearly on inputs, selects, form fields, and editable controls with supporting transition animations.
+- **Support flexible `validity` prop modes** with explicit control (`true` / `false` / `null`), or let the system manage validity (`'auto'`) using internal or external `computedValidity` and context cascading.
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware validation animations based on current validity state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ User definable `computedValidity` for validation logic delegation  
-✔ Conditional CSS variables (`--va-was-*`) to determine previous validity state (useful for animating from prev validity state to new one)  
-✔ Deterministic restricted handling: always unvalidated when restricted, with immediate recomputation when unrestricted  
-✔ Context propagation via `<ValidityStateProvider>` for group-level validation policy (enablement, validity, cascading)  
+✔ Tracks valid, invalid, and unvalidated state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Tracks previous validity state via `--was-*` flags and selectors for origin-aware transitions  
+✔ Explicit validity control (`true` / `false` / `null`), or system-managed validity (`'auto'`)  
+✔ User-defined validation logic via `computedValidity`  
+✔ Supports context propagation and cascading policies via `<ValidityStateProvider>`  
+✔ Deterministic restricted handling (always unvalidated) when disabled or read-only, with immediate re-evaluation when unrestricted  
+✔ CSS selectors and conditional rule helpers for validity-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/validity-state** via npm or yarn:
