@@ -1,28 +1,26 @@
-# @reusable-ui/drag-state 📦  
+# @reusable-ui/drag-state 📦
 
-**drag-state** is a reusable abstraction for managing drag feedback in UI components.  
-It provides a lifecycle-aware way to animate transitions between *dragged* and *dropped* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**drag-state** allows components to enter a drag state to show that the element is actively being moved or repositioned.
 
-Instead of manually toggling classes or wiring one-off drag logic, drag-state automatically manages drag/drop classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for components that need expressive drag feedback — such as pick items, thumb buttons, and grip handles — while still giving implementors the flexibility to override drag resolution with custom logic.  
+It tracks drag state and pointer position, exposing CSS variables (`--isDragged`, `--isDropped`, `--dragOffsetX`, `--dragOffsetY`, and `--dragFactor`) for conditional styling and providing pointer position during dragging.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to make the element follow the pointer position with supporting transitions.
 
-With **drag-state**, you get:  
-- Controlled drag/drop feedback  
-- Transition animations tied to the drag lifecycle  
-- Semantic styling variables (`isDragged`, `isDropped`, etc.) for fine-grained control  
+**drag-state** does not directly track drag intent on its own and depends on **press-state** (or an equivalent source) providing `computedDrag` to drive drag state and pointer position tracking.
 
-## ⚠️ Dependency on Press-State
-Drag-state does not compute drag intent on its own.  
-It requires a **press-state (or equivalent)** source to supply `computedDrag` — typically derived from `actualPressed` in `usePressState()` or `useResolvedPressed()`.  
-Without it, the component will remain in dropped state.
+With **drag-state**, you can:
+
+- **Signal active dragging** clearly on pick items, thumb buttons, grip handles, and draggable controls with supporting transition animations.
+- **Support flexible `dragged` prop modes** with explicit control (`true` / `false`), or let the system manage drag (`'auto'`) using external `computedDrag` backed by `press-state`.
+- **Drive conditional styles** using boolean-like flag gates, a numeric factor formula, or pointer position variables.
 
 ## ✨ Features
-✔ Lifecycle-aware drag/drop animations based on current drag state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ User definable `computedDrag` for external logic delegation  
-✔ Utility CSS variables (`--dr-dragOffsetX`, `--dr-dragOffsetY`) for aligning drag components to the pointer position  
-✔ Deterministic disabled handling: always dropped when disabled, with clear contracts across explicit and external modes  
+✔ Tracks dragged and dropped state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Pointer position variables (`--dragOffsetX`, `--dragOffsetY`) for aligning dragged elements  
+✔ Explicit drag control (`true` / `false`), or system-managed drag (`'auto'`)  
+✔ CSS selectors and conditional rule helpers for drag-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/drag-state** via npm or yarn:
