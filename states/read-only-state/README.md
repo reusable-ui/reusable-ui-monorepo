@@ -7,7 +7,7 @@ It does not implement visual styling or animation itself — styling authors and
 
 With **read-only-state**, you can:
 
-- **Signal non-editable content** clearly on inputs, text areas, editors, and form fields with supporting transition animations.
+- **Signal non-editable content** clearly on inputs, text areas, form fields, and editable controls with supporting transition animations.
 - **Propagate or override read-only state** cleanly across component hierarchies with context cascading and controlled prop.
 - **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
