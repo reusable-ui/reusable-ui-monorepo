@@ -139,7 +139,7 @@ export * from '@reusable-ui/interaction-state'                  // Creates user-
 /*peer*/ export * from '@reusable-ui/drag-state'                // Allows components to enter a drag state to show that the element is actively being moved or repositioned.
 /*peer*/ export * from '@reusable-ui/active-state'              // Allows components to enter an active state to show that the element is currently engaged.
 /*peer*/ export * from '@reusable-ui/collapse-state'            // Allows components to collapse into a compact form to save space cleanly.
-/*peer*/ export * from '@reusable-ui/view-state'                // Allows components to switch between views for in-component navigation.
+/*peer*/ export * from '@reusable-ui/view-state'                // Allows components to switch between views for in-component navigation and stepped flows.
 
 
 

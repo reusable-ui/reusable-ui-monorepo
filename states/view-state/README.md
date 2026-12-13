@@ -1,14 +1,15 @@
-# @reusable-ui/view-state 📦  
+# @reusable-ui/view-state 📦
 
-**view-state** is a reusable abstraction for managing view-switching in UI components.  
-It provides a lifecycle-aware way to animate transitions between views, exposing semantic variables that make styling and contributor reasoning clear.  
+**view-state** allows components to switch between views for in-component navigation and stepped flows.
 
-Instead of manually handling DOM swaps or relying only on snapshot-based APIs, view-state preserves old, intermediate, and new views during transitions. This makes it ideal for components that need smooth, teachable animations — such as carousels, slides, tabs, or stepped flows — while still giving implementors the flexibility to choose how views are rendered.  
+It tracks view index and exposes CSS variables (`--viewIndex`, `--prevViewIndex`, `--viewFactor`, along with transition and direction flags) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to bring the target view into place with supporting transitions.
 
-With **view-state**, you get:  
-- Controlled view-switching feedback  
-- Transition animations tied to real DOM nodes  
-- Semantic styling variables (`viewIndex`, `prevViewIndex`, `isViewTransitioning`, etc.) for fine-grained control  
+With **view-state**, you can:
+
+- **Switch between views** smoothly on carousels, slideshows, tabs, wizards, and stepped flows with supporting transition animations.
+- **Support controlled or uncontrolled view index** with a change dispatcher (`dispatchViewIndexChange`) and change callback (`onViewIndexChange`).
+- **Drive conditional styles** using a view index variable and a numeric factor formula, with supporting transition and direction flags.
 
 ## 🔀 Choosing Between View-state and View Transition API
 
@@ -85,18 +86,17 @@ return (
 👉 Both approaches are valid. **view-state simply provides the tools** (`minVisibleViewIndex`, `maxVisibleViewIndex`) so you can choose the strategy that best fits your component.  
 
 ## ✨ Features
-✔ Lifecycle-aware view-switching animations based on current view index  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ Supports controlled, uncontrolled, and hybrid view-switching behavior  
-✔ Indexing CSS variables (`--vi-viewIndex` and `--vi-prevViewIndex`) to animate transitions between views  
+✔ Tracks view index changes  
+✔ Runs transition animations toward the latest view  
+✔ Exposes target (`--viewIndex`) and previous (`--prevViewIndex`) view index CSS variables for view-aware styling  
+✔ Transition and direction flags for styling during view transitions and direction-aware UI (such as showing or hiding prev/next controls)  
+✔ Numeric factor variable (`--viewFactor`) for formula-driven transitions and motion  
+✔ Supports controlled and uncontrolled view index with a change dispatcher (`dispatchViewIndexChange`) and change callback (`onViewIndexChange`)  
+✔ Supports discrete (snapped) and fractional (in-between, e.g., `2.75` between views `2` and `3`) view indices  
+✔ Supports index bounds (`minViewIndex`, `maxViewIndex`), stepping (`viewIndexStep`), and visibility helpers (`minVisibleViewIndex`, `maxVisibleViewIndex`)  
+✔ Blocks state changes while restricted (`disabled` or `readOnly`), preserving the last known view until unrestricted  
+✔ CSS selectors and conditional rule helpers for view-transition styling  
 ✔ Efficient JSX rendering — only renders views within the visible or transitioning range  
-✔ Supports fractional view indices for scroll-sync and smooth preview transitions  
-✔ Configurable snapping behavior via `viewIndexStep` (defaults to `1`) for integer-based or fractional transitions  
-✔ Enforces clamped view index boundaries via `minViewIndex` and `maxViewIndex`  
-✔ Exposes `actualViewIndex`, `minVisibleViewIndex`, and `maxVisibleViewIndex` for precise layout and rendering control  
-✔ Restricted state handling — blocks user interaction while restricted (disabled or readonly), preserving the last known view index until unrestricted  
 
 ## 📦 Installation
 Install **@reusable-ui/view-state** via npm or yarn:
