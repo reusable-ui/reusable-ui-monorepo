@@ -41,8 +41,8 @@
 
 ## `*-state`
 ### Bases, Factories & Observers
-- `Resolves effective state values from component props — with optional behaviors like range clamping, contextual cascading, and external observation.`
-- `Observes live conditions (such as DOM events or external signals) and reactively emits state updates.`
+- `Resolves effective state values from component props — with optional range clamping, contextual cascading, and external observation.`
+- `Observes live DOM or external conditions and reactively emits state updates — with controlled-mode and restriction handling.`
 - `Tracks animation lifecycle phases (started, running, ended, canceled) to coordinate state progression.`
 - `Creates one-shot notification states for brief events or completions (e.g., saved, copied, deleted).`
 - `Creates ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).`
