@@ -26,11 +26,12 @@ Produce a clear, scannable top-of-page introduction for a `@reusable-ui` package
 
 ## Rules & Irregularities
 - Check `references/family-patterns.md` for differences between variant bases (`effective-variant`, `switch-variant`, `config-variant`), variant implementations (`*-variant`), and state packages (`*-state`), as well as package-specific irregulars.
+- Check `references/intro-examples.md` for concrete reference examples across standard and irregular packages so tone, bullet phrasing, and extra paragraphs stay consistent.
 - Keep deep API explanations (hooks, selectors, rule helpers, view-transition comparisons) in later README sections rather than inside the intro.
 - Leave unpolished families (such as remaining bases/resolvers and `*-effect` packages) open for refinement as their patterns are finalized.
 
 ## Workflow
 1. Obtain or validate the package's one-line summary using `package-description`.
-2. Check `references/family-patterns.md` for the package's family and any irregular patterns or dependencies.
+2. Check `references/family-patterns.md` and `references/intro-examples.md` for the package's family, irregular patterns, dependencies, and target phrasing.
 3. Draft the heading, opening sentence, mechanics + styling-boundary paragraph(s), and `With <package-name>, you can:` list.
 4. Verify conciseness, accurate CSS variable/mode names, and consistent formatting across the intro.
