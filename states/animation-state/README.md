@@ -1,9 +1,15 @@
-# @reusable-ui/animation-state 🎥  
+# @reusable-ui/animation-state 📦
 
-Declarative animation lifecycle management for React components.  
-Tracks user intent, synchronizes animation transitions, and handles graceful animation sequencing — making motion predictable and enhancing visual feedback.
+**animation-state** tracks state intent and CSS animation events to coordinate state progression without interrupting active animations.
 
-Perfect for activity indicators, in-motion stages, state transitions, and any interaction where animation timing matters.
+It provides a `useAnimationState` hook (tracking `intent`, `running` transition animation status, and animation event handlers) alongside a `usingAnimationState` CSS helper for declaring the desired transition animations.
+It does not trigger the transition animations itself — styling authors and downstream features consume `intent` and `running` states to start the expected animation within a few frames after `running` updates — otherwise, it assumes no animation is running and settles immediately.
+
+With **animation-state**, you can:
+
+- **Track animation lifecycles ergonomically** via `useAnimationState` using tuple or named accessors (`intent`, `setIntent`, `running`, and `handleAnimationStart`/`End`/`Cancel`) with `animationPattern` matching and automatic fallback when no animation starts.
+- **Sequence transitions smoothly** without interrupting mid-flight CSS animations, deferring new intent and discarding outdated intermediate changes until the active animation settles.
+- **Declare CSS animation and factor variables** via `usingAnimationState`, mapping state conditions to CSS variables and registering numeric `@property` factor drivers for proportional motion.
 
 ## ✨ Features
 ✔️ Tracks both current intent and running transition  

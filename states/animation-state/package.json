@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/animation-state",
   "version": "7.0.0",
-  "description": "Declarative animation lifecycle management for React components. Tracks user intent, synchronizes animation transitions, and handles graceful animation sequencing.",
+  "description": "Tracks state intent and CSS animation events to coordinate state progression without interrupting active animations.",
   "keywords": [
     "animation",
     "state",
