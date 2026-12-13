@@ -2,7 +2,7 @@
 
 **effective-variant** resolves effective variant values from component props — with optional contextual inheritance and inversion.
 
-It provides a three-layer set of reusable variant resolver hooks — controlled, inheritable, and invertable — powering `*-variant` packages across the ecosystem.
+It provides three variant resolver hooks — controlled, inheritable, and invertable — powering `*-variant` packages across the ecosystem.
 
 With **effective-variant**, you can:
 
