@@ -1,15 +1,20 @@
 # @reusable-ui/animation-state 📦
 
-**animation-state** tracks state intent and CSS animation events to coordinate state progression without interrupting active animations.
+**animation-state** enables component state changes to animate smoothly, giving users clear visual confirmation of what changed.
+
+It makes state updates feel clear and responsive by tracking an active transition alongside the target state, rather than snapping UI appearance abruptly with no intermediate feedback.
+
+Without animation-state, using React `useState` updates the state immediately (e.g., `setExpanded(true)`), jumping straight from one visual state to another without an in-progress phase to animate.  
+With animation-state, `useAnimationState` exposes both `intent` and `running` — holding the in-progress state while the CSS animation plays, so components smoothly transition into place and clearly convey what changed.
 
 It provides a `useAnimationState` hook (tracking `intent`, `running` transition animation status, and animation event handlers) alongside a `usingAnimationState` CSS helper for declaring the desired transition animations.
 It does not trigger the transition animations itself — styling authors and downstream features consume `intent` and `running` states to start the expected animation within a few frames after `running` updates — otherwise, it assumes no animation is running and settles immediately.
 
 With **animation-state**, you can:
 
-- **Track animation lifecycles ergonomically** via `useAnimationState` using tuple or named accessors (`intent`, `setIntent`, `running`, and `handleAnimationStart`/`End`/`Cancel`) with `animationPattern` matching and automatic fallback when no animation starts.
-- **Sequence transitions smoothly** without interrupting mid-flight CSS animations, deferring new intent and discarding outdated intermediate changes until the active animation settles.
-- **Declare CSS animation and factor variables** via `usingAnimationState`, mapping state conditions to CSS variables and registering numeric `@property` factor drivers for proportional motion.
+- **Avoid jarring visual jumps** by giving components an explicit in-progress state (`running`) to animate smoothly between states instead of snapping immediately like plain `useState`.
+- **Keep rapid state changes predictable** by deferring new intent while an animation is active and discarding outdated intermediate updates until motion completes.
+- **Coordinate CSS animations and numeric factors cleanly** using `useAnimationState` lifecycle handlers (`handleAnimationStart`/`End`/`Cancel`) and `usingAnimationState` (`factorVar`, `factorCondVar`).
 
 ## ✨ Features
 ✔️ Tracks both current intent and running transition  

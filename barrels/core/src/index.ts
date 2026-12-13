@@ -113,7 +113,7 @@ export * from '@reusable-ui/observer-state'                     // Observes live
 // - Used for creating any state implementations with minimal code.
 
 // Animation state bases:
-export * from '@reusable-ui/animation-state'                    // Tracks state intent and CSS animation events to coordinate state progression without interrupting active animations.
+export * from '@reusable-ui/animation-state'                    // Enables component state changes to animate smoothly, giving users clear visual confirmation of what changed.
 
 // Status & activity state bases:
 export * from '@reusable-ui/ephemeral-state'                    // Creates one-shot notification states for brief events or completions (e.g., saved, copied, deleted).

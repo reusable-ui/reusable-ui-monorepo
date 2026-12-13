@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/animation-state",
   "version": "7.0.0",
-  "description": "Tracks state intent and CSS animation events to coordinate state progression without interrupting active animations.",
+  "description": "Enables component state changes to animate smoothly, giving users clear visual confirmation of what changed.",
   "keywords": [
     "animation",
     "state",
