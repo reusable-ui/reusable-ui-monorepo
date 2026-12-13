@@ -1,28 +1,15 @@
-# @reusable-ui/effective-state 📦  
+# @reusable-ui/effective-state 📦
 
-**effective-state** provides a collection of reusable **effective state resolvers** for various kinds of props.  
-It abstracts recurring state resolution patterns found across many `*-state` packages — from controlled inputs to advanced behaviors such as range clamping, context cascading, and external observation.
+**effective-state** resolves effective state values from component props — with optional range clamping, contextual cascading, and external observation.
 
-By centralizing these patterns, you avoid duplicating logic across components and ensure consistency, predictability, and maintainability throughout your UI ecosystem.
+It provides four state resolver hooks — controlled, ranged, cascade, and observable — powering `*-state` packages across the ecosystem.
 
-With **effective-state**, you can build:  
-- **Controlled states** — extract values from controlled props.  
-- **Ranged states** — controlled states with clamping to valid ranges.  
-- **Cascade states** — controlled states that can inherit from context when cascade behavior is enabled.  
-- **Observable states** — controlled states that can delegate to external observers with restriction handling.  
+With **effective-state**, you can:
 
-Currently, four main state resolvers are provided.  
-Future state resolvers can be added as new patterns emerge, keeping the package extensible and adaptable.
-
-## 🔗 Ecosystem Integration
-
-The effective state values produced by these resolvers can be fed directly into other `@reusable-ui` packages:
-
-- [`@reusable-ui/transition-state`](https://www.npmjs.com/package/@reusable-ui/transition-state) — `TransitionStateProps.effectiveState : TState`
-- [`@reusable-ui/feedback-state`](https://www.npmjs.com/package/@reusable-ui/feedback-state) — `FeedbackStateProps.effectiveState : TState`
-- [`@reusable-ui/interaction-state`](https://www.npmjs.com/package/@reusable-ui/interaction-state) — `InteractionStateDefinition.useResolvedEffectiveState() => TState`
-
-This makes **@reusable-ui/effective-state** the foundational layer for consistent state resolution across transitions, feedback, and interaction behaviors.
+- **Resolve controlled states** from component props with fallback, options, and resolver definitions.
+- **Clamp ranged states** into valid bounds (such as min/max limits or index ranges) via a `clampState` function.
+- **Cascade states from context** when the resolved state matches `inactiveState` and cascading is enabled.
+- **Delegate to external observers** when a declarative token (such as `'auto'`) is matched, while enforcing `inactiveState` under restricted conditions.
 
 ## ✨ Features
 ✔ Controlled state management mode  

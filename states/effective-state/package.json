@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/effective-state",
   "version": "7.0.0",
-  "description": "Reusable resolvers for deriving effective state from props, with optional behaviors like range clamping, context cascading, and external observation.",
+  "description": "Resolves effective state values from component props — with optional range clamping, contextual cascading, and external observation.",
   "keywords": [
     "effective-state",
     "state-management",
