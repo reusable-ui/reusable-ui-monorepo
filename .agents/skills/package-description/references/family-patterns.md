@@ -19,6 +19,13 @@
 - **Bases / factor appliers**: Typically `Applies <configured CSS/effect values> ...` (such as factor-driven or proportional application).
 - **Implementations**: Typically `Styles and animates <components/items/transitions> ... to <purpose/visual signal>.` (often pairing directly with a corresponding `*-state` package).
 
+## Other / Utility / Core / Layout (Fallback)
+When a package does not belong to one of the five families above:
+- **General pattern**: `Provides/Enables <utilities/helpers/primitives/structures> to <purpose or benefit>.` or `<verb> <capability> to <purpose or benefit>.`
+- **Examples**:
+  - `Provides low-level utilities to validate props, handle directionality, and simplify CSS-in-JS authoring.`
+  - `Provides layout primitives to arrange UI elements and interactions cleanly.`
+
 ## Formatting Pairing
 - **`package.json` `"description"`**:
   `Allows components to become disabled to signal that interaction is unavailable.`
