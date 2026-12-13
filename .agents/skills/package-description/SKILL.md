@@ -15,7 +15,8 @@ Produce a single, crisp summary sentence per `@reusable-ui` package that serves 
 - **Keep `package.json` and `README.md` aligned**:
   - `package.json` `"description"` uses the sentence as-is (capitalized start, ending with a period).
   - `README.md` places `**<package-name>**` immediately before the lowercased continuation (`**<package-name>** configures ...`, `**<package-name>** varies ...`, `**<package-name>** allows ...`, `**<package-name>** styles and animates ...`, `**<package-name>** provides ...`).
-- **Stay faithful to actual capabilities**: Do not invent behaviors, prop modes, dependencies, or visual effects not supported by the package.
+- **Stay faithful to actual capabilities**: Do not invent behaviors, prop modes, dependencies, or visual effects not supported by the package. Validate any draft examples (such as entries in `references/examples.md`) against the actual implementation and `README.md` rather than copying them blindly.
+- **Stay strictly scoped to responsible parts**: Only edit `package.json`'s `"description"` field and (when aligning it) the `README.md` opening sentence. Leave all other `package.json` fields (such as `keywords`), the rest of `README.md`, source/JSDoc files, and reference files untouched unless explicitly requested; if you spot issues elsewhere, report them without editing.
 
 ## Workflow
 1. Identify the package name, family (`*-config`, `*-variant`, `*-feature`, `*-state`, `*-effect`, or another/utility/core/layout package), and role (base/resolver/composer vs. implementation).

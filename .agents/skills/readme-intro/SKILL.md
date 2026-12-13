@@ -29,6 +29,7 @@ Produce a clear, scannable top-of-page introduction for a `@reusable-ui` package
 - Check `references/intro-examples.md` for concrete reference examples across standard and irregular packages so tone, bullet phrasing, and extra paragraphs stay consistent.
 - Keep deep API explanations (hooks, selectors, rule helpers, view-transition comparisons) in later README sections rather than inside the intro.
 - Leave unpolished families (such as remaining bases/resolvers and `*-effect` packages) open for refinement as their patterns are finalized.
+- **Stay strictly scoped to responsible parts**: Only edit the `README.md` intro section (heading, opening sentence, mechanics/styling-boundary paragraph(s), and `With <package-name>, you can:` list—up to the next body section such as `## ✨ Features`) and `package.json`'s `"description"` field (via `package-description` to keep them aligned). Leave `## ✨ Features`, installation, API/hook examples, and all subsequent `README.md` sections, other `package.json` fields (such as `keywords`), source/JSDoc files untouched unless explicitly requested; if you spot inaccuracies or typos elsewhere while validating, report them without editing.
 
 ## Workflow
 1. Obtain or validate the package's one-line summary using `package-description`.
