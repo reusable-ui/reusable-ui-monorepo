@@ -195,7 +195,7 @@ export const useResolvedRangedState = <TState extends {} | null>(props: RangedSt
  * Controlled mode with observation, by supplying a `state` prop:
  * 
  * ```ts
- * const { focused } = useResolvedObservableState(
+ * const focused = useResolvedObservableState(
  *     // Props:
  *     { state: 'auto', isRestricted: false, observedState: true },
  *     
@@ -215,7 +215,7 @@ export const useResolvedRangedState = <TState extends {} | null>(props: RangedSt
  * Default mode with observation, by falling back to the component-level default:
  * 
  * ```ts
- * const { focused } = useResolvedObservableState(
+ * const focused = useResolvedObservableState(
  *     // Props:
  *     { isRestricted: true, observedState: true },
  *     

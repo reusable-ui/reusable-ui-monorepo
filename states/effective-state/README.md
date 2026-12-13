@@ -199,7 +199,7 @@ When `isRestricted` is true, the state is forced to `inactiveState`.
 Controlled mode with observation, by supplying a `state` prop:
 
 ```ts
-const { focused } = useResolvedObservableState(
+const focused = useResolvedObservableState(
     // Props:
     { state: 'auto', isRestricted: false, observedState: true },
     
@@ -219,7 +219,7 @@ const { focused } = useResolvedObservableState(
 Default mode with observation, by falling back to the component-level default:
 
 ```ts
-const { focused } = useResolvedObservableState(
+const focused = useResolvedObservableState(
     // Props:
     { isRestricted: true, observedState: true },
     
