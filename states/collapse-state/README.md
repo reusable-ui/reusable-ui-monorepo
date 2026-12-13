@@ -1,22 +1,24 @@
-# @reusable-ui/collapse-state 📦  
+# @reusable-ui/collapse-state 📦
 
-**collapse-state** is a reusable abstraction for managing expand/collapse states in UI components.  
-It provides a lifecycle-aware way to animate transitions between *expanded* and *collapsed* states, exposing semantic variables that make styling and contributor reasoning clear.  
+**collapse-state** allows components to collapse into a compact form to save space cleanly.
 
-Instead of manually toggling classes or wiring one-off expand/collapse logic, collapse-state automatically manages expand/collapse classes, ensuring transitions are smooth, predictable, and easy to maintain. This makes it ideal for interactive components — such as tooltips, accordions, and dialogs — where users can directly control expansion, while still giving implementors the flexibility to handle the expansion.  
+It tracks expanded/collapsed state and exposes CSS variables (`--isExpanded`, `--isCollapsed`, and `--expandFactor`) for conditional styling and animation.
+It does not implement visual styling or animation itself — styling authors and downstream features consume these variables to drive conditional expanded/collapsed appearance and supporting transitions.
 
-With **collapse-state**, you get:  
-- Controlled expand/collapse feedback  
-- Transition animations tied to the expansion lifecycle  
-- Semantic styling variables (`isExpanded`, `isCollapsed`, etc.) for fine-grained control  
+With **collapse-state**, you can:
+
+- **Toggle expanded and collapsed states** clearly on accordions, menus, panels, and collapsible sections with supporting transition animations.
+- **Support controlled or uncontrolled expansion** with a change dispatcher (`dispatchExpandedChange`) and change callback (`onExpandedChange`).
+- **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
 
 ## ✨ Features
-✔ Lifecycle-aware expand/collapse animations based on current expanded state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across appearance, animation, and feedback systems  
-✔ Supports controlled, uncontrolled, and hybrid expansion behavior  
-✔ Restricted state handling — blocks user interaction while restricted (disabled or readonly), preserving the last known state until unrestricted  
+✔ Tracks expanded and collapsed state changes  
+✔ Runs transition animations toward the latest state  
+✔ Boolean-like flag variables for conditional, gated styling and animations  
+✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Supports controlled and uncontrolled expansion with a change dispatcher (`dispatchExpandedChange`) and change callback (`onExpandedChange`)  
+✔ Blocks state changes while restricted (`disabled` or `readOnly`), preserving the last known state until unrestricted  
+✔ CSS selectors and conditional rule helpers for expand/collapse-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/collapse-state** via npm or yarn:
