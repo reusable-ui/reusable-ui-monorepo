@@ -106,7 +106,7 @@ export * from '@reusable-ui/padding-feature'                    // Resolves the 
 // State resolvers:
 // - Not directly ready-to-use to be implemented in components.
 export * from '@reusable-ui/effective-state'                    // Resolves effective state values from component props — with optional range clamping, contextual cascading, and external observation.
-export * from '@reusable-ui/observer-state'                     // Observes live conditions (such as DOM events or external signals) and reactively emits state updates.
+export * from '@reusable-ui/observer-state'                     // Observes live DOM or external conditions and reactively emits state updates — with controlled-mode and restriction handling.
 
 // State bases:
 // - Not directly ready-to-use to be implemented in components.

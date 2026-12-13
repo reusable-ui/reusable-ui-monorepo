@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/observer-state",
   "version": "7.0.0",
-  "description": "Observes a specific condition (typically a DOM interaction) and emits a resolved state whenever that condition changes.",
+  "description": "Observes live DOM or external conditions and reactively emits state updates — with controlled-mode and restriction handling.",
   "keywords": [
     "observer",
     "state",

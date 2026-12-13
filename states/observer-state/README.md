@@ -1,15 +1,15 @@
-# @reusable-ui/observer-state 📦  
+# @reusable-ui/observer-state 📦
 
-**observer-state** observes a specific condition (typically a DOM interaction) and emits a resolved state whenever that condition changes.  
-It abstracts the **reactive resolution** of observed states, providing a unified foundation for domain-specific observers such as `focus-observer`, `hover-observer`, `press-observer`, or even environment-driven observers like `online-status-observer`.  
+**observer-state** observes live DOM or external conditions and reactively emits state updates — with controlled-mode and restriction handling.
 
-By centralizing these patterns, you eliminate duplicated event logic across components and ensure **consistency, predictability, and maintainability** throughout your UI ecosystem.  
+It provides a `useObserverState` hook — returning `observedState`, `ref`, and `safeUpdateState` — to power domain-specific observers across `*-state` packages (such as `focus-state`, `hover-state`, and `press-state`).
 
-With **observer-state**, you can:  
-- Build domain-specific observers (e.g. focus, hover, press) with minimal boilerplate.  
-- Support both **controlled and uncontrolled modes**, activating observers only when uncontrolled.  
-- Correctly wire up corresponding event handlers (`onFocus`/`onBlur`, `onMouseEnter`/`onMouseLeave`, `onMouseDown`/`onMouseUp`, etc.) under restricted or unrestricted conditions.  
-Apply **restriction behaviors** (continuous vs discrete) to persist or reset the observed state in predictable ways.  
+With **observer-state**, you can:
+
+- **Build domain-specific observers** for focus, hover, press, or external status conditions with minimal boilerplate.
+- **Respect controlled mode (`isControlled`)** by halting internal observation updates when state is managed externally.
+- **Enforce restriction behaviors (`isRestricted`)** using `'discrete'` (reset on restriction, require a new user action) or `'continuous'` (recompute via `getCurrentState` when restriction lifts) rules.
+- **Safely update and commit state** through `safeUpdateState` guards and optional `commitState` hooks for deferred transitions.
 
 ## ✨ Features
 ✔ Reactive observation of DOM (or environment) conditions (focus, hover, press, online-status, etc.)  
