@@ -16,7 +16,7 @@ and expose CSS variables (such as `--isExpanded`, `--isCollapsed`, and `--expand
 
 With **animation-state**, you can:
 
-- **Give clear visual confirmation on state changes** across expandable panels, toggles, modals, and interactive UI controls.
+- **Give clear visual confirmation on state changes** across toggles, switches, indicators, and stateful UI controls.
 - **Keep overlapping state updates predictable** by deferring new intent while an animation is active and keeping only the latest target.
 - **Coordinate CSS class toggles and animation variables** using `usingAnimationState()` utility.
 
