@@ -21,14 +21,14 @@ With **animation-state**, you can:
 - **Coordinate CSS class toggles and animation variables** using `usingAnimationState()` utility.
 
 ## ✨ Features
-✔️ Separates target `intent` from active `running` transition state  
-✔️ Avoids interrupting in-flight animations mid-transition  
-✔️ Defers new intent and keeps only the latest target during rapid updates  
-✔️ Keeps only the latest intent when rapid changes overlap  
-✔️ Uses CSS state class toggles to drive animations cleanly  
-✔️ Settles automatically if no matching animation starts within 3 frames 
-✔️ Provides `usingAnimationState()` to map state class names to animations and expose CSS variables   
-✔️ Supports conditional styling and smooth motion via exposed animation and factor variables  
+✔ Separates target `intent` from active `running` transition state  
+✔ Avoids interrupting in-flight animations mid-transition  
+✔ Defers new intent and keeps only the latest target during rapid updates  
+✔ Keeps only the latest intent when rapid changes overlap  
+✔ Uses CSS state class toggles to drive animations cleanly  
+✔ Settles automatically if no matching animation starts within 3 frames 
+✔ Provides `usingAnimationState()` to map state class names to animations and expose CSS variables   
+✔ Supports conditional styling and smooth motion via exposed animation and factor variables  
 
 ## 📦 Installation
 Install **@reusable-ui/animation-state** via npm or yarn:
