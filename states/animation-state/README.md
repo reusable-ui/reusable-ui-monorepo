@@ -1,27 +1,34 @@
 # @reusable-ui/animation-state 📦
 
-**animation-state** enables component state changes to animate smoothly, giving users clear visual confirmation of what changed.
+**animation-state** animates component state changes to give users clear visual confirmation of what changed.
 
-It makes state updates feel clear and responsive by tracking an active transition alongside the target state, rather than snapping UI appearance abruptly with no intermediate feedback.
+It makes state changes feel visible and intuitive by animating transitions toward the latest state, rather than toggling UI appearance abruptly with no feedback.
 
-Without animation-state, using React `useState` updates the state immediately (e.g., `setExpanded(true)`), jumping straight from one visual state to another without an in-progress phase to animate.  
-With animation-state, `useAnimationState` exposes both `intent` and `running` — holding the in-progress state while the CSS animation plays, so components smoothly transition into place and clearly convey what changed.
+Without animation-state, updating state directly (e.g., `setExpanded(true)`) switches state immediately without showing *how* the UI changed.  
+With animation-state, UI appearances transition smoothly — clearly conveying what changed.
 
-It provides a `useAnimationState` hook (tracking `intent`, `running` transition animation status, and animation event handlers) alongside a `usingAnimationState` CSS helper for declaring the desired transition animations.
-It does not trigger the transition animations itself — styling authors and downstream features consume `intent` and `running` states to start the expected animation within a few frames after `running` updates — otherwise, it assumes no animation is running and settles immediately.
+It tracks the target `intent` alongside the active `running` transition state to coordinate animation progression.
+It does not execute animations itself — styling layers or components react to `intent` and `running` and decide *which* animation to play and *which* state to settle into afterward.
+Implementers typically map combinations of `intent` and `running` to state class names (such as `.expanding`, `.expanded`, `.collapsing`, and `.collapsed`).
+
+`animation-state` also provides the `usingAnimationState()` utility for building stylesheet rules that map state class names to active animations
+and expose CSS variables (such as `--isExpanded`, `--isCollapsed`, and `--expandFactor`) for conditional styling and motion.
 
 With **animation-state**, you can:
 
-- **Avoid jarring visual jumps** by giving components an explicit in-progress state (`running`) to animate smoothly between states instead of snapping immediately like plain `useState`.
-- **Keep rapid state changes predictable** by deferring new intent while an animation is active and discarding outdated intermediate updates until motion completes.
-- **Coordinate CSS animations and numeric factors cleanly** using `useAnimationState` lifecycle handlers (`handleAnimationStart`/`End`/`Cancel`) and `usingAnimationState` (`factorVar`, `factorCondVar`).
+- **Give clear visual confirmation on state changes** across expandable panels, toggles, modals, and interactive UI controls.
+- **Keep overlapping state updates predictable** by deferring new intent while an animation is active and keeping only the latest target.
+- **Coordinate CSS class toggles and animation variables** using `usingAnimationState()` utility.
 
 ## ✨ Features
-✔️ Tracks both current intent and running transition  
-✔️ Never interrupts animations mid-flight  
-✔️ Defers new intent until the current animation completes  
-✔️ Synchronizes CSS classnames with lifecycle state  
-✔️ Plays well with modals, forms, togglers, and accordions  
+✔️ Separates target `intent` from active `running` transition state  
+✔️ Avoids interrupting in-flight animations mid-transition  
+✔️ Defers new intent and keeps only the latest target during rapid updates  
+✔️ Keeps only the latest intent when rapid changes overlap  
+✔️ Uses CSS state class toggles to drive animations cleanly  
+✔️ Settles automatically if no matching animation starts within 3 frames 
+✔️ Provides `usingAnimationState()` to map state class names to animations and expose CSS variables   
+✔️ Supports conditional styling and smooth motion via exposed animation and factor variables  
 
 ## 📦 Installation
 Install **@reusable-ui/animation-state** via npm or yarn:
