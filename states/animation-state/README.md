@@ -179,6 +179,27 @@ The lifecycle flow ensures:
 - Once the active animation finishes, the latest intent is resumed.  
 - This ensures animations are never interrupted mid-flight and outdated animations are discarded.  
 
+#### 🧠 How Animation State Works
+
+`animation-state` separates the target state (**intent**) from the currently active transition (**running**) so state updates stay predictable without cutting off an animation mid-flight.
+
+When intent changes to a new value:
+- If no animation is currently running, the new animation starts right away for that intent.
+- If an animation is already running, the target intent updates to the latest value while the current animation keeps playing.
+  Any intermediate changes are replaced by newer ones, keeping only the latest target.
+
+Once an animation starts, the hook waits up to **3 animation frames** for a matching animation start event (respecting the configured animation pattern and bubbling rules).
+If no matching animation begins within 3 frames, it treats the transition as finished immediately.
+
+When a matching animation ends or is canceled:
+- If the active animation already matches the latest intent, it stops and clears the running state.
+- If the intent changed while that animation was playing, it starts animating toward the newest intent next.
+
+`animation-state` does not render or animate visuals itself.
+Instead, it exposes the current intent, intent setter, active running state, and animation lifecycle handlers,
+so components or styling layers can trigger animations (via CSS, `element.animate(...)`, or a third-party animation library)
+and report when they start, finish, or cancel — along with the animation name so matching animations can be identified.
+
 ## 🧩 Exported CSS Hook
 
 ### `usingAnimationState(animationBehavior: CssAnimationBehavior): CssRule`
