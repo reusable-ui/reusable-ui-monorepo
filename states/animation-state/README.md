@@ -19,14 +19,14 @@ With **animation-state**, you can:
 - **Coordinate animations and transient motion factors** using `usingAnimationState()` utility.
 
 ## ✨ Features
-✔ Tracks latest intent and transition state changes  
-✔ Runs transition animations toward the latest state  
-✔ Separates target `intent` from active `running` transition state  
+✔ Tracks latest `intent` alongside active `running` transition state  
+✔ Runs transition animations toward the latest `intent`  
 ✔ Avoids interrupting in-flight animations mid-transition  
+✔ Keeps only the latest `intent` when rapid state changes overlap  
 ✔ Settles automatically if no matching animation starts within 3 frames  
-✔ Optional numeric factor variable for conditional, formula-driven styling and animations  
+✔ Optional numeric factor variable for transient, formula-driven animations, without persisting settled state  
 ✔ Uses CSS state class toggles to drive animations cleanly  
-✔ Provides `usingAnimationState()` to map state class names to animations and expose CSS variables  
+✔ Provides `usingAnimationState()` to map state rules to animations and expose CSS variables  
 
 ## 📦 Installation
 Install **@reusable-ui/animation-state** via npm or yarn:
