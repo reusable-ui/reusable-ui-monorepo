@@ -8,6 +8,8 @@
     "animation",
     "transition",
     "feedback",
+    "transient",
+    "motion",
     "state",
     "css-variables",
     "algebraic-styling",
