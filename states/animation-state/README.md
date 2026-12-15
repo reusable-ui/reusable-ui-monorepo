@@ -2,23 +2,21 @@
 
 **animation-state** animates component state changes to give users clear visual confirmation of what changed.
 
-It makes state changes feel visible and intuitive by animating transitions toward the latest state, rather than toggling UI appearance abruptly with no feedback.
+It makes state changes feel visible and intuitive by animating transitions toward the latest state, rather than toggling UI appearance abruptly with no transition feedback.
 
 Without animation-state, updating state directly (e.g., `setExpanded(true)`) switches state immediately without showing *how* the UI changed.  
 With animation-state, UI appearances transition smoothly — clearly conveying what changed.
 
 It tracks the target `intent` alongside the active `running` transition state to coordinate animation progression.
-It does not execute animations itself — styling layers or components react to `intent` and `running` and decide *which* animation to play and *which* state to settle into afterward.
-Implementers typically map combinations of `intent` and `running` to state class names (such as `.expanding`, `.expanded`, `.collapsing`, and `.collapsed`).
+It does not execute animations itself — styling layers or components react to `intent` and `running` and decide *which* animation to play, *what* class names to apply, and *which* state to settle into afterward.
 
-`animation-state` also provides the `usingAnimationState()` utility for building stylesheet rules that map state class names to active animations
-and expose CSS variables (such as `--isExpanded`, `--isCollapsed`, and `--expandFactor`) for conditional styling and motion.
+`animation-state` also provides the `usingAnimationState()` utility for mapping active state rules to transition animations and optional transient factor variables (such as `--motionFactor`) during transition.
 
 With **animation-state**, you can:
 
-- **Give clear visual confirmation on state changes** across toggles, switches, indicators, and stateful UI controls.
+- **Give clear visual confirmation on state changes** across error shakes, direction flips, status popups, and notification UI controls.
 - **Keep overlapping state updates predictable** by deferring new intent while an animation is active and keeping only the latest target.
-- **Coordinate CSS class toggles and animation variables** using `usingAnimationState()` utility.
+- **Coordinate animations and transient motion factors** using `usingAnimationState()` utility.
 
 ## ✨ Features
 ✔ Tracks latest intent and transition state changes  
