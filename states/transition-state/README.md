@@ -13,7 +13,7 @@ It also exposes CSS variables — including flag switches and a numeric factor �
 With **transition-state**, you can:
 
 - **Create stateful UI components** with smooth visual transitions between state changes.
-- **Update state imperatively or declaratively** via `setInternalState()` or `effectiveState`.
+- **Update state imperatively or declaratively** to support controlled, uncontrolled, or hybrid modes.
 - **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
@@ -21,7 +21,7 @@ With **transition-state**, you can:
 ✔ Tracks `state` changes alongside immediate `actualState` and optional `prevSettledState`  
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
 ✔ Supports declarative updates via `effectiveState` for system-driven change handling  
-✔ Supports imperative updates via `setInternalState()` for user-driven change handling  
+✔ Supports imperative updates for user-driven change handling in uncontrolled mode  
 ✔ Extensible `definition` for controlled/uncontrolled mode, phases, class names, previous state, event triggers, and animation rules  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
