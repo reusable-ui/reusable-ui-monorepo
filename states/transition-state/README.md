@@ -8,13 +8,13 @@ Without transition-state, managing state switches alongside controlled/uncontrol
 With transition-state, everything is coordinated out of the box through a domain-specific `definition`.
 
 It tracks `state` (the settled state or state being transitioned into) and `actualState` (the latest target state), along with `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
-It also exposes CSS variables — including flag gates and a numeric factor — to keep state-aware styling simple and predictable.
+It also exposes CSS variables — including flag switches and a numeric factor — to keep state-aware styling simple and predictable.
 
 With **transition-state**, you can:
 
 - **Create stateful UI components** with smooth visual transitions between state changes.
 - **Update state imperatively or declaratively** via `setInternalState()` or `effectiveState`.
-- **Style states and transitions easily** using exposed CSS variables (flag gates and a numeric factor).
+- **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
 ✔ Switches binary and multi-value states with animated transitions as visual feedback  
@@ -22,7 +22,7 @@ With **transition-state**, you can:
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
 ✔ Supports declarative updates via `effectiveState` for system-driven change handling  
 ✔ Supports imperative updates via `setInternalState()` for user-driven change handling  
-✔ Extensible `definition` for controlled/uncontrolled mode, phase, classname, previous-state, event triggers, and animation rules  
+✔ Extensible `definition` for controlled/uncontrolled mode, phases, class names, previous state, event triggers, and animation rules  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
