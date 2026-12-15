@@ -22,7 +22,7 @@ With **transition-state**, you can:
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
 ✔ Supports declarative updates via `effectiveState` for system-driven change handling  
 ✔ Supports imperative updates via `setInternalState()` for user-driven change handling  
-✔ Extensible `definition` for phase, classname, previous-state, event triggers, and animation rules  
+✔ Extensible `definition` for controlled/uncontrolled mode, phase, classname, previous-state, event triggers, and animation rules  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
