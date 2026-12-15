@@ -2,7 +2,7 @@
 
 **transition-state** switches component state between values while animating intermediate transitions as brief visual confirmation of what changed.
 
-It makes state changes feel clear and responsive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
+It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
 Without transition-state, managing state switches alongside controlled/uncontrolled mode, transition animations, phases, and class names takes a lot of manual wiring.  
 With transition-state, everything is coordinated out of the box through a domain-specific `definition`.
