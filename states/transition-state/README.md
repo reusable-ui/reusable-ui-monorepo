@@ -1,25 +1,29 @@
-# @reusable-ui/transition-state 📦  
+# @reusable-ui/transition-state 📦
 
-**transition-state** is a reusable abstraction for managing lifecycle-aware transition states in React components.  
-It provides a generic hook that can be specialized into *many kinds of behavioral states* by supplying definition parameters.  
+**transition-state** switches component state between values while animating intermediate transitions as brief visual confirmation of what changed.
 
-With **transition-state**, you can build:  
-- **Constraint-based states** — such as `disabled-state`, `read-only-state`, or `locked-state`.  
-- **Feedback-based states** — such as `focus-state`, `hover-state`, `press-state`, `validity-state`, or `online-state`.  
-- **Interaction-based states** — such as `collapse-state`, `active-state`, `view-state`, or `selected-state`.  
+It makes state changes feel clear and responsive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
-Instead of re-implementing similar logic for each state type, `transition-state` acts as a common foundation.  
-By reusing the same core contract, you ensure consistent behavior, predictable animation lifecycles, and reduced code duplication across your UI ecosystem.  
+Without transition-state, managing state switches alongside controlled/uncontrolled mode, transition animations, phases, and class names takes a lot of manual wiring.  
+With transition-state, everything is coordinated out of the box through a domain-specific `definition`.
+
+It tracks `state` (the settled state or state being transitioned into) and `actualState` (the latest target state), along with `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
+It also exposes CSS variables — including flag gates and a numeric factor — to keep state-aware styling simple and predictable.
+
+With **transition-state**, you can:
+
+- **Create stateful UI components** with smooth visual transitions between state changes.
+- **Update state imperatively or declaratively** via `setInternalState()` or `effectiveState`.
+- **Style states and transitions easily** using exposed CSS variables (flag gates and a numeric factor).
 
 ## ✨ Features
-✔ Controlled, uncontrolled, and hybrid state management modes  
-✔ Lifecycle-aware transition animations based on current state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Declarative state normalization (`'auto'`, `'inherit'`, or custom keywords) into concrete values  
-✔ Semantic phase and classname resolution for consistent styling across states  
-✔ Optional previous-state tracking for direction-aware rendering and transitions  
-✔ Extensible definition parameters — tailor driver resolution, phase logic, and classname mapping to your domain  
-✔ Setter state intent for interaction-based states, enabling interactive components with smooth transitions  
+✔ Switches binary and multi-value states with animated transitions as visual feedback  
+✔ Tracks `state` changes alongside immediate `actualState` and optional `prevSettledState`  
+✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
+✔ Supports declarative updates via `effectiveState` for system-driven change handling  
+✔ Supports imperative updates via `setInternalState()` for user-driven change handling  
+✔ Extensible `definition` for phase, classname, previous-state, event triggers, and animation rules  
+✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
 Install **@reusable-ui/transition-state** via npm or yarn:
