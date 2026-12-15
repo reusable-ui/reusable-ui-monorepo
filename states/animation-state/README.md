@@ -26,11 +26,9 @@ With **animation-state**, you can:
 ✔ Separates target `intent` from active `running` transition state  
 ✔ Avoids interrupting in-flight animations mid-transition  
 ✔ Settles automatically if no matching animation starts within 3 frames  
-✔ Boolean-like flag variables for conditional, gated styling and animations  
-✔ Numeric factor variable for conditional, formula-driven styling and animations  
+✔ Optional numeric factor variable for conditional, formula-driven styling and animations  
 ✔ Uses CSS state class toggles to drive animations cleanly  
 ✔ Provides `usingAnimationState()` to map state class names to animations and expose CSS variables  
-✔ CSS selectors and conditional rule helpers for state-aware styling  
 
 ## 📦 Installation
 Install **@reusable-ui/animation-state** via npm or yarn:
