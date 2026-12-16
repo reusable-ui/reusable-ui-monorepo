@@ -441,19 +441,21 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
         AnimationStateHandlers<TElement>
 {
     /**
-     * The previously settled state before the current `state`.
+     * The previous state that finished settling before the current `state`.
      * Only available if `useResolvedPreviousState` is provided in the behavior definition.
      * 
-     * This value trails one step behind `state`.
-     * It updates only after a transition completes, and persists even after settling.
-     * When no prior `state` exists, it resolves to `undefined`.
+     * Because intermediate changes skipped during an in-flight animation never settle
+     * (for example, `A → B` settles, then rapid `C → D → E → F` skips `C...E` and transitions to `F`),
+     * `prevSettledState` reflects `B` — the last settled state actually *painted* on screen,
+     * rather than a *dropped* intermediate state.
      * 
-     * Rarely used, but useful for direction-aware rendering and
-     * inferring transition direction or layout comparisons.
+     * This helps styling authors know which state's visual appearance to transition *from*
+     * (`from` keyframes / outgoing styles) toward the new state (`to` keyframes / incoming styles),
+     * and trails one step behind `state` once a transition completes.
      * 
      * Possible values:
-     * - `undefined` : there is no prior `state` (e.g., on initial render)
-     * - `TState`    : the component was previously settled in this state
+     * - `undefined` : no prior settled state exists yet (such as on initial render)
+     * - `TState`    : the last settled state before the current `state`
      */
     prevSettledState    : TState | undefined
     
