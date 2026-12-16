@@ -444,14 +444,24 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * The previous state that finished settling before the current `state`.
      * Only available if `useResolvedPreviousState` is provided in the behavior definition.
      * 
-     * Because intermediate changes skipped during an in-flight animation never settle
-     * (for example, `A → B` settles, then rapid `C → D → E → F` skips `C...E` and transitions to `F`),
-     * `prevSettledState` reflects `B` — the last settled state actually *painted* on screen,
-     * rather than a *dropped* intermediate state.
+     * Because intermediate changes skipped during an in-flight animation never settle,
+     * `prevSettledState` reflects the last settled state actually *painted* on screen,
+     * rather than any *dropped* intermediate state.
+     * It trails one step behind `state` once a transition completes,
+     * and persists even after settling.
      * 
-     * This helps styling authors know which state's visual appearance to transition *from*
+     * For example:
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
+     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
+     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
+     * | B finishes, Starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
+     * | F finishes                               | B                  | F       | F             | Idle                                              |
+     * 
+     * Helps styling authors know which state's visual appearance to transition *from*
      * (`from` keyframes / outgoing styles) toward the new state (`to` keyframes / incoming styles),
-     * and trails one step behind `state` once a transition completes.
+     * as well as infer direction or compare layouts.
      * 
      * Possible values:
      * - `undefined` : no prior settled state exists yet (such as on initial render)
