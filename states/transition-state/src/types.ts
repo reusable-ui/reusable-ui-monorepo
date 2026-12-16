@@ -466,6 +466,11 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * Possible values:
      * - `undefined` : no prior settled state exists yet (such as on initial render)
      * - `TState`    : the last settled state before the current `state`
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: UI rendering and styling tied to the active transition or settled state (e.g., `{!!state && <Icon />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved target immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
+     * - `prevSettledState`: Last settled state that finished transitioning, such as `from` / `to` styling or transition direction (e.g., `className={isForward(prevSettledState, state) ? 'slide-left' : 'slide-right'}`).
      */
     prevSettledState    : TState | undefined
     
@@ -488,6 +493,11 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * 
      * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
      * with the active transition and settled state.
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: UI rendering and styling tied to the active transition or settled state (e.g., `{!!state && <Icon />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved target immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
+     * - `prevSettledState`: Last settled state that finished transitioning, such as `from` / `to` styling or transition direction (e.g., `className={isForward(prevSettledState, state) ? 'slide-left' : 'slide-right'}`).
      */
     state               : TState
     
@@ -508,6 +518,11 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * 
      * Useful for advanced logic that needs the most up-to-date target state independently of visual transitions.
      * Keep in mind it may be ahead of what is currently visible on screen.
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: UI rendering and styling tied to the active transition or settled state (e.g., `{!!state && <Icon />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved target immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
+     * - `prevSettledState`: Last settled state that finished transitioning, such as `from` / `to` styling or transition direction (e.g., `className={isForward(prevSettledState, state) ? 'slide-left' : 'slide-right'}`).
      */
     actualState         : TState
     
