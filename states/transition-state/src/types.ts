@@ -460,15 +460,21 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
     prevSettledState    : TState | undefined
     
     /**
-     * The current settled state used for animation-aware rendering and behavioral coordination.
+     * The state that has settled, or is currently being transitioned into.
      * 
-     * This value may slightly lag behind the actual resolved state due to in-flight animations.
-     * It updates only after an animation completes, ensuring the styling remains in sync with animation lifecycle.
+     * While an animation is *still* running toward a state,
+     * `state` reflects that active transitioning target rather than the newest queued change,
+     * and stays on it until that transition completes,
+     * even if one or more newer state changes arrive mid-flight.
      * 
-     * Everyday usage for conditional rendering in sync with animation lifecycle.
+     * For example:
+     * - Initially settled at `A` → `state` is `A`
+     * - Starts transitioning `A → B` → `state` becomes `B` and stays `B` while `B` is animating
+     * - Rapid changes `C → D → E → F` arrive while `B` is still animating → `state` stays `B` until `B` finishes
+     * - Once `B` finishes, the next transition starts toward `F` (dropping `C...E`) → `state` becomes `F` and stays `F` as it settles
      * 
-     * Alias for `settledState`.
-     * Renamed to shorter name for clarity.
+     * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
+     * with the active transition and settled state.
      */
     state               : TState
     
