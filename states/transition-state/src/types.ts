@@ -492,16 +492,22 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
     state               : TState
     
     /**
-     * The actual resolved state, regardless of animation state.
+     * The latest resolved target state, regardless of animation progress.
      * 
-     * This reflects the current target state based on the latest intent.
-     * Unlike `state`, it updates immediately and does not wait for transitions to complete.
+     * Unlike `state`, `actualState` updates immediately whenever a new state value is resolved,
+     * without waiting for running animations or queued transitions to finish.
      * 
-     * Useful for advanced logic that needs the latest intent or target state,
-     * independent of animation lifecycle. May appear visually out of sync.
+     * For example:
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
+     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
+     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
+     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
+     * | F finishes                               | B                  | F       | F             | Idle                                              |
      * 
-     * Alias for `driverState`.
-     * Renamed to shorter name for clarity.
+     * Useful for advanced logic that needs the most up-to-date target state independently of visual transitions.
+     * Keep in mind it may be ahead of what is currently visible on screen.
      */
     actualState         : TState
     
