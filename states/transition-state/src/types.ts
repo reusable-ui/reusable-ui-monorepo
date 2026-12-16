@@ -456,7 +456,7 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
      * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
      * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
-     * | B finishes, Starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
+     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
      * | F finishes                               | B                  | F       | F             | Idle                                              |
      * 
      * Helps styling authors know which state's visual appearance to transition *from*
