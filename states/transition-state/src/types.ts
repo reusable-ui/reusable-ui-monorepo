@@ -478,10 +478,13 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * even if one or more newer state changes arrive mid-flight.
      * 
      * For example:
-     * - Initially settled at `A` → `state` is `A`
-     * - Starts transitioning `A → B` → `state` becomes `B` and stays `B` while `B` is animating
-     * - Rapid changes `C → D → E → F` arrive while `B` is still animating → `state` stays `B` until `B` finishes
-     * - Once `B` finishes, the next transition starts toward `F` (dropping `C...E`) → `state` becomes `F` and stays `F` as it settles
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
+     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
+     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
+     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
+     * | F finishes                               | B                  | F       | F             | Idle                                              |
      * 
      * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
      * with the active transition and settled state.
