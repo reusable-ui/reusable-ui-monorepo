@@ -12,8 +12,8 @@ It also exposes CSS variables — including flag switches and a numeric factor �
 
 With **feedback-state**, you can:
 
-- **Create stateful UI components** for indicating system status, with smooth visual transitions between state changes.
-- **Update state declaratively** by supplying `effectiveState` input with the real time detected status.
+- **Create stateful UI components** that reflect system, external, or constraint conditions with smooth visual transitions.
+- **Update state declaratively** by supplying a normalized `effectiveState` from observers, external sources, or props.
 - **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
