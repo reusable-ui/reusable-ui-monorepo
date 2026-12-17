@@ -121,7 +121,7 @@ export * from '@reusable-ui/activity-state'                     // Creates ongoi
 
 // Transition state bases:
 export * from '@reusable-ui/transition-state'                   // Switches component state, animating intermediate transitions as brief visual feedback for what changed.
-export * from '@reusable-ui/feedback-state'                     // Creates system-driven feedback states that reflect external or system condition updates (e.g., offline → online, enabled → disabled).
+export * from '@reusable-ui/feedback-state'                     // Tracks component state driven by system or external conditions, animating intermediate transitions as brief visual feedback for what changed.
 export * from '@reusable-ui/interaction-state'                  // Creates user-driven interaction states that respond to direct user intent to change (e.g., unselected → selected, collapsed → expanded).
 
 // State implementations:
