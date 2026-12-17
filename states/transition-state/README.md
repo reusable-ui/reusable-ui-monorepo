@@ -4,7 +4,7 @@
 
 It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
-Without transition-state, managing state switches alongside controlled/uncontrolled modes, transition animations, phases, and class names takes a lot of manual wiring.  
+Without transition-state, managing state switches alongside controlled/uncontrolled/hybrid modes, transition animations, phases, and class names takes a lot of manual wiring.  
 With transition-state, everything is coordinated out of the box through a domain-specific `definition` and a resolved driver state.
 
 From that resolved state, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
