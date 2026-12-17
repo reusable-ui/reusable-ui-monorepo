@@ -18,9 +18,9 @@ With **transition-state**, you can:
 
 ## ✨ Features
 ✔ Switches binary and multi-value states with animated transitions as visual feedback  
-✔ Tracks `state` changes alongside immediate `actualState` and optional `prevSettledState`  
+✔ Tracks `state` changes alongside `actualState` and optional `prevSettledState`  
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
-✔ Supports declarative updates via `effectiveState` for system-driven change handling  
+✔ Supports declarative updates for system or externally driven changes in controlled mode  
 ✔ Supports imperative updates for user-driven change handling in uncontrolled mode  
 ✔ Extensible `definition` for controlled/uncontrolled mode, phases, class names, previous state, phase-change event triggers, and animation rules  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
