@@ -116,8 +116,8 @@ export * from '@reusable-ui/observer-state'                     // Observes live
 export * from '@reusable-ui/animation-state'                    // Animates component state changes to give users clear visual confirmation of what changed.
 
 // Status & activity state bases:
-export * from '@reusable-ui/ephemeral-state'                    // Creates one-shot notification states for brief events or completions (e.g., saved, copied, deleted).
-export * from '@reusable-ui/activity-state'                     // Creates ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).
+export * from '@reusable-ui/ephemeral-state'                    // Signals brief, one-shot completion or event states (e.g., saved, copied, deleted).
+export * from '@reusable-ui/activity-state'                     // Signals ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).
 
 // Transition state bases:
 export * from '@reusable-ui/transition-state'                   // Switches component state, animating intermediate transitions as brief visual feedback for what changed.
