@@ -1,22 +1,30 @@
-# @reusable-ui/interaction-state 📦  
+# @reusable-ui/interaction-state 📦
 
-**interaction-state** is a reusable abstraction for managing lifecycle-aware interaction states in React components.  
-It provides a generic hook that can be specialized into *many kinds of interactive behavioral states* by supplying definition parameters.  
+**interaction-state** tracks component state driven by direct user intent, animating intermediate transitions as brief visual feedback for what changed.
 
-With **interaction-state**, you can build:  
-- **Interaction-based states** — such as `collapse-state`, `active-state`, `view-state`, or `selected-state`.  
+It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
-Instead of re-implementing similar logic for each interactive state, `interaction-state` acts as a common foundation.  
-By reusing the same core contract, you ensure consistent behavior, predictable animation lifecycles, and reduced code duplication across your UI ecosystem.  
+Without interaction-state, managing user-driven state changes alongside controlled/uncontrolled/hybrid modes, transition animations, phases, and class names takes a lot of manual wiring.  
+With interaction-state, everything is coordinated out of the box through a domain-specific `definition`, `defaultState` / `state` props, and `dispatchStateChange()`.
+
+From the resolved controlled/uncontrolled state, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
+It also exposes CSS variables — including flag switches and a numeric factor — to keep state-aware styling simple and predictable.
+
+With **interaction-state**, you can:
+
+- **Create interactive UI components** driven by user intent with smooth visual transitions.
+- **Support controlled, uncontrolled, or hybrid modes** with declarative keywords (such as `'auto'`, `'inherit'`, or `'invert'`).
+- **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
-✔ Controlled, uncontrolled, and hybrid state management modes via `state` and `defaultState`  
-✔ Lifecycle-aware transition animations based on current state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Declarative state normalization (`'auto'`, `'inherit'`, or custom keywords) into concrete values  
-✔ Semantic phase and classname resolution for consistent styling across states  
-✔ Exposes a dispatcher `dispatchStateChange()` for interactive state changes  
-✔ Restricted state handling — blocks user interaction while restricted (disabled or readonly), preserving the last known state until unrestricted  
+✔ Tracks binary and multi-value states driven by user intent with animated transitions  
+✔ Supports either controlled (`state`) or uncontrolled (`defaultState`) mode with declarative keyword resolution  
+✔ Exposes `dispatchStateChange()` for requesting state changes and `onStateChange()` when state changes occur  
+✔ Respects restriction states (`disabled` or `readOnly`) by ignoring change requests while restricted  
+✔ Tracks `state` changes alongside `actualState` and optional `prevSettledState`  
+✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
+✔ Extensible `definition` for effective-state resolution, phases, class names, previous state, phase-change event triggers, and animation rules  
+✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
 Install **@reusable-ui/interaction-state** via npm or yarn:
