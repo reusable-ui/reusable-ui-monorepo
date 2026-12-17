@@ -17,12 +17,12 @@ With **feedback-state**, you can:
 - **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
-✔ Switches binary and multi-value statuses with animated transitions as visual feedback  
-✔ Tracks `state` changes alongside immediate `actualState` and optional `prevSettledState`  
+✔ Tracks binary and multi-value states driven by system, external, or constraint conditions with animated transitions  
+✔ Tracks `state` changes alongside `actualState` and optional `prevSettledState`  
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
-✔ Supports declarative updates via `effectiveState` for system-driven change handling  
+✔ Enforces controlled updates via normalized `effectiveState`  
 ✔ Extensible `definition` for phases, class names, previous state, phase-change event triggers, and animation rules  
-✔ Emits `onStateUpdate()` passive notification on initial resolution and subsequent `effectiveState` changes  
+✔ Emits `onStateUpdate()` notification on initial resolution and subsequent `effectiveState` changes  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
