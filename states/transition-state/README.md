@@ -1,6 +1,6 @@
 # @reusable-ui/transition-state 📦
 
-**transition-state** switches component state between values, animating intermediate transitions as brief visual feedback for what changed.
+**transition-state** switches component state, animating intermediate transitions as brief visual feedback for what changed.
 
 It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 

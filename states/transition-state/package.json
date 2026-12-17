@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/transition-state",
   "version": "7.0.0",
-  "description": "Switches component state between values, animating intermediate transitions as brief visual feedback for what changed.",
+  "description": "Switches component state, animating intermediate transitions as brief visual feedback for what changed.",
   "keywords": [
     "transition-state",
     "state-management",
