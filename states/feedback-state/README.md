@@ -1,21 +1,28 @@
-# @reusable-ui/feedback-state 📦  
+# @reusable-ui/feedback-state 📦
 
-**feedback-state** is a reusable abstraction for managing lifecycle-aware feedback states in React components.  
-It provides a generic hook that can be specialized into *many kinds of controlled behavioral states* by supplying definition parameters.  
+**feedback-state** tracks component state driven by system or external conditions, animating intermediate transitions as brief visual feedback for what changed.
 
-With **feedback-state**, you can build:  
-- **Feedback-based states** — such as `focus-state`, `hover-state`, `press-state`, `validity-state`, or `online-state`.  
-- **Constraint-based states** — such as `disabled-state`, `read-only-state`, or `locked-state`.  
+It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
-Instead of re-implementing similar logic for each feedback or constraint state, `feedback-state` acts as a common foundation.  
-By reusing the same core contract, you ensure consistent behavior, predictable animation lifecycles, and reduced code duplication across your UI ecosystem.  
+Without feedback-state, synchronizing observers or external conditions with transition animations, phases, and class names takes a lot of manual wiring.  
+With feedback-state, everything is coordinated out of the box through a domain-specific `definition` and a normalized `effectiveState` input.
+
+From that `effectiveState` input, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
+It also exposes CSS variables — including flag switches and a numeric factor — to keep state-aware styling simple and predictable.
+
+With **feedback-state**, you can:
+
+- **Create stateful UI components** for indicating system status, with smooth visual transitions between state changes.
+- **Update state declaratively** by supplying `effectiveState` input with the real time detected status.
+- **Style states and transitions easily** using exposed CSS variables (flag switches and a numeric factor).
 
 ## ✨ Features
-✔ Controlled mode only via `effectiveState`  
-✔ Lifecycle-aware transition animations based on current state  
-✔ Gracefully completes running animations before resolving new state  
-✔ Semantic phase and classname resolution for consistent styling across states  
-✔ Emits a passive notification `onStateUpdate()` whenever the state changes  
+✔ Tracks `state` changes alongside immediate `actualState` and optional `prevSettledState`  
+✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
+✔ Supports declarative updates via `effectiveState` for system-driven change handling  
+✔ Extensible `definition` for phases, class names, previous state, phase-change event triggers, and animation rules  
+✔ Emits `onStateUpdate()` passive notification on initial resolution and subsequent `effectiveState` changes  
+✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
 Install **@reusable-ui/feedback-state** via npm or yarn:
