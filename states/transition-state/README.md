@@ -5,9 +5,9 @@
 It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
 Without transition-state, managing state switches alongside controlled/uncontrolled mode, transition animations, phases, and class names takes a lot of manual wiring.  
-With transition-state, everything is coordinated out of the box through a domain-specific `definition`.
+With transition-state, everything is coordinated out of the box through a domain-specific `definition` and a normalized `effectiveState` input.
 
-It tracks `state` (the settled state or state being transitioned into) and `actualState` (the latest target state), along with `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
+From that `effectiveState` input, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
 It also exposes CSS variables — including flag switches and a numeric factor — to keep state-aware styling simple and predictable.
 
 With **transition-state**, you can:
@@ -22,7 +22,7 @@ With **transition-state**, you can:
 ✔ Resolves semantic `transitionPhase` and `transitionClassname` for styling  
 ✔ Supports declarative updates via `effectiveState` for system-driven change handling  
 ✔ Supports imperative updates for user-driven change handling in uncontrolled mode  
-✔ Extensible `definition` for controlled/uncontrolled mode, phases, class names, previous state, event triggers, and animation rules  
+✔ Extensible `definition` for controlled/uncontrolled mode, phases, class names, previous state, phase-change event triggers, and animation rules  
 ✔ Exposes CSS flag switches and a persisted post-transition numeric factor variable  
 
 ## 📦 Installation
