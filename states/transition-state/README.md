@@ -5,9 +5,9 @@
 It makes state changes feel visible and intuitive by animating transitions before settling, rather than switching UI appearance abruptly with no visual feedback.
 
 Without transition-state, managing state switches alongside controlled/uncontrolled mode, transition animations, phases, and class names takes a lot of manual wiring.  
-With transition-state, everything is coordinated out of the box through a domain-specific `definition` and a normalized `effectiveState` input.
+With transition-state, everything is coordinated out of the box through a domain-specific `definition` and a resolved driver state.
 
-From that `effectiveState` input, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
+From that resolved state, it drives `state` along with `actualState`, `prevSettledState`, `transitionPhase`, and `transitionClassname`.  
 It also exposes CSS variables — including flag switches and a numeric factor — to keep state-aware styling simple and predictable.
 
 With **transition-state**, you can:
