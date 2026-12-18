@@ -2,11 +2,11 @@
 
 **activity-state** signals ongoing operations or attention cues (e.g., saving, downloading, processing, blinking).
 
-It keeps ongoing operations feeling alive and responsive — rather than frozen like an app that has hung.
+It keeps ongoing operations feeling alive and responsive — rather than frozen like an app that has hung.  
 For attention cues, it highlights important moments more strongly than static styling alone — using motion to stand out cleanly.
 
 Without activity-state, keeping animations running while a state is still active takes a lot of manual wiring and messy animation-restart tricks.  
-With activity-state, everything is coordinated out of the box through a domain-specific `definition`, a controlled `effectiveState` flag, and `onStateComplete()` callback.
+With activity-state, everything is coordinated out of the box through a domain-specific `definition`, a controlled `effectiveState`, and the `onStateComplete()` callback.
 
 From that controlled `effectiveState`, it drives `state` along with `actualState` and `activityClassname`.  
 It also exposes CSS variables — including activity-kind flags and a repeating numeric factor — for motion animations and styling.
