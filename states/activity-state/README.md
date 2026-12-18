@@ -20,12 +20,12 @@ With **activity-state**, you can:
 
 ## ✨ Features
 ✔ Drives single-step (e.g., saving, downloading, processing) and multi-step (e.g., downloading → verifying → installing) activity animations  
-✔ Exposes `state` (physical/technical state to be rendered to screen, may glitched for animation-restart) alongside stable, immediate `actualState` logic  
+✔ Tracks `state` (the rendered state, which may briefly toggle to restart animations) alongside immediate, stable `actualState`  
 ✔ Resolves semantic `activityClassname` for CSS-driven animation triggers  
 ✔ Enforces controlled activity updates via normalized `effectiveState`  
-✔ Gracefully completes activity animations before stopping or switching steps  
-✔ Extensible `definition` for `inactiveState` value, class names, and animation rules  
-✔ Emits `onStateComplete()` proactive notification when a cycle finishes so the handler can decide to stop, switch, or keep repeat the animation  
+✔ Gracefully completes active animation cycles before stopping or switching steps  
+✔ Extensible `definition` for the `inactiveState` value, class names, and animation rules  
+✔ Emits `onStateComplete()` when a cycle finishes so the handler can stop, switch, or repeat the animation  
 ✔ Exposes CSS activity-kind flags and a repeating numeric factor variable  
 
 ## 📦 Installation
