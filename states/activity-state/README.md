@@ -1,25 +1,32 @@
-# @reusable-ui/activity-state 📦  
+# @reusable-ui/activity-state 📦
 
-**activity-state** is a reusable abstraction for representing **state-driven animations** in React components.  
-It makes animations a reliable signal — either to show an *ongoing activity* or to *draw user attention*.  
+**activity-state** signals ongoing operations or attention cues (e.g., saving, downloading, processing, blinking).
 
-It provides a generic hook that can be specialized into *many kinds of controlled, animation-aware states* by supplying definition parameters.  
+It keeps ongoing operations feeling alive and responsive — rather than frozen like an app that has hung.
+For attention cues, it highlights important moments more strongly than static styling alone — using motion to stand out cleanly.
 
-With **activity-state**, you can build:  
-- **Activity indicator animations** — such as `busy-state`, `processing-state`, or `on-the-way-state`.  
-- **Attention-grabbing animations** — such as `excited-state`, `highlight-state`, or `attract-state`.  
-- Any state that models a *visual animation lifecycle* tied directly to component state.  
+Without activity-state, keeping animations running while a state is still active takes a lot of manual wiring and messy animation-restart tricks.  
+With activity-state, everything is coordinated out of the box through a domain-specific `definition`, a controlled `effectiveState` flag, and `onStateComplete()` callback.
 
-Instead of re-implementing similar logic for each animated state, `activity-state` acts as a common foundation.  
-By reusing the same core contract, you ensure consistent behavior, predictable animation lifecycles, and reduced code duplication across your UI ecosystem.  
+From that controlled `effectiveState`, it drives `state` along with `actualState` and `activityClassname`.  
+It also exposes CSS variables — including activity-kind flags and a repeating numeric factor — for motion animations and styling.
+
+With **activity-state**, you can:
+
+- **Indicate ongoing operations:** such as `saving`, `uploading`, `syncing`, or `installing`.
+- **Draw attention to critical UI:** such as urgent alerts, unread badges, retry prompts, or blinking banners.
+- **Coordinate multi-step activity flows:** such as `pending` → `downloading` → `installing`.
+- **Style active status and motion cleanly** using exposed CSS variables (activity-kind flags and a repeating numeric factor).
 
 ## ✨ Features
-✔ Controlled mode only via `effectiveState`  
-✔ Lifecycle-aware animations that respond to current state changes  
-✔ Gracefully completes activity animations before stopping or switching to another activity  
-✔ Supports multiple animations for multi-valued states  
-✔ Semantic classname resolution for consistent styling tied to the current animation  
-✔ Emits proactive notifications (`onStateComplete()`) whenever an animation completes and requests a stop or switch  
+✔ Drives single-step (e.g., saving, downloading, processing) and multi-step (e.g., downloading → verifying → installing) activity animations  
+✔ Exposes `state` (physical/technical state to be rendered to screen, may glitched for animation-restart) alongside stable, immediate `actualState` logic  
+✔ Resolves semantic `activityClassname` for CSS-driven animation triggers  
+✔ Enforces controlled activity updates via normalized `effectiveState`  
+✔ Gracefully completes activity animations before stopping or switching steps  
+✔ Extensible `definition` for `inactiveState` value, class names, and animation rules  
+✔ Emits `onStateComplete()` proactive notification when a cycle finishes so the handler can decide to stop, switch, or keep repeat the animation  
+✔ Exposes CSS activity-kind flags and a repeating numeric factor variable  
 
 ## 📦 Installation
 Install **@reusable-ui/activity-state** via npm or yarn:
