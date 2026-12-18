@@ -117,7 +117,7 @@ export * from '@reusable-ui/animation-state'                    // Animates comp
 
 // Status & activity state bases:
 export * from '@reusable-ui/ephemeral-state'                    // Signals brief, one-shot completion or event states (e.g., saved, copied, deleted).
-export * from '@reusable-ui/activity-state'                     // Signals ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).
+export * from '@reusable-ui/activity-state'                     // Signals ongoing operations or attention cues (e.g., saving, downloading, processing, blinking).
 
 // Transition state bases:
 export * from '@reusable-ui/transition-state'                   // Switches component state, animating intermediate transitions as brief visual feedback for what changed.

@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/activity-state",
   "version": "7.0.0",
-  "description": "Reusable abstraction for representing state-driven animations in React components — indicating ongoing activity or draw user attention.",
+  "description": "Signals ongoing operations or attention cues (e.g., saving, downloading, processing, blinking).",
   "keywords": [
     "animation",
     "activity",
