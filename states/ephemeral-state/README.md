@@ -1,31 +1,29 @@
-# @reusable-ui/ephemeral-state 📦  
+# @reusable-ui/ephemeral-state 📦
 
-**ephemeral-state** animates short-lived UI feedback in ephemeral components (e.g. like buttons, saved indicators, delete icons) whenever an activity or status change occurs.  
-It makes activity-driven state changes feel visible and intuitive by animating the transition,
-instead of instantly mutating the UI with no feedback.  
+**ephemeral-state** signals brief, one-shot completion or event cues (e.g., saved, copied, deleted, liked).
 
-Without ephemeral-state, updating UI directly (e.g. toggling the like icon: `showLikeIcon(true)`, toggling the saved icon: `showSavedIcon(true)`)
-changes the indicator immediately, without visual feedback of *how* the indicator changes.  
-With ephemeral-state, the indicator updates gradually with a nice animation — clearly conveying the change.
+It makes event feedback feel visible and responsive — rather than letting actions finish unnoticed.
 
-With **ephemeral-state**, you get:  
-- Smooth animated transitions for ephemeral activities  
-- Imperative activity triggers via `setActivity`  
+Without ephemeral-state, coordinating brief one-shot animations takes a lot of manual wiring and messy reset logic.  
+With ephemeral-state, everything is coordinated out of the box through a domain-specific `definition` and an imperative `setActivity()` trigger.
 
-Instead of re-implementing similar logic for each ephemeral-like state, `ephemeral-state` acts as a common foundation.  
-By reusing the same core contract, you ensure consistent behavior, predictable animation lifecycles, and reduced code duplication across your UI ecosystem.  
+From that `setActivity()` trigger, it briefly activates `activity` along with `ephemeralClassname` while the animation runs.  
+It also exposes CSS variables — including transient activity-kind flags and a numeric factor — for motion animations and styling.
 
-Implementation examples:  
-- Like button → when the user clicks "like", the icon animates.  
-- Saved indicator → when autosave occurs, the floppy disk animates.  
-- Delete button → when an item is deleted, the trash can animates.  
+With **ephemeral-state**, you can:
+
+- **Confirm one-shot actions:** such as `copied`, `saved`, `deleted`, or `liked`.
+- **Coordinate paired or multi-value cues:** such as `liked` / `unliked` or `added` / `removed`.
+- **Style ephemeral motion cleanly** using exposed CSS variables (including transient activity-kind flags and a numeric factor).
 
 ## ✨ Features
-✔ Animated transitions whenever an activity or status change occurs  
-✔ Imperative trigger via `setActivity`  
-✔ Queues animations to handle rapid consecutive activities gracefully  
-✔ Strongly typed CSS variables for safe, expressive styling across SSR and hydration  
-✔ Seamless integration across animations and feedback systems  
+✔ Drives single-value (e.g., copied, saved, deleted, liked) and multi-value (e.g., liked / unliked, added / removed) ephemeral animations  
+✔ Tracks transient `activity` (the temporary rendered cue, returning to `undefined` once settled)  
+✔ Resolves semantic `ephemeralClassname` for CSS-driven animation triggers  
+✔ Triggers one-shot ephemeral actions imperatively via `setActivity()`  
+✔ Gracefully completes active animation cycles before clearing or reupdates  
+✔ Extensible `definition` for class names and animation rules  
+✔ Exposes CSS transient activity-kind flags and a numeric factor variable  
 
 ## 📦 Installation
 Install **@reusable-ui/ephemeral-state** via npm or yarn:
