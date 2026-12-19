@@ -21,7 +21,7 @@ With **ephemeral-state**, you can:
 ✔ Tracks transient `activity` (the temporary rendered cue, returning to `undefined` once settled)  
 ✔ Resolves semantic `ephemeralClassname` for CSS-driven animation triggers  
 ✔ Triggers one-shot ephemeral actions imperatively via `setActivity()`  
-✔ Gracefully completes active animation cycles before clearing or reupdates  
+✔ Gracefully completes active animation cycles before clearing or applying queued updates  
 ✔ Extensible `definition` for class names and animation rules  
 ✔ Exposes CSS transient activity-kind flags and a numeric factor variable  
 
