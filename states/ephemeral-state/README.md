@@ -13,11 +13,11 @@ It also exposes CSS variables — including transient activity-kind flags and a 
 With **ephemeral-state**, you can:
 
 - **Confirm one-shot actions:** such as `copied`, `saved`, `deleted`, or `liked`.
-- **Coordinate paired or multi-value cues:** such as `liked` / `unliked` or `added` / `removed`.
+- **Coordinate paired or multi-value cues:** such as `liked` / `unliked` or `added` / `removed` / `updated`.
 - **Style ephemeral motion cleanly** using exposed CSS variables (including transient activity-kind flags and a numeric factor).
 
 ## ✨ Features
-✔ Drives single-value (e.g., copied, saved, deleted, liked) and multi-value (e.g., liked / unliked, added / removed) ephemeral animations  
+✔ Drives single-value (e.g., copied, saved, deleted, liked) and multi-value (e.g., liked / unliked, added / removed / updated) ephemeral animations  
 ✔ Tracks transient `activity` (the temporary rendered cue, returning to `undefined` once settled)  
 ✔ Resolves semantic `ephemeralClassname` for CSS-driven animation triggers  
 ✔ Triggers one-shot ephemeral actions imperatively via `setActivity()`  
