@@ -5,9 +5,9 @@
 It makes event feedback feel visible and responsive — rather than letting actions finish unnoticed.
 
 Without ephemeral-state, coordinating brief one-shot animations takes a lot of manual wiring and messy reset logic.  
-With ephemeral-state, everything is coordinated out of the box through a domain-specific `definition` and an imperative `setActivity()` trigger.
+With ephemeral-state, everything is coordinated out of the box through a domain-specific `definition` and an imperative `triggerActivity()`.
 
-From that `setActivity()` trigger, it briefly activates `state` along with `actualState` and `ephemeralClassname` while the animation runs.  
+From that `triggerActivity()`, it briefly activates `state` along with `actualState` and `ephemeralClassname` while the animation runs.  
 It also exposes CSS variables — including transient activity-kind flags and a numeric factor — for motion animations and styling.
 
 With **ephemeral-state**, you can:
@@ -20,7 +20,7 @@ With **ephemeral-state**, you can:
 ✔ Drives single-value (e.g., copied, saved, deleted, liked) and multi-value (e.g., liked / unliked, added / removed / updated) ephemeral animations  
 ✔ Tracks transient `state` (currently animating) alongside immediate, latest `actualState` (both `undefined` when idle)  
 ✔ Resolves semantic `ephemeralClassname` for CSS-driven animation triggers  
-✔ Triggers one-shot ephemeral actions imperatively via `setActivity()`  
+✔ Triggers one-shot ephemeral actions imperatively via `triggerActivity()`  
 ✔ Gracefully completes active animation cycles before clearing or applying queued updates  
 ✔ Extensible `definition` for class names and animation rules  
 ✔ Exposes CSS transient activity-kind flags and a numeric factor variable  
@@ -110,7 +110,7 @@ export const useLikeState = <TElement extends Element = HTMLElement>(props: Like
         activity           : liking,        // LikeAction | undefined
         ephemeralClassname : likeClassname, // LikeClassname
         ...handlers
-    }, setLikeActivity] = useEphemeralState<
+    }, triggerLikeActivity] = useEphemeralState<
         LikeActivity,
         LikeClassname,
         
@@ -136,7 +136,7 @@ export const useLikeState = <TElement extends Element = HTMLElement>(props: Like
         liking,
         likeClassname,
         ...handlers,
-    }, setLikeActivity] as const;
+    }, triggerLikeActivity] as const;
 };
 
 
@@ -151,7 +151,7 @@ export const LikeButton = () => {
     const [{
         liking,        // A short-lived like/unlike activity during animation.
         likeClassname, // A classname for toggling animations.
-    }, setLikeActivity] = useLikeState({ /* no props */ }, {
+    }, triggerLikeActivity] = useLikeState({ /* no props */ }, {
         // Provide the options if needed:
         // animationPattern  :
         // bubblingAnimation :
@@ -159,8 +159,8 @@ export const LikeButton = () => {
     
     return (
         <div className={`${styles.container} ${likeClassname}`}>
-            <button type='button' onClick={() => setLikeActivity('like')}>Like</button>
-            <button type='button' onClick={() => setLikeActivity('unlike')}>Unlike</button>
+            <button type='button' onClick={() => triggerLikeActivity('like')}>Like</button>
+            <button type='button' onClick={() => triggerLikeActivity('unlike')}>Unlike</button>
             
             {(liking !== undefined) && <div className={styles.illustration}>
                 {(liking === 'like'  ) && <span>Liking...</span>}
@@ -280,7 +280,7 @@ Once the animation finishes, the state resets back to *idle*.
 
 - **Intent**: Activates an ephemeral state for a short-lived period.  
 - **Mechanics**:  
-    - An activity triggers `setActivity()` (or `setLikeActivity()` in the example).  
+    - An activity triggers `triggerActivity()` (or `triggerLikeActivity()` in the example).  
       This marks the state as active and toggles a semantic `classname`.  
     - When the `classname` matches an `ifState` condition (e.g. `&.is-liking { ... }`),  
       a CSS variable is assigned with the configured animation:  

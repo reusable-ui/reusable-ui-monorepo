@@ -243,7 +243,7 @@ export const useSortState = <TElement extends Element = HTMLElement, TItemElemen
         state              : sortingActivity,
         ephemeralClassname : sortClassname,
         ...animationHandlers
-    }, setSortActivity] = useEphemeralState<
+    }, triggerSortActivity] = useEphemeralState<
         SortActivity,
         SortClassname,
         
@@ -339,7 +339,7 @@ export const useSortState = <TElement extends Element = HTMLElement, TItemElemen
             
             
             // Queue a new sorting animation:
-            setSortActivity('sorting');
+            triggerSortActivity('sorting');
         });
     }, [stagedSortData]);
     
