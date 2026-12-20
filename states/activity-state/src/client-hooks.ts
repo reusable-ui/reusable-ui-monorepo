@@ -141,19 +141,19 @@ export const useActivityState = <
     });
     
     // Internal state with animation lifecycle:
-    const [, setAnimationIntent, actualAnimationState, animationHandlers] = useAnimationState<TState, TElement>({
+    const [, setAnimationIntent, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
         initialIntent : inactiveState, // Initially stopped.
         animationPattern,
         bubblingAnimation,
     });
     
     // The current visual state of the animation — what is actually being displayed in the browser:
-    // - Derived from `actualAnimationState` (raw hook output).
-    // - During animation, reflects the active target (`actualAnimationState`).
+    // - Derived from `runningActivity` (raw hook output).
+    // - During animation, reflects the active target (`runningActivity`).
     // - If no animation is active, falls back to `inactiveState`.
     // - Always yields a concrete `TState`, so safe to use for styling and classnames.
     // - May briefly differ from `driverState` during restart/switch procedures.
-    const visualState = (actualAnimationState !== undefined) ? actualAnimationState : inactiveState; // Do not use "nullish coalescing operator", because `TState` may be `null` which is a valid state.
+    const visualState = (runningActivity !== undefined) ? runningActivity : inactiveState; // Do not use "nullish coalescing operator", because `TState` may be `null` which is a valid state.
     
     // Tracks the animation event that triggered the activity animation:
     const activityAnimationEventRef = useRef<AnimationEvent<TElement> | undefined>(undefined);
