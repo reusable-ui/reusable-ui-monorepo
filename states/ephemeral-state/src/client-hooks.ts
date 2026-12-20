@@ -99,7 +99,7 @@ export const useEphemeralState = <
     
     // Internal state with animation lifecycle:
     const [/* _targetActivity */, triggerActivity, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
-        initialIntent: undefined as unknown as TState, // Initially there is no activity. It's OK to pass `undefined` since we only care about `runningActivity`, ignoring `_latestActivity`.
+        initialIntent: undefined as unknown as TState, // Initially there is no activity. It's OK to pass `undefined` since we only care about `runningActivity`, ignoring `_targetActivity`.
         animationPattern,
         bubblingAnimation,
     });
