@@ -141,7 +141,7 @@ export const useActivityState = <
     });
     
     // Internal state with animation lifecycle:
-    const [, setTargetAnimation, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
+    const [/* _targetAnimation */, setTargetAnimation, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
         initialIntent : inactiveState, // Initially stopped.
         animationPattern,
         bubblingAnimation,
