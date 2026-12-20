@@ -196,7 +196,10 @@ export interface ActivityStateDefinition<TState extends {} | null, TClassname ex
     inactiveState             : TState
     
     /**
-     * Resolves the semantic activity classname from the given activity state.
+     * Resolves the semantic activity classname from the given activity status.
+     * 
+     * Primary responsibility: map the current activity status to corresponding classnames
+     * for driving conditional styling tied to the activity status.
      */
     resolveActivityClassname  : (args: ResolveActivityClassnameArgs<TState, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>) => TClassname
 }
