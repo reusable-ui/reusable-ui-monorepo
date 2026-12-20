@@ -141,7 +141,7 @@ export const useActivityState = <
     });
     
     // Internal state with animation lifecycle:
-    const [, setAnimationIntent, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
+    const [, setTargetAnimation, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
         initialIntent : inactiveState, // Initially stopped.
         animationPattern,
         bubblingAnimation,
@@ -253,7 +253,7 @@ export const useActivityState = <
             // Stop the current activity animation gracefully:
             // - Do not interrupt mid-flight.
             // - `useAnimationState` ensures the current animation finishes gracefully.
-            setAnimationIntent(inactiveState);
+            setTargetAnimation(inactiveState);
             
             // Clear any captured animation event reference:
             activityAnimationEventRef.current = undefined;
@@ -270,7 +270,7 @@ export const useActivityState = <
                     
                     
                     // Clear the stopped animation from the DOM to allow re-trigger:
-                    setAnimationIntent(inactiveState);
+                    setTargetAnimation(inactiveState);
                     
                     
                     
@@ -296,7 +296,7 @@ export const useActivityState = <
                     
                     
                     // Restart with the same animation:
-                    setAnimationIntent(driverState);
+                    setTargetAnimation(driverState);
                 })();
             }
             else {
@@ -307,7 +307,7 @@ export const useActivityState = <
                 // Switch to another animation immediately:
                 // - Simply set the new driver intent.
                 // - `useAnimationState` ensures the current animation finishes gracefully before starting the new one.
-                setAnimationIntent(driverState);
+                setTargetAnimation(driverState);
             } // if
         } // if
         
