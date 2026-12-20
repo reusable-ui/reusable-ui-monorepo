@@ -54,7 +54,7 @@ import {
  * @param options Optional per-component customization for animation lifecycle (pattern, bubbling, etc.).
  * @param definition The ephemeral-specific definition that declares how classnames are resolved.
  * 
- * @template TActivity A value type representing the activity kind.
+ * @template TState The concrete type of the state value (must not be declarative).
  * @template TClassname The type representing semantic ephemeral classnames.
  * @template TBehaviorProps The type of the behavior-specific props.
  * @template TBehaviorOptions The type of the behavior-specific options.
@@ -64,7 +64,7 @@ import {
  * @returns The resolved ephemeral behavior state API, including a dispatcher for triggering activity status.
  */
 export const useEphemeralState = <
-    TActivity  extends {} | null,
+    TState     extends {} | null,
     TClassname extends string,
     
     TBehaviorProps,
@@ -75,8 +75,8 @@ export const useEphemeralState = <
 >(
     props      : EphemeralStateProps,
     options    : EphemeralStateOptions | undefined,
-    definition : EphemeralStateDefinition<TActivity, TClassname, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>
-): readonly [EphemeralState<TActivity, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TActivity>>] => {
+    definition : EphemeralStateDefinition<TState, TClassname, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>
+): readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>] => {
     // Extract definition and assign defaults:
     const {
         defaultAnimationPattern,
@@ -97,26 +97,26 @@ export const useEphemeralState = <
     
     // States and flags:
     
-    // Internal activity state with animation lifecycle:
-    const [/* _latestActivity */, setActivity, runningActivity, animationHandlers] = useAnimationState<TActivity, TElement>({
-        initialIntent: undefined as unknown as TActivity, // Initially there is no activity. It's OK to pass `undefined` since we only care about `runningActivity`, ignoring `_latestActivity`.
+    // Internal state with animation lifecycle:
+    const [/* _latestActivity */, setActivity, runningActivity, animationHandlers] = useAnimationState<TState, TElement>({
+        initialIntent: undefined as unknown as TState, // Initially there is no activity. It's OK to pass `undefined` since we only care about `runningActivity`, ignoring `_latestActivity`.
         animationPattern,
         bubblingAnimation,
     });
     
     // Derive semantic ephemeral classname from the current activity status:
     const ephemeralClassname = resolveEphemeralClassname({
-        activity   : runningActivity,
-        props      : props      as TBehaviorProps,
-        options    : options    as TBehaviorOptions,
-        definition : definition as TBehaviorDefinition,
-    } satisfies ResolveEphemeralClassnameArgs<TActivity, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>);
+        visualState : runningActivity,
+        props       : props      as TBehaviorProps,
+        options     : options    as TBehaviorOptions,
+        definition  : definition as TBehaviorDefinition,
+    } satisfies ResolveEphemeralClassnameArgs<TState, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>);
     
     
     
     // Return resolved ephemeral state API along with activity setter:
-    const ephemeralState : EphemeralState<TActivity, TClassname, TElement> = {
-        activity : runningActivity,
+    const ephemeralState : EphemeralState<TState, TClassname, TElement> = {
+        state : runningActivity,
         ephemeralClassname,
         ...animationHandlers,
     };
@@ -126,5 +126,5 @@ export const useEphemeralState = <
         
         // Setter for updating activity status:
         setActivity,
-    ] satisfies readonly [EphemeralState<TActivity, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TActivity>>];
+    ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>];
 };

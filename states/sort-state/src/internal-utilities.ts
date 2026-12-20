@@ -26,8 +26,8 @@ import {
 
 
 /** Resolves the semantic activity classname for sort state behavior. */
-export const resolveSortClassname = ({ activity }: ResolveEphemeralClassnameArgs<SortActivity, SortStateProps<unknown>, SortStateOptions, SortStateDefinition>): SortClassname => {
-    return (activity !== undefined) ? 'is-sorting' : 'not-sorting';
+export const resolveSortClassname = ({ visualState }: ResolveEphemeralClassnameArgs<SortActivity, SortStateProps<unknown>, SortStateOptions, SortStateDefinition>): SortClassname => {
+    return (visualState !== undefined) ? 'is-sorting' : 'not-sorting';
 };
 
 

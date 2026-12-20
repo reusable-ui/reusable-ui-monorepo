@@ -240,7 +240,7 @@ export const useSortState = <TElement extends Element = HTMLElement, TItemElemen
     
     // Activity orchestration:
     const [{
-        activity           : sortingActivity,
+        state              : sortingActivity,
         ephemeralClassname : sortClassname,
         ...animationHandlers
     }, setSortActivity] = useEphemeralState<

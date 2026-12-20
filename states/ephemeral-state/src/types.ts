@@ -67,23 +67,24 @@ export interface EphemeralStateOptions
  * 
  * May optionally contain customization flags from props or options.
  * 
- * The common implementation maps `activity` directly to corresponding classnames,
+ * The common implementation maps `visualState` directly to corresponding classnames,
  * but more complex logic can be implemented as needed.
  * 
- * @template TActivity A value type representing the activity kind.
+ * @template TState The concrete type of the state value (must not be declarative).
  * @template TBehaviorProps The type of the behavior-specific props.
  * @template TBehaviorOptions The type of the behavior-specific options.
  * @template TBehaviorDefinition The type of the behavior-specific definition.
  */
-export interface ResolveEphemeralClassnameArgs<TActivity extends {} | null, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition> {
+export interface ResolveEphemeralClassnameArgs<TState extends {} | null, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition> {
     /**
-     * The current ephemeral activity status.
+     * The current **visual animation state** — what is actually being displayed in the browser.
      * 
-     * Reflects whether an activity is actively running (with its kind) or idle.
+     * - If `undefined`, the animation is considered stopped.
+     * - Otherwise, the animation is actively running.
      * 
      * Primary input for resolving the semantic ephemeral classname.
      */
-    activity   : TActivity | undefined
+    visualState : TState | undefined
     
     /**
      * The behavior-specific props.
@@ -91,7 +92,7 @@ export interface ResolveEphemeralClassnameArgs<TActivity extends {} | null, TBeh
      * 
      * May contain props that influence how the ephemeral classname is resolved.
      */
-    props      : TBehaviorProps
+    props       : TBehaviorProps
     
     /**
      * The behavior-specific options.
@@ -99,7 +100,7 @@ export interface ResolveEphemeralClassnameArgs<TActivity extends {} | null, TBeh
      * 
      * May contain options that influence how the ephemeral classname is resolved.
      */
-    options    : TBehaviorOptions | undefined
+    options     : TBehaviorOptions | undefined
     
     /**
      * The behavior-specific definition.
@@ -107,7 +108,7 @@ export interface ResolveEphemeralClassnameArgs<TActivity extends {} | null, TBeh
      * 
      * May contain definition properties that influence how the ephemeral classname is resolved.
      */
-    definition : TBehaviorDefinition
+    definition  : TBehaviorDefinition
 }
 
 /**
@@ -119,13 +120,13 @@ export interface ResolveEphemeralClassnameArgs<TActivity extends {} | null, TBeh
  * 
  * Must be statically defined and remain consistent for each `**-state` hook type.
  * 
- * @template TActivity A value type representing the activity kind.
+ * @template TState The concrete type of the state value (must not be declarative).
  * @template TClassname The type representing semantic ephemeral classnames.
  * @template TBehaviorProps The type of the behavior-specific props.
  * @template TBehaviorOptions The type of the behavior-specific options.
  * @template TBehaviorDefinition The type of the behavior-specific definition.
  */
-export interface EphemeralStateDefinition<TActivity extends {} | null, TClassname extends string, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition> {
+export interface EphemeralStateDefinition<TState extends {} | null, TClassname extends string, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition> {
     /**
      * A system default animation pattern when `animationPattern` option is not provided.
      * 
@@ -143,12 +144,12 @@ export interface EphemeralStateDefinition<TActivity extends {} | null, TClassnam
     defaultAnimationBubbling  ?: AnimationStateOptions<{} | null>['bubblingAnimation']
     
     /**
-     * Resolves the semantic ephemeral classname from the given activity status.
+     * Resolves the semantic ephemeral classname from the given ephemeral activity status.
      * 
-     * Primary responsibility: map the current activity status to corresponding classnames
-     * for driving conditional styling tied to the activity lifecycle.
+     * Primary responsibility: map the current ephemeral activity status to corresponding classnames
+     * for driving conditional styling tied to the ephemeral activity status.
      */
-    resolveEphemeralClassname  : (args: ResolveEphemeralClassnameArgs<TActivity, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>) => TClassname
+    resolveEphemeralClassname  : (args: ResolveEphemeralClassnameArgs<TState, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>) => TClassname
 }
 
 /**
@@ -156,26 +157,23 @@ export interface EphemeralStateDefinition<TActivity extends {} | null, TClassnam
  * 
  * This interface represents the common contract returned by all ephemeral state hooks.
  * 
- * @template TActivity A value type representing the activity kind.
+ * @template TState The concrete type of the state value (must not be declarative).
  * @template TClassname The type representing semantic ephemeral classnames.
  * @template TElement The type of the target DOM element.
  */
-export interface EphemeralState<TActivity extends {} | null, TClassname extends string, TElement extends Element = HTMLElement>
+export interface EphemeralState<TState extends {} | null, TClassname extends string, TElement extends Element = HTMLElement>
     extends
         AnimationStateHandlers<TElement>
 {
     /**
-     * The current ephemeral activity status used for animation-aware rendering and behavioral coordination.
+     * The current running or stopped ephemeral activity used for animation-aware rendering.
      * 
-     * Reflects whether an activity is actively running (with its kind) or idle.
+     * - If `undefined`, the animation is considered stopped.
+     * - Otherwise, the animation is actively running (of kind of TState).
      * 
      * Useful for styling and rendering decisions that depend on the visually running activity on screen.
-     * 
-     * Possible values:
-     * - `TActivity` : the ephemeral activity is currently active (of type TActivity)
-     * - `undefined` : the ephemeral activity is idle
      */
-    activity           : TActivity | undefined
+    state              : TState | undefined
     
     /**
      * A CSS classname for triggering the activity animation.
