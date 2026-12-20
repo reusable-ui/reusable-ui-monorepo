@@ -7,7 +7,7 @@ It makes event feedback feel visible and responsive — rather than letting acti
 Without ephemeral-state, coordinating brief one-shot animations takes a lot of manual wiring and messy reset logic.  
 With ephemeral-state, everything is coordinated out of the box through a domain-specific `definition` and an imperative `setActivity()` trigger.
 
-From that `setActivity()` trigger, it briefly activates `activity` along with `ephemeralClassname` while the animation runs.  
+From that `setActivity()` trigger, it briefly activates `state` along with `actualState` and `ephemeralClassname` while the animation runs.  
 It also exposes CSS variables — including transient activity-kind flags and a numeric factor — for motion animations and styling.
 
 With **ephemeral-state**, you can:
@@ -18,7 +18,7 @@ With **ephemeral-state**, you can:
 
 ## ✨ Features
 ✔ Drives single-value (e.g., copied, saved, deleted, liked) and multi-value (e.g., liked / unliked, added / removed / updated) ephemeral animations  
-✔ Tracks transient `activity` (the temporary rendered cue, returning to `undefined` once settled)  
+✔ Tracks transient `state` (currently animating) alongside immediate, latest `actualState` (both `undefined` when idle)  
 ✔ Resolves semantic `ephemeralClassname` for CSS-driven animation triggers  
 ✔ Triggers one-shot ephemeral actions imperatively via `setActivity()`  
 ✔ Gracefully completes active animation cycles before clearing or applying queued updates  
