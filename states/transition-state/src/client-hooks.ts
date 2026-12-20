@@ -133,7 +133,7 @@ export const useTransitionState = <
     // States and flags:
     
     // Internal state with animation lifecycle:
-    const [internalState, setInternalState, runningIntent, animationHandlers] = useAnimationState<TState, TElement>({
+    const [internalState, setInternalState, runningTransition, animationHandlers] = useAnimationState<TState, TElement>({
         initialIntent: effectiveState,
         animationPattern,
         bubblingAnimation,
@@ -148,11 +148,11 @@ export const useTransitionState = <
     } as ResolveDriverStateArgs<TState, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>);
     
     // The current settled or animating state.
-    // During animation, this reflects the active target (`runningIntent`).
+    // During animation, this reflects the active target (`runningTransition`).
     // If no animation is active, it reflects the latest declared intent (`driverState`), even if not yet committed.
     // This optimistic fallback ensures transition logic and styling remain in sync with declared transitions.
     // Deferred or discarded intents are never reflected here.
-    const settledState        = (runningIntent !== undefined) ? runningIntent : driverState; // Do not use "nullish coalescing operator", because `TState` may be `null` which is a valid state.
+    const settledState        = (runningTransition !== undefined) ? runningTransition : driverState; // Do not use "nullish coalescing operator", because `TState` may be `null` which is a valid state.
     
     // The previously settled state before the most recent transition (if applicable).
     // This value trails one step behind `settledState`.
@@ -164,7 +164,7 @@ export const useTransitionState = <
     // Determine whether a transition toward the effective state is currently in progress:
     const isTransitioning     = (
         // An in-flight animation is active toward a target state:
-        (runningIntent !== undefined)
+        (runningTransition !== undefined)
         
         ||
         
@@ -216,7 +216,7 @@ export const useTransitionState = <
         setInternalState(driverState);
         
         // Note: If `setInternalState()` is delayed (e.g. by React's render scheduler),
-        // both `internalState` and `runningIntent` may remain stale temporarily.
+        // both `internalState` and `runningTransition` may remain stale temporarily.
         // This introduces a brief pre-transition ambiguity, safely handled by `isTransitioning` logic.
     }, [driverState]);
     
