@@ -60,7 +60,7 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
         
         
         case 'done': {
-            // Idempotency guard: ignore `done` when idle so late or duplicate events
+            // Idempotency guard: ignore `done` when already idle so late or duplicate events
             // cannot accidentally trigger `state.intent` to animate again.
             if (state.running === undefined) return state;
             
