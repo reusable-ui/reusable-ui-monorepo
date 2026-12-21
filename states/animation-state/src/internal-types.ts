@@ -27,7 +27,7 @@ export interface AnimationState<TState extends {} | null> {
 
 
 /**
- * Defines the actions used to update the animation state reducer.
+ * Defines the actions accepted by `animationStateReducer`.
  * 
  * @template TState The type representing the animated state value.
  */
@@ -36,9 +36,11 @@ export type AnimationAction<TState extends {} | null> =
     | AnimationDoneAction
 
 /**
- * Describes an intent-driven request to update the animated state.
+ * Requests an update to the desired animation intent.
  * 
- * A new animation will be triggered if the `intent` value differs from the current lifecycle state.
+ * - Starts a new animation immediately when idle.
+ * - Queues `intent` behind an active animation, keeping only the latest update.
+ * - Acts as a no-op if `intent` matches the latest recorded intent.
  * 
  * @template TState The type representing the animated state value.
  */
@@ -48,10 +50,11 @@ export interface AnimationChangeAction<TState extends {} | null> {
 }
 
 /**
- * Indicates that the currently running animation has finished.
+ * Signals that the currently running animation cycle has finished.
  * 
- * If the current intent differs from the completed animation state,
- * a new animation may be triggered to reflect the pending transition.
+ * - Ignores the event if no animation is running (when idle).
+ * - Clears `running` if it matches the latest intent.
+ * - Otherwise, advances `running` to start the queued intent.
  */
 export interface AnimationDoneAction {
     type   : 'done'
