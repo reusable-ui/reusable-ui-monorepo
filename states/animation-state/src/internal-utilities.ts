@@ -23,24 +23,32 @@ import {
  * @returns The next animation state snapshot.
  */
 export const animationStateReducer = <TState extends {} | null>(state: AnimationState<TState>, action: AnimationAction<TState>): AnimationState<TState> => {
+    // Extract properties from state for convenience:
+    const {
+        intent,
+        running,
+    } = state;
+    
+    
+    
     switch (action.type) {
         case 'change': {
             // Resolve the next intent from a static value or updater function:
             const nextIntent = (
                 (typeof action.intent === 'function')
-                ? action.intent(state.intent, state.running)
+                ? action.intent(intent, running)
                 : action.intent
             );
             
             
             
             // No-op if the intent has not changed:
-            if (Object.is(state.intent, nextIntent)) return state;
+            if (Object.is(intent, nextIntent)) return state;
             
             
             
             // Start immediately when idle; otherwise queue intent behind the active animation:
-            if (state.running === undefined) {
+            if (running === undefined) {
                 return {
                     intent  : nextIntent, // Record the latest intent.
                     running : nextIntent, // Begin animation immediately.
@@ -52,8 +60,8 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
             // Record the latest intent while letting the current animation finish:
             // - Intermediate queued changes are intentionally overwritten with no side effects.
             return {
-                intent  : nextIntent,    // Record the latest intent.
-                running : state.running, // Continue running animation until it finishes.
+                intent  : nextIntent, // Record the latest intent.
+                running,              // Continue running animation until it finishes.
             } satisfies AnimationState<TState>;
         } // case
         
@@ -61,16 +69,16 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
         
         case 'done': {
             // Idempotency guard: ignore `done` when already idle so late or duplicate events
-            // cannot accidentally trigger `state.intent` to animate again.
-            if (state.running === undefined) return state;
+            // cannot accidentally trigger `intent` to animate again.
+            if (running === undefined) return state;
             
             
             
             // Clear the active animation once it matches the latest intent:
-            if (Object.is(state.running, state.intent)) {
+            if (Object.is(running, intent)) {
                 return {
-                    intent  : state.intent, // Preserve user intent.
-                    running : undefined,    // Clear the animation.
+                    intent,              // Preserve user intent.
+                    running : undefined, // Clear the animation.
                 } satisfies AnimationState<TState>;
             } // if
             
@@ -78,8 +86,8 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
             
             // Advance to the queued intent now that the previous animation finished:
             return {
-                intent  : state.intent, // Preserve user intent.
-                running : state.intent, // Begin animation for the queued intent.
+                intent,           // Preserve user intent.
+                running : intent, // Begin animation for the queued intent.
             } satisfies AnimationState<TState>;
         } // case
     } // switch
