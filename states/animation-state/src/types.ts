@@ -55,7 +55,7 @@ export interface AnimationStateOptions<TState extends {} | null> {
  */
 export type SetAnimationIntentAction<TState extends {} | null> =
     | TState
-    | ((currentIntent: TState, currentRunning: TState | undefined) => TState)
+    | ((intent: TState, running: TState | undefined) => TState)
 
 /**
  * Event handlers required for tracking animation lifecycle on a target element.
