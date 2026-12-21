@@ -60,8 +60,8 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
         
         
         case 'done': {
-            // Ignore stale completion events when nothing is running:
-            // - Prevents accidentally restarting an already idle animation.
+            // Idempotency guard: ignore `done` when idle so late or duplicate events
+            // cannot accidentally trigger `state.intent` to animate again.
             if (state.running === undefined) return state;
             
             
