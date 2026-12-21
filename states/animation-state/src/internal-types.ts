@@ -6,20 +6,21 @@ import {
 
 
 /**
- * Represents the animation-aware state model,
- * combining the latest user intent with any ongoing animation.
+ * Represents the animation-aware state snapshot,
+ * pairing the latest requested intent with the active animation.
  * 
  * @template TState The type representing the animated state value.
  */
 export interface AnimationState<TState extends {} | null> {
     /**
-     * The most recent user-intended value.
+     * The most recent user-intended value,
+     * which may already be queued ahead of a running animation.
      */
     intent  : TState
     
     /**
-     * The value currently undergoing animation.
-     * If `undefined`, no animation is actively running.
+     * The value currently undergoing animation,
+     * or `undefined` when idle.
      */
     running : TState | undefined
 }
