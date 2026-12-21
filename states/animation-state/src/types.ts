@@ -46,10 +46,10 @@ export interface AnimationStateOptions<TState extends {} | null> {
 }
 
 /**
- * Represents an action that updates the animation intent state.
+ * Represents a direct value or updater function used to change the animation intent.
  * 
- * Can be a direct value, or a function that derives the next intent
- * based on the current intent and any ongoing animation.
+ * When passed as a function, it receives the latest recorded `intent` and the currently `running` animation (or `undefined` when idle)
+ * and returns the next intent.
  * 
  * @template TState The type representing the animated state value.
  */
