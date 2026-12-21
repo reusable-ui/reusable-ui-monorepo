@@ -7,26 +7,25 @@ import {
 
 
 /**
- * Reducer for managing animation-aware intent and transition state.
+ * Reducer for managing animation-aware intent and active animation state.
  * 
- * Handles user-driven updates (`intent`) alongside the active animation state (`running`),
- * ensuring lifecycle integrity and smooth transitions.
+ * Coordinates user-driven updates (`intent`) alongside the currently running animation (`running`)
+ * to preserve lifecycle integrity and smooth transitions:
  * 
- * Lifecycle Principles:
  * - 🚫 Never interrupts animations mid-flight.
- * - 🕒 Defers new intent until the current animation completes.
- * - 🧹 Discards outdated transitions during overlapping changes.
- * - 🔁 Resumes the latest intent once prior animation finishes.
+ * - 🕒 Defers new intent until the active animation finishes.
+ * - 🧹 Discards intermediate overlapping changes, retaining only the latest intent.
+ * - 🔁 Advances to the latest intent once the active animation completes.
  * 
  * @template TState The type representing the animated state value.
  * @param state The animation state snapshot being reduced (latest intent and active animation).
- * @param action The dispatched action that modifies the animation state.
- * @returns The updated animation state after applying the reducer logic.
+ * @param action The dispatched action modifying the animation state.
+ * @returns The next animation state snapshot.
  */
 export const animationStateReducer = <TState extends {} | null>(state: AnimationState<TState>, action: AnimationAction<TState>): AnimationState<TState> => {
     switch (action.type) {
         case 'change': {
-            // Resolve the next user intent:
+            // Resolve the next intent from a static value or updater function:
             const nextIntent = (
                 (typeof action.intent === 'function')
                 ? action.intent(state.intent, state.running)
@@ -35,26 +34,25 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
             
             
             
-            // Skip update if the intent hasn't changed:
+            // No-op if the intent has not changed:
             if (Object.is(state.intent, nextIntent)) return state;
             
             
             
-            // If no animation is currently running, start the new animation immediately:
+            // Start immediately when idle; otherwise queue intent behind the active animation:
             if (state.running === undefined) {
                 return {
-                    intent  : nextIntent, // Update user intent.
+                    intent  : nextIntent, // Record the latest intent.
                     running : nextIntent, // Begin animation immediately.
                 } satisfies AnimationState<TState>;
             } // if
             
             
             
-            // Otherwise, update the intent (as pending) while allowing the current animation to finish.
-            // Only the latest intent is retained — intermediate changes are discarded.
-            // Intermediate changes are safely discarded — no side effects has been applied.
+            // Record the latest intent while letting the current animation finish:
+            // - Intermediate queued changes are intentionally overwritten with no side effects.
             return {
-                intent  : nextIntent,    // Update user intent.
+                intent  : nextIntent,    // Record the latest intent.
                 running : state.running, // Continue running animation until it finishes.
             } satisfies AnimationState<TState>;
         } // case
@@ -62,32 +60,32 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
         
         
         case 'done': {
-            // Ignore if no animation is currently running:
-            // Prevents for accidentally **resume** (restarting) the **already** stopped animation:
+            // Ignore stale completion events when nothing is running:
+            // - Prevents accidentally restarting an already idle animation.
             if (state.running === undefined) return state;
             
             
             
-            // If the running animation matches the current intent, stop the animation:
+            // Clear the active animation once it matches the latest intent:
             if (Object.is(state.running, state.intent)) {
                 return {
                     intent  : state.intent, // Preserve user intent.
-                    running : undefined,    // Animation is complete.
+                    running : undefined,    // Clear the animation.
                 } satisfies AnimationState<TState>;
             } // if
             
             
             
-            // Otherwise, start animating the pending intent:
+            // Advance to the queued intent now that the previous animation finished:
             return {
                 intent  : state.intent, // Preserve user intent.
-                running : state.intent, // Begin animation for the pending intent.
+                running : state.intent, // Begin animation for the queued intent.
             } satisfies AnimationState<TState>;
         } // case
     } // switch
     
     
     
-    // Fallback: return previous state unchanged:
+    // Fallback for unrecognized actions:
     return state;
 };
