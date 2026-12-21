@@ -19,32 +19,32 @@ import {
  * - 🔁 Resumes the latest intent once prior animation finishes.
  * 
  * @template TState The type representing the animated state value.
- * @param prev The previous animation state, including intent and running animation.
+ * @param state The animation state snapshot being reduced (latest intent and active animation).
  * @param action The dispatched action that modifies the animation state.
  * @returns The updated animation state after applying the reducer logic.
  */
-export const animationStateReducer = <TState extends {} | null>(prev: AnimationState<TState>, action: AnimationAction<TState>): AnimationState<TState> => {
+export const animationStateReducer = <TState extends {} | null>(state: AnimationState<TState>, action: AnimationAction<TState>): AnimationState<TState> => {
     switch (action.type) {
         case 'change': {
             // Resolve the next user intent:
             const nextIntent = (
                 (typeof action.newIntent === 'function')
-                ? action.newIntent(prev.intent, prev.running)
+                ? action.newIntent(state.intent, state.running)
                 : action.newIntent
             );
             
             
             
             // Skip update if the intent hasn't changed:
-            if (Object.is(prev.intent, nextIntent)) return prev;
+            if (Object.is(state.intent, nextIntent)) return state;
             
             
             
             // If no animation is currently running, start the new animation immediately:
-            if (prev.running === undefined) {
+            if (state.running === undefined) {
                 return {
-                    intent  : nextIntent,   // Update user intent.
-                    running : nextIntent,   // Begin animation immediately.
+                    intent  : nextIntent, // Update user intent.
+                    running : nextIntent, // Begin animation immediately.
                 } satisfies AnimationState<TState>;
             } // if
             
@@ -54,8 +54,8 @@ export const animationStateReducer = <TState extends {} | null>(prev: AnimationS
             // Only the latest intent is retained — intermediate changes are discarded.
             // Intermediate changes are safely discarded — no side effects has been applied.
             return {
-                intent  : nextIntent,   // Update user intent.
-                running : prev.running, // Continue running animation until it finishes.
+                intent  : nextIntent,    // Update user intent.
+                running : state.running, // Continue running animation until it finishes.
             } satisfies AnimationState<TState>;
         } // case
         
@@ -64,15 +64,15 @@ export const animationStateReducer = <TState extends {} | null>(prev: AnimationS
         case 'done': {
             // Ignore if no animation is currently running:
             // Prevents for accidentally **resume** (restarting) the **already** stopped animation:
-            if (prev.running === undefined) return prev;
+            if (state.running === undefined) return state;
             
             
             
             // If the running animation matches the current intent, stop the animation:
-            if (Object.is(prev.running, prev.intent)) {
+            if (Object.is(state.running, state.intent)) {
                 return {
-                    intent  : prev.intent, // Preserve user intent.
-                    running : undefined,   // Animation is complete.
+                    intent  : state.intent, // Preserve user intent.
+                    running : undefined,    // Animation is complete.
                 } satisfies AnimationState<TState>;
             } // if
             
@@ -80,8 +80,8 @@ export const animationStateReducer = <TState extends {} | null>(prev: AnimationS
             
             // Otherwise, start animating the pending intent:
             return {
-                intent  : prev.intent, // Preserve user intent.
-                running : prev.intent, // Begin animation for the pending intent.
+                intent  : state.intent, // Preserve user intent.
+                running : state.intent, // Begin animation for the pending intent.
             } satisfies AnimationState<TState>;
         } // case
     } // switch
@@ -89,5 +89,5 @@ export const animationStateReducer = <TState extends {} | null>(prev: AnimationS
     
     
     // Fallback: return previous state unchanged:
-    return prev;
+    return state;
 };
