@@ -28,9 +28,9 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
         case 'change': {
             // Resolve the next user intent:
             const nextIntent = (
-                (typeof action.newIntent === 'function')
-                ? action.newIntent(state.intent, state.running)
-                : action.newIntent
+                (typeof action.intent === 'function')
+                ? action.intent(state.intent, state.running)
+                : action.intent
             );
             
             

@@ -122,8 +122,8 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
     // Stable callbacks:
     
     // Setter to trigger animation state change:
-    const setIntent            : Dispatch<SetAnimationIntentAction<TState>> = useStableEventHandler((newIntent) => {
-        dispatch({ type: 'change', newIntent });
+    const setIntent            : Dispatch<SetAnimationIntentAction<TState>> = useStableEventHandler((intent) => {
+        dispatch({ type: 'change', intent });
     });
     
     // Handler for animation starts:

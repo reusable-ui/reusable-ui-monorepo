@@ -38,13 +38,13 @@ export type AnimationAction<TState extends {} | null> =
 /**
  * Describes an intent-driven request to update the animated state.
  * 
- * A new animation will be triggered if the `newIntent` value differs from the current lifecycle state.
+ * A new animation will be triggered if the `intent` value differs from the current lifecycle state.
  * 
  * @template TState The type representing the animated state value.
  */
 export interface AnimationChangeAction<TState extends {} | null> {
-    type      : 'change'
-    newIntent : SetAnimationIntentAction<TState>
+    type   : 'change'
+    intent : SetAnimationIntentAction<TState>
 }
 
 /**
@@ -54,5 +54,5 @@ export interface AnimationChangeAction<TState extends {} | null> {
  * a new animation may be triggered to reflect the pending transition.
  */
 export interface AnimationDoneAction {
-    type     : 'done'
+    type   : 'done'
 }
