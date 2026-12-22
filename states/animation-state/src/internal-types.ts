@@ -1,6 +1,6 @@
 // Types:
 import {
-    type SetAnimationIntentAction,
+    type SetAnimationIntent,
 }                           from './types.js'
 
 
@@ -47,7 +47,7 @@ export type AnimationAction<TState extends {} | null> =
  */
 export interface AnimationChangeAction<TState extends {} | null> {
     type   : 'change'
-    intent : SetAnimationIntentAction<TState>
+    intent : SetAnimationIntent<TState>
 }
 
 /**

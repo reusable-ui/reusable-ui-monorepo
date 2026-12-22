@@ -9,7 +9,7 @@ import {
 // Reusable-ui states:
 import {
     // Types:
-    type SetAnimationIntentAction,
+    type SetAnimationIntent,
     
     
     
@@ -76,7 +76,7 @@ export const useEphemeralState = <
     props      : EphemeralStateProps,
     options    : EphemeralStateOptions | undefined,
     definition : EphemeralStateDefinition<TState, TClassname, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>
-): readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>] => {
+): readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>] => {
     // Extract definition and assign defaults:
     const {
         defaultAnimationPattern,
@@ -126,5 +126,5 @@ export const useEphemeralState = <
         
         // Trigger for updating activity status:
         triggerActivity,
-    ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>];
+    ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>];
 };

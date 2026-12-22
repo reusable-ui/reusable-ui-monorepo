@@ -53,7 +53,7 @@ export interface AnimationStateOptions<TState extends {} | null> {
  * 
  * @template TState The type representing the animated state value.
  */
-export type SetAnimationIntentAction<TState extends {} | null> =
+export type SetAnimationIntent<TState extends {} | null> =
     | TState
     | ((intent: TState, running: TState | undefined) => TState)
 
@@ -95,10 +95,10 @@ export interface AnimationStateApi<TState extends {} | null, TElement extends El
     extends
         // Tuple-style accessors:
         ReadonlyArray<
-            | TState                                     // intent
-            | Dispatch<SetAnimationIntentAction<TState>> // setIntent
-            | TState | undefined                         // running
-            | AnimationStateHandlers<TElement>           // handlers
+            | TState                               // intent
+            | Dispatch<SetAnimationIntent<TState>> // setIntent
+            | TState | undefined                   // running
+            | AnimationStateHandlers<TElement>     // handlers
         >,
         
         // Named property accessors:
@@ -113,7 +113,7 @@ export interface AnimationStateApi<TState extends {} | null, TElement extends El
     /**
      * Updates the intent value — triggers a new animation if necessary.
      */
-    1         : Dispatch<SetAnimationIntentAction<TState>>
+    1         : Dispatch<SetAnimationIntent<TState>>
     
     /**
      * The value currently being animated. `undefined` means no animation in progress.
@@ -140,7 +140,7 @@ export interface AnimationStateApi<TState extends {} | null, TElement extends El
     /**
      * Updates the intent value — triggers a new animation if necessary.
      */
-    setIntent : Dispatch<SetAnimationIntentAction<TState>>
+    setIntent : Dispatch<SetAnimationIntent<TState>>
     
     /**
      * The value currently being animated. `undefined` means no animation in progress.

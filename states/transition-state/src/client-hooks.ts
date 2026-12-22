@@ -14,7 +14,7 @@ import {
 // Reusable-ui states:
 import {
     // Types:
-    type SetAnimationIntentAction,
+    type SetAnimationIntent,
     
     
     
@@ -99,7 +99,7 @@ export const useTransitionState = <
     props      : TransitionStateProps<TState>,
     options    : TransitionStateOptions<TState> | undefined,
     definition : TransitionStateDefinition<TState, TPhase, TClassname, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>,
-): readonly [TransitionState<TState, TPhase, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>] => {
+): readonly [TransitionState<TState, TPhase, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>] => {
     // Extract definition and assign defaults:
     const {
         defaultAnimationPattern,
@@ -237,5 +237,5 @@ export const useTransitionState = <
         
         // Setter for updating state intent:
         setInternalState,
-    ] satisfies readonly [TransitionState<TState, TPhase, TClassname, TElement>, Dispatch<SetAnimationIntentAction<TState>>];
+    ] satisfies readonly [TransitionState<TState, TPhase, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>];
 };

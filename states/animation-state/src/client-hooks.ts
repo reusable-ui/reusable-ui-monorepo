@@ -17,7 +17,7 @@ import {
 // Types:
 import {
     type AnimationStateOptions,
-    type SetAnimationIntentAction,
+    type SetAnimationIntent,
     type AnimationStateHandlers,
     type AnimationStateApi,
 }                           from './types.js'
@@ -122,12 +122,12 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
     // Stable callbacks:
     
     // Setter to trigger animation state change:
-    const setIntent            : Dispatch<SetAnimationIntentAction<TState>> = useStableEventHandler((intent) => {
+    const setIntent            : Dispatch<SetAnimationIntent<TState>> = useStableEventHandler((intent) => {
         dispatch({ type: 'change', intent });
     });
     
     // Handler for animation starts:
-    const handleAnimationStart : AnimationEventHandler<TElement>            = useStableEventHandler((event) => {
+    const handleAnimationStart : AnimationEventHandler<TElement>      = useStableEventHandler((event) => {
         // Ensure the event is bubbling if required:
         if (!bubblingAnimation && event.target !== event.currentTarget) return;
         
@@ -142,7 +142,7 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
     });
     
     // Handler for animation completion or cancellation:
-    const handleAnimationEnd   : AnimationEventHandler<TElement>            = useStableEventHandler((event) => {
+    const handleAnimationEnd   : AnimationEventHandler<TElement>      = useStableEventHandler((event) => {
         // Ensure the event is bubbling if required:
         if (!bubblingAnimation && event.target !== event.currentTarget) return;
         
