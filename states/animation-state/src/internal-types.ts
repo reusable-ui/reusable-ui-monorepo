@@ -1,6 +1,7 @@
 // Types:
 import {
     type SetAnimationIntent,
+    type CommitAnimationIntent,
 }                           from './types.js'
 
 
@@ -34,7 +35,7 @@ export interface AnimationState<TState extends {} | null> {
  */
 export type AnimationAction<TState extends {} | null> =
     | AnimationChangeAction<TState>
-    | AnimationDoneAction
+    | AnimationDoneAction<TState>
 
 /**
  * Requests an update to the desired animation intent.
@@ -56,7 +57,16 @@ export interface AnimationChangeAction<TState extends {} | null> {
  * - Ignores the event if no animation is running (when idle).
  * - Clears `running` if it matches the latest intent.
  * - Otherwise, advances `running` to start the queued intent.
+ * 
+ * @template TState The type representing the animated state value.
  */
-export interface AnimationDoneAction {
-    type   : 'done'
+export interface AnimationDoneAction<TState extends {} | null> {
+    type    : 'done'
+    
+    /**
+     * Optional override or updater applied to the intent record upon completion.
+     * 
+     * When omitted, the latest animated intent is preserved as-is.
+     */
+    commit ?: CommitAnimationIntent<TState>
 }

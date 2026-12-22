@@ -76,9 +76,21 @@ export const animationStateReducer = <TState extends {} | null>(state: Animation
             
             // Clear the active animation once it matches the latest intent:
             if (Object.is(running, intent)) {
+                // Resolve the committed intent:
+                const { commit } = action;
+                const committedIntent = (
+                    (commit === undefined)
+                    ? intent
+                    : (
+                        (typeof commit === 'function')
+                        ? commit(intent)
+                        : commit
+                    )
+                );
+                
                 return {
-                    intent,              // Preserve user intent.
-                    running : undefined, // Clear the animation.
+                    intent  : committedIntent, // Preserve user intent (or override to custom settled value).
+                    running : undefined,       // Clear the animation.
                 } satisfies AnimationState<TState>;
             } // if
             

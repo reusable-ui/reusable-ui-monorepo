@@ -25,6 +25,7 @@ import {
 // Utilities:
 import {
     // Hooks:
+    useStableCallback,
     useStableEventHandler,
 }                           from '@reusable-ui/callbacks'       // A utility package providing stable and merged callback functions for optimized event handling and performance.
 import {
@@ -61,6 +62,7 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
     // Extract options and assign defaults:
     const {
         initialIntent,
+        commitIntent,
         animationPattern,
         bubblingAnimation = false,
     } = options;
@@ -77,6 +79,15 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
     
     // Reference to track which animation is actively running:
     const actualRunningAnimation = useRef<TState | undefined>(undefined);
+    
+    
+    
+    // Stable utility functions:
+    
+    // Updates the state to indicate the animation is done:
+    const dispatchDone = useStableCallback((): void => {
+        dispatch({ type: 'done', commit: commitIntent });
+    });
     
     
     
@@ -113,7 +124,7 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
             
             
             // Animation didn't start in time — mark as complete:
-            dispatch({ type: 'done' });
+            dispatchDone();
         })();
     }, [state.running]);
     
@@ -155,7 +166,7 @@ export const useAnimationState = <TState extends {} | null, TElement extends Ele
         actualRunningAnimation.current = undefined;
         
         // Update the state to indicate the animation is done:
-        dispatch({ type: 'done' });
+        dispatchDone();
     });
     
     

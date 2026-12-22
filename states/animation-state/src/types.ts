@@ -8,9 +8,35 @@ import {
 
 
 /**
+ * Represents a direct value or updater function used to change the animation intent.
+ * 
+ * When passed as a function, it receives the latest recorded `intent` and the currently `running` animation (or `undefined` when idle)
+ * and returns the next intent.
+ * 
+ * @template TState The type representing the animated state value.
+ */
+export type SetAnimationIntent<TState extends {} | null> =
+    | TState
+    | ((intent: TState, running: TState | undefined) => TState)
+
+/**
+ * Represents a direct value or updater function used to commit the animation intent
+ * when an active animation cycle finishes.
+ * 
+ * When passed as a function, it receives the current `intent` value
+ * and returns the committed intent to record.
+ * 
+ * @template TState The type representing the animated state value.
+ */
+export type CommitAnimationIntent<TState extends {} | null> =
+    | TState
+    | ((intent: TState) => TState)
+
+/**
  * Configuration options for the `useAnimationState` hook.
  * 
- * Defines the initial intent state, animation pattern recognition, and event listening strategy.
+ * Defines the initial intent state, animation pattern recognition, event listening strategy,
+ * and default intent-commit behavior.
  * 
  * @template TState The type representing the animated state value.
  */
@@ -19,6 +45,14 @@ export interface AnimationStateOptions<TState extends {} | null> {
      * The initial intent value before any animation begins.
      */
     initialIntent      : TState
+    
+    /**
+     * Specifies a default value or updater used to commit intent value when an active
+     * animation cycle finishes.
+     * 
+     * When omitted, the latest animated intent is preserved as-is.
+     */
+    commitIntent      ?: CommitAnimationIntent<TState>
     
     /**
      * Defines the pattern used to identify the related animation names.
@@ -44,18 +78,6 @@ export interface AnimationStateOptions<TState extends {} | null> {
      */
     bubblingAnimation ?: boolean
 }
-
-/**
- * Represents a direct value or updater function used to change the animation intent.
- * 
- * When passed as a function, it receives the latest recorded `intent` and the currently `running` animation (or `undefined` when idle)
- * and returns the next intent.
- * 
- * @template TState The type representing the animated state value.
- */
-export type SetAnimationIntent<TState extends {} | null> =
-    | TState
-    | ((intent: TState, running: TState | undefined) => TState)
 
 /**
  * Event handlers required for tracking animation lifecycle on a target element.
