@@ -28,6 +28,11 @@ import {
     type EphemeralState,
 }                           from './types.js'
 
+// Utilities:
+import {
+    IDLE_INTENT,
+}                           from './internal-utilities.js'
+
 
 
 /**
@@ -98,11 +103,18 @@ export const useEphemeralState = <
     // States and flags:
     
     // Internal state with animation lifecycle:
-    const [/* _targetAnimation */, triggerActivity, runningAnimation, animationHandlers] = useAnimationState<TState, TElement>({
-        initialIntent: undefined as unknown as TState, // Initially stopped. It's OK to pass `undefined` since we only care about `runningAnimation`, ignoring `_targetAnimation`.
+    // - Uses a private sentinel for idle so it cannot collide with `TState`.
+    const [/* _targetAnimation */, triggerActivity, runningAnimationRaw, animationHandlers] = useAnimationState<TState | typeof IDLE_INTENT, TElement>({
+        initialIntent : IDLE_INTENT, // Start idle until an activity is triggered.
+        commitIntent  : IDLE_INTENT, // Reset to idle once the animation finishes.
         animationPattern,
         bubblingAnimation,
     });
+    
+    // Normalize the internal idle sentinel to `undefined` for public consumers and class resolvers.
+    // `useAnimationState` is typed over `TState | typeof IDLE_INTENT`,
+    // so narrowing here keeps runtime safety even though `IDLE_INTENT` is not exported outside this module.
+    const runningAnimation = (runningAnimationRaw === IDLE_INTENT) ? undefined : runningAnimationRaw;
     
     // Derive semantic ephemeral classname from the current activity status:
     const ephemeralClassname = resolveEphemeralClassname({
@@ -125,6 +137,6 @@ export const useEphemeralState = <
         ephemeralState,
         
         // Trigger for updating activity status:
-        triggerActivity,
+        triggerActivity as Dispatch<SetAnimationIntent<TState>>,
     ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>];
 };
