@@ -8,6 +8,24 @@ import {
 
 
 /**
+ * Represents a direct activity value or updater function used to trigger
+ * an ephemeral animation intent.
+ * 
+ * When passed as an updater function, it receives the latest recorded `intent`
+ * (may be ahead of what is on screen, or `undefined` when idle)
+ * and the currently `running` animation (`undefined` when idle),
+ * and returns the next intent.
+ * 
+ * Rapid calls while an animation is running may be coalesced
+ * so only the latest intent animates next.
+ * 
+ * @template TState The type representing the animated state value.
+ */
+export type SetActivityIntent<TState extends {} | null> =
+    | TState
+    | ((intent: TState | undefined, running: TState | undefined) => TState)
+
+/**
  * Props for controlling the ephemeral state of the component.
  * 
  * Currently defined as an empty object, reserved for derived hooks.

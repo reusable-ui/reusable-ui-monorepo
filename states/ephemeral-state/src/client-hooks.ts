@@ -6,19 +6,22 @@ import {
     type Dispatch,
 }                           from 'react'
 
+// Utilities:
+import {
+    // Hooks:
+    useStableCallback,
+}                           from '@reusable-ui/callbacks'           // A utility package providing stable and merged callback functions for optimized event handling and performance.
+
 // Reusable-ui states:
 import {
-    // Types:
-    type SetAnimationIntent,
-    
-    
-    
     // Hooks:
     useAnimationState,
 }                           from '@reusable-ui/animation-state'     // Declarative animation lifecycle management for React components. Tracks user intent, synchronizes animation transitions, and handles graceful animation sequencing.
 
 // Types:
 import {
+    type SetActivityIntent,
+    
     type EphemeralStateProps,
     type EphemeralStateOptions,
     
@@ -66,7 +69,11 @@ import {
  * @template TBehaviorDefinition The type of the behavior-specific definition.
  * @template TElement The type of the target DOM element.
  * 
- * @returns The resolved ephemeral behavior state API, including a dispatcher for triggering activity status.
+ * @returns A `[state, triggerActivity]` tuple where:
+ * - `ephemeralState` is the resolved {@link EphemeralState} object.
+ * - `triggerActivity` dispatches a {@link SetActivityIntent}.
+ *   Rapid calls while an animation is running are coalesced.
+ *   Intermediate intents are not guaranteed to animate, and only the last intent runs next.
  */
 export const useEphemeralState = <
     TState     extends {} | null,
@@ -81,7 +88,7 @@ export const useEphemeralState = <
     props      : EphemeralStateProps,
     options    : EphemeralStateOptions | undefined,
     definition : EphemeralStateDefinition<TState, TClassname, TBehaviorProps, TBehaviorOptions, TBehaviorDefinition>
-): readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>] => {
+): readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetActivityIntent<TState>>] => {
     // Extract definition and assign defaults:
     const {
         defaultAnimationPattern,
@@ -104,7 +111,7 @@ export const useEphemeralState = <
     
     // Internal state with animation lifecycle:
     // - Uses a private sentinel for idle so it cannot collide with `TState`.
-    const [/* _targetAnimation */, triggerActivity, runningAnimationRaw, animationHandlers] = useAnimationState<TState | typeof IDLE_INTENT, TElement>({
+    const [/* _targetAnimation */, setTargetAnimation, runningAnimationRaw, animationHandlers] = useAnimationState<TState | typeof IDLE_INTENT, TElement>({
         initialIntent : IDLE_INTENT, // Start idle until an activity is triggered.
         commitIntent  : IDLE_INTENT, // Reset to idle once the animation finishes.
         animationPattern,
@@ -126,6 +133,33 @@ export const useEphemeralState = <
     
     
     
+    // Stable callbacks:
+    
+    // Public dispatcher wrapper around `setTargetAnimation`:
+    // - Keeps `IDLE_INTENT` private to this package instead of exposing it in public callbacks.
+    // - Normalizes `IDLE_INTENT` to `undefined` for updater callbacks so callers only see `TState | undefined`.
+    // - Preserves a stable reference across renders (unlike an inline wrapper).
+    const triggerActivity : Dispatch<SetActivityIntent<TState>> = useStableCallback((activity) => {
+        if (typeof activity !== 'function') {
+            // Direct value: `TState` is already valid for `TState | typeof IDLE_INTENT`.
+            setTargetAnimation(activity);
+        }
+        else {
+            // Unbox internal sentinels before invoking the caller's callback:
+            setTargetAnimation((intent, running) =>
+                activity(
+                    // Latest recorded intent (may be ahead of what is on screen); `undefined` when idle:
+                    (intent === IDLE_INTENT) ? undefined : intent,
+                    
+                    // Currently running animation; `undefined` when idle:
+                    (running === IDLE_INTENT) ? undefined : running,
+                )
+            );
+        } // if
+    });
+    
+    
+    
     // Return resolved ephemeral state API along with activity setter:
     const ephemeralState : EphemeralState<TState, TClassname, TElement> = {
         state : runningAnimation,
@@ -137,6 +171,6 @@ export const useEphemeralState = <
         ephemeralState,
         
         // Trigger for updating activity status:
-        triggerActivity as Dispatch<SetAnimationIntent<TState>>,
-    ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetAnimationIntent<TState>>];
+        triggerActivity,
+    ] satisfies readonly [EphemeralState<TState, TClassname, TElement>, Dispatch<SetActivityIntent<TState>>];
 };
