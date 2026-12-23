@@ -477,10 +477,8 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
     /**
      * The state that has settled, or is currently being transitioned into.
      * 
-     * While an animation is *still* running toward a state,
-     * `state` reflects that active transitioning target rather than the newest queued change,
-     * and stays on it until that transition completes,
-     * even if one or more newer state changes arrive mid-flight.
+     * May briefly holds onto the previous state until the active transition completes, then
+     * updates to the newest queued state and starts a new transition for it.
      * 
      * For example:
      * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
