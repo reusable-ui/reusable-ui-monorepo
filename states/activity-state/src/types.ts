@@ -219,36 +219,62 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
         AnimationStateHandlers<TElement>
 {
     /**
-     * The current running or stopped activity used for animation-aware rendering.
+     * The active ongoing activity, or `definition.inactiveState` when idle.
      * 
-     * - If equal to `definition.inactiveState`, the animation is considered stopped.
-     * - Otherwise, the animation is actively running.
+     * May briefly holds onto the previous activity until the active animation completes, then
+     * updates to the newest queued activity and starts a new animation for it
+     * (or resets to `definition.inactiveState` when no further activity is pending).
      * 
-     * This may briefly differ from the driver intent (`actualState`) during a restart procedure:
-     *   - The hook clears to `inactiveState`.
-     *   - Waits one frame to allow CSS animation re-trigger.
-     *   - Then applies the new driver intent.
+     * During long-running activities, the animation may need to replay multiple times
+     * before switching to inactive or another activity.
+     * To force a CSS replay, `state` briefly clears to `definition.inactiveState` and then restores the activity.
+     * This intentional reset/glitch cycle re-triggers the animation.
      * 
-     * Outside of that restart window, `state` and `actualState` are normally in sync.
+     * For example:
+     * | Timeline                                      | `state`         | `actualState`   | Description                                           |
+     * | --------------------------------------------- | --------------- | --------------- | ----------------------------------------------------- |
+     * | Initially `inactiveState`                     | `inactiveState` | `inactiveState` | No active activity                                    |
+     * | Switch to `A`                                 | `A`             | `A`             | Activity `A` starts immediately                       |
+     * | `A` finishes; replay glitch (still `A`)       | `inactiveState` | `A`             | Brief reset frame to re-trigger CSS animation for `A` |
+     * | Replay resumes                                | `A`             | `A`             | Activity `A` replays                                  |
+     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B...D` dropped; `E` queued      |
+     * | `A` finishes; handoff to `E`                  | `E`             | `E`             | Switches to `E` and starts its animation              |
+     * | Switch to `inactiveState` while `E` runs      | `E`             | `inactiveState` | Still animating `E`; planned to stop once finished    |
+     * | `E` finishes                                  | `inactiveState` | `inactiveState` | Returned to idle                                      |
      * 
-     * Everyday usage for conditional rendering in sync with animation lifecycle.
+     * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
+     * with the active operation.
      * 
-     * Alias for `visualState`.
-     * Renamed to shorter name for clarity.
+     * **💡 When to use which state property:**
+     * - `state`: Conditional UI rendering and styling tied to the active operation (e.g., `{state !== inactiveState && <Spinner />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved target immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
      */
     state             : TState
     
     /**
-     * The actual resolved state, regardless of animation state.
+     * The latest resolved target activity, regardless of animation progress.
      * 
-     * This reflects the current target state based on the latest intent.
-     * Unlike `state`, it updates immediately and does not wait for animations to complete.
+     * Unlike `state`, `actualState` updates immediately whenever a new intent is resolved,
+     * without waiting for in-flight animations to finish.
      * 
-     * Useful for advanced logic that needs the latest intent or target state,
-     * independent of animation lifecycle. May appear visually out of sync.
+     * For example:
+     * | Timeline                                      | `state`         | `actualState`   | Description                                           |
+     * | --------------------------------------------- | --------------- | --------------- | ----------------------------------------------------- |
+     * | Initially `inactiveState`                     | `inactiveState` | `inactiveState` | No active activity                                    |
+     * | Switch to `A`                                 | `A`             | `A`             | Activity `A` starts immediately                       |
+     * | `A` finishes; replay glitch (still `A`)       | `inactiveState` | `A`             | Brief reset frame to re-trigger CSS animation for `A` |
+     * | Replay resumes                                | `A`             | `A`             | Activity `A` replays                                  |
+     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B...D` dropped; `E` queued      |
+     * | `A` finishes; handoff to `E`                  | `E`             | `E`             | Switches to `E` and starts its animation              |
+     * | Switch to `inactiveState` while `E` runs      | `E`             | `inactiveState` | Still animating `E`; planned to stop once finished    |
+     * | `E` finishes                                  | `inactiveState` | `inactiveState` | Returned to idle                                      |
      * 
-     * Alias for `driverState`.
-     * Renamed to shorter name for clarity.
+     * Useful for advanced logic that needs the most up-to-date intent independently of visual animations.
+     * Keep in mind it may be ahead of what is currently visible on screen.
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: Conditional UI rendering and styling tied to the active operation (e.g., `{state !== inactiveState && <Spinner />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved target immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
      */
     actualState       : TState
     
