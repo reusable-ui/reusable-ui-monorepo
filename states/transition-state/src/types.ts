@@ -503,7 +503,7 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * The latest resolved target state, regardless of animation progress.
      * 
      * Unlike `state`, `actualState` updates immediately whenever a new state value is resolved,
-     * without waiting for running animations or queued transitions to finish.
+     * without waiting for in-flight animations to finish.
      * 
      * For example:
      * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
