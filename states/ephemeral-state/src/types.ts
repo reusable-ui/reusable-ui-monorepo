@@ -184,14 +184,55 @@ export interface EphemeralState<TState extends {} | null, TClassname extends str
         AnimationStateHandlers<TElement>
 {
     /**
-     * The current running or stopped ephemeral activity used for animation-aware rendering.
+     * The currently running ephemeral activity, or `undefined` when idle.
      * 
-     * - If `undefined`, the animation is considered stopped.
-     * - Otherwise, the animation is actively running (of kind of TState).
+     * May briefly hold onto the previous activity until the active animation completes, then
+     * updates to the newest queued activity and starts a new animation for it
+     * (or resets to `undefined` when no further activity is pending).
      * 
-     * Useful for styling and rendering decisions that depend on the visually running activity on screen.
+     * Each triggered activity runs once and stops unless re-triggered via `triggerActivity()`.
+     * 
+     * For example:
+     * | Timeline                                      | `state`     | `actualState` | Description                                      |
+     * | --------------------------------------------- | ----------- | ------------- | ------------------------------------------------ |
+     * | Initially idle                                | `undefined` | `undefined`   | No running activity                              |
+     * | `triggerActivity('A')`                        | `A`         | `A`           | Activity `A` starts immediately                  |
+     * | Rapid triggers `B → C → D → E` while `A` runs | `A`         | `E`           | Still animating `A`; `B`–`D` dropped; `E` queued |
+     * | `A` finishes; handoff to `E`                  | `E`         | `E`           | Switches to `E` and runs it once                 |
+     * | `E` finishes                                  | `undefined` | `undefined`   | Returned to idle                                 |
+     * 
+     * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
+     * with the active ephemeral operation.
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: Conditional UI rendering and styling tied to the running activity (e.g., `{state !== undefined && <Toast activity={state} />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved intent immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
      */
     state              : TState | undefined
+    
+    /**
+     * The latest resolved target activity intent, or `undefined` when idle, regardless of animation progress.
+     * 
+     * Unlike `state`, `actualState` updates immediately whenever a new intent is dispatched via `triggerActivity()`,
+     * without waiting for in-flight animations to finish.
+     * Keep in mind it may be ahead of what is currently visible on screen.
+     * 
+     * For example:
+     * | Timeline                                      | `state`     | `actualState` | Description                                      |
+     * | --------------------------------------------- | ----------- | ------------- | ------------------------------------------------ |
+     * | Initially idle                                | `undefined` | `undefined`   | No running activity                              |
+     * | `triggerActivity('A')`                        | `A`         | `A`           | Activity `A` starts immediately                  |
+     * | Rapid triggers `B → C → D → E` while `A` runs | `A`         | `E`           | Still animating `A`; `B`–`D` dropped; `E` queued |
+     * | `A` finishes; handoff to `E`                  | `E`         | `E`           | Switches to `E` and runs it once                 |
+     * | `E` finishes                                  | `undefined` | `undefined`   | Returned to idle                                 |
+     * 
+     * Useful for advanced logic that needs the most up-to-date intent independently of visual animations.
+     * 
+     * **💡 When to use which state property:**
+     * - `state`: Conditional UI rendering and styling tied to the running activity (e.g., `{state !== undefined && <Toast activity={state} />}`).
+     * - `actualState`: State logic synchronization with other components or reading the latest resolved intent immediately (e.g., `useEffect(() => syncExternal(actualState), [actualState])`).
+     */
+    actualState        : TState | undefined
     
     /**
      * A CSS classname for triggering the activity animation.

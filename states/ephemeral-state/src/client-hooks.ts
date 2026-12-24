@@ -110,18 +110,18 @@ export const useEphemeralState = <
     // States and flags:
     
     // Internal state with animation lifecycle:
-    // - Uses a private sentinel for idle so it cannot collide with `TState`.
-    const [/* _targetAnimation */, setTargetAnimation, runningAnimationRaw, animationHandlers] = useAnimationState<TState | typeof IDLE_INTENT, TElement>({
+    // - Uses `IDLE_INTENT` internally so idle never collides with `TState`.
+    const [targetAnimationRaw, setTargetAnimation, runningAnimationRaw, animationHandlers] = useAnimationState<TState | typeof IDLE_INTENT, TElement>({
         initialIntent : IDLE_INTENT, // Start idle until an activity is triggered.
         commitIntent  : IDLE_INTENT, // Reset to idle once the animation finishes.
         animationPattern,
         bubblingAnimation,
     });
     
-    // Normalize the internal idle sentinel to `undefined` for public consumers and class resolvers.
-    // `useAnimationState` is typed over `TState | typeof IDLE_INTENT`,
-    // so narrowing here keeps runtime safety even though `IDLE_INTENT` is not exported outside this module.
+    // Unbox `IDLE_INTENT` to `undefined` for public consumers and class resolvers so
+    // the private sentinel never leaks outside this module.
     const runningAnimation = (runningAnimationRaw === IDLE_INTENT) ? undefined : runningAnimationRaw;
+    const targetAnimation  = (targetAnimationRaw  === IDLE_INTENT) ? undefined : targetAnimationRaw;
     
     // Derive semantic ephemeral classname from the current activity status:
     const ephemeralClassname = resolveEphemeralClassname({
@@ -160,9 +160,10 @@ export const useEphemeralState = <
     
     
     
-    // Return resolved ephemeral state API along with activity setter:
+    // Return both visual (`state`) and latest-intent (`actualState`) alongside handlers:
     const ephemeralState : EphemeralState<TState, TClassname, TElement> = {
-        state : runningAnimation,
+        state       : runningAnimation,
+        actualState : targetAnimation,
         ephemeralClassname,
         ...animationHandlers,
     };
