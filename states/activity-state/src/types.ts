@@ -237,7 +237,7 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
      * | Switch to `A`                                 | `A`             | `A`             | Activity `A` starts immediately                       |
      * | `A` finishes; replay glitch (still `A`)       | `inactiveState` | `A`             | Brief reset frame to re-trigger CSS animation for `A` |
      * | Replay resumes                                | `A`             | `A`             | Activity `A` replays                                  |
-     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B...D` dropped; `E` queued      |
+     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B`–`D` dropped; `E` queued      |
      * | `A` finishes; handoff to `E`                  | `E`             | `E`             | Switches to `E` and starts its animation              |
      * | Switch to `inactiveState` while `E` runs      | `E`             | `inactiveState` | Still animating `E`; planned to stop once finished    |
      * | `E` finishes                                  | `inactiveState` | `inactiveState` | Returned to idle                                      |
@@ -264,7 +264,7 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
      * | Switch to `A`                                 | `A`             | `A`             | Activity `A` starts immediately                       |
      * | `A` finishes; replay glitch (still `A`)       | `inactiveState` | `A`             | Brief reset frame to re-trigger CSS animation for `A` |
      * | Replay resumes                                | `A`             | `A`             | Activity `A` replays                                  |
-     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B...D` dropped; `E` queued      |
+     * | Rapid switches `B → C → D → E` while `A` runs | `A`             | `E`             | Still animating `A`; `B`–`D` dropped; `E` queued      |
      * | `A` finishes; handoff to `E`                  | `E`             | `E`             | Switches to `E` and starts its animation              |
      * | Switch to `inactiveState` while `E` runs      | `E`             | `inactiveState` | Still animating `E`; planned to stop once finished    |
      * | `E` finishes                                  | `inactiveState` | `inactiveState` | Returned to idle                                      |
