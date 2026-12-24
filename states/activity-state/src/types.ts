@@ -221,7 +221,7 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
     /**
      * The active ongoing activity, or `definition.inactiveState` when idle.
      * 
-     * May briefly holds onto the previous activity until the active animation completes, then
+     * May briefly hold onto the previous activity until the active animation completes, then
      * updates to the newest queued activity and starts a new animation for it
      * (or resets to `definition.inactiveState` when no further activity is pending).
      * 

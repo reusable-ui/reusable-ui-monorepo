@@ -477,7 +477,7 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
     /**
      * The state that has settled, or is currently being transitioned into.
      * 
-     * May briefly holds onto the previous state until the active transition completes, then
+     * May briefly hold onto the previous state until the active transition completes, then
      * updates to the newest queued state and starts a new transition for it.
      * 
      * For example:
