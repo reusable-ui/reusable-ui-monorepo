@@ -256,6 +256,7 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
      * 
      * Unlike `state`, `actualState` updates immediately whenever a new intent is resolved,
      * without waiting for in-flight animations to finish.
+     * Keep in mind it may be ahead of what is currently visible on screen.
      * 
      * For example:
      * | Timeline                                      | `state`         | `actualState`   | Description                                           |
@@ -270,7 +271,6 @@ export interface ActivityState<TState extends {} | null, TClassname extends stri
      * | `E` finishes                                  | `inactiveState` | `inactiveState` | Returned to idle                                      |
      * 
      * Useful for advanced logic that needs the most up-to-date intent independently of visual animations.
-     * Keep in mind it may be ahead of what is currently visible on screen.
      * 
      * **💡 When to use which state property:**
      * - `state`: Conditional UI rendering and styling tied to the active operation (e.g., `{state !== inactiveState && <Spinner />}`).

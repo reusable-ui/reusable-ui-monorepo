@@ -504,6 +504,7 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * 
      * Unlike `state`, `actualState` updates immediately whenever a new state value is resolved,
      * without waiting for in-flight animations to finish.
+     * Keep in mind it may be ahead of what is currently visible on screen.
      * 
      * For example:
      * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                             |
@@ -515,7 +516,6 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * | F finishes                               | `B`                | `F`     | `F`           | Idle                                                    |
      * 
      * Useful for advanced logic that needs the most up-to-date target state independently of visual transitions.
-     * Keep in mind it may be ahead of what is currently visible on screen.
      * 
      * **💡 When to use which state property:**
      * - `state`: Conditional UI rendering and styling tied to the active transition or settled state (e.g., `{!!state && <Icon />}`).
