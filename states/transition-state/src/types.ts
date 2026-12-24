@@ -451,13 +451,13 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * and persists even after settling.
      * 
      * For example:
-     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
-     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
-     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
-     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
-     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
-     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
-     * | F finishes                               | B                  | F       | F             | Idle                                              |
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                             |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | `A`     | `A`           | Idle                                                    |
+     * | Starts transitioning `A → B`             | `A`                | `B`     | `B`           | Start transitioning to `B` immediately; `A` archived    |
+     * | Rapid changes `C → D → E → F`            | `A`                | `B`     | `F`           | Still transitioning to `B`; `C`–`E` dropped; `F` queued |
+     * | B finishes, starts transitioning `B → F` | `B`                | `F`     | `F`           | Continue transitioning to `F`; `B` archived             |
+     * | F finishes                               | `B`                | `F`     | `F`           | Idle                                                    |
      * 
      * Helps styling authors know which state's visual appearance to transition *from*
      * (`from` keyframes / outgoing styles) toward the new state (`to` keyframes / incoming styles),
@@ -481,13 +481,13 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * updates to the newest queued state and starts a new transition for it.
      * 
      * For example:
-     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
-     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
-     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
-     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
-     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
-     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
-     * | F finishes                               | B                  | F       | F             | Idle                                              |
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                             |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | `A`     | `A`           | Idle                                                    |
+     * | Starts transitioning `A → B`             | `A`                | `B`     | `B`           | Start transitioning to `B` immediately; `A` archived    |
+     * | Rapid changes `C → D → E → F`            | `A`                | `B`     | `F`           | Still transitioning to `B`; `C`–`E` dropped; `F` queued |
+     * | B finishes, starts transitioning `B → F` | `B`                | `F`     | `F`           | Continue transitioning to `F`; `B` archived             |
+     * | F finishes                               | `B`                | `F`     | `F`           | Idle                                                    |
      * 
      * Ideal for everyday animation-aware rendering and styling so UI elements stay in sync
      * with the active transition and settled state.
@@ -506,13 +506,13 @@ export interface TransitionState<TState extends {} | null, TPhase extends string
      * without waiting for in-flight animations to finish.
      * 
      * For example:
-     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                       |
-     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------- |
-     * | Initially settled at `A`                 | `undefined`        | A       | A             | Idle                                              |
-     * | Starts transitioning `A → B`             | A                  | B       | B             | Start transitioning to B immediately; A archived  |
-     * | Rapid changes `C → D → E → F`            | A                  | B       | F             | Still transitioning to B; C...E dropped; F queued |
-     * | B finishes, starts transitioning `B → F` | B                  | F       | F             | Continue transitioning to F; B archived           |
-     * | F finishes                               | B                  | F       | F             | Idle                                              |
+     * | Timeline                                 | `prevSettledState` | `state` | `actualState` | Description                                             |
+     * | ---------------------------------------- | ------------------ | ------- | ------------- | ------------------------------------------------------- |
+     * | Initially settled at `A`                 | `undefined`        | `A`     | `A`           | Idle                                                    |
+     * | Starts transitioning `A → B`             | `A`                | `B`     | `B`           | Start transitioning to `B` immediately; `A` archived    |
+     * | Rapid changes `C → D → E → F`            | `A`                | `B`     | `F`           | Still transitioning to `B`; `C`–`E` dropped; `F` queued |
+     * | B finishes, starts transitioning `B → F` | `B`                | `F`     | `F`           | Continue transitioning to `F`; `B` archived             |
+     * | F finishes                               | `B`                | `F`     | `F`           | Idle                                                    |
      * 
      * Useful for advanced logic that needs the most up-to-date target state independently of visual transitions.
      * Keep in mind it may be ahead of what is currently visible on screen.
