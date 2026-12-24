@@ -203,6 +203,7 @@ export interface SortState<TElement extends Element = HTMLElement, TItemElement 
         // Bases:
         Omit<EphemeralState<SortActivity, SortClassname, TElement>,
             | 'state'
+            | 'actualState'
             | 'ephemeralClassname'
         >
 {
