@@ -5,6 +5,8 @@ Curated reference examples showing how the opening line (from `package-descripti
 ## Variant Bases & Helpers
 
 ### `switch-variant` (Flag Gates & Numeric Factor Examples)
+
+```md
 # @reusable-ui/switch-variant 📦
 
 **switch-variant** creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.
@@ -17,12 +19,15 @@ With **switch-variant**, you can:
 - **Reduce boilerplate** when defining prop-driven, mutually exclusive variants.
 - **Drive discrete conditional styles** via boolean-like variable gates (e.g., `opacity: var(--gate) 100%;`, `color: var(--gate) red;`).
 - **Drive discrete algebraic styles** via binary numeric factors (`0` or `1`) in CSS formulas (e.g., `opacity: calc(100% * var(--factor));`, `color: oklch(... * var(--factor));`).
+```
 
 ---
 
 ## Variant Implementations
 
 ### `orientation-variant` (Standard Boolean Flags + Factor)
+
+```md
 # @reusable-ui/orientation-variant 📦
 
 **orientation-variant** varies component appearance by horizontal or vertical orientation.
@@ -35,8 +40,11 @@ With **orientation-variant**, you can:
 - **Build orientation-aware components** such as dropdowns, lists, cards, tooltips, and layout-adaptive UI elements.
 - **Support flexible `orientation` prop modes** including `inline`, `block`, or `inherit` / `invert` relative to the parent.
 - **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
+```
 
 ### `size-variant` (Irregular: Config Variable Overrides)
+
+```md
 # @reusable-ui/size-variant 📦
 
 **size-variant** varies component appearance by size options (`sm`, `md`, `lg`, or custom sizes).
@@ -49,8 +57,11 @@ With **size-variant**, you can:
 - **Build scalable components** such as buttons, cards, badges, input fields, and scalable UI elements.
 - **Support flexible `size` prop options** including size tokens (`sm`, `md`, `lg`, or custom tokens) and parent inheritance (`inherit`).
 - **Drive size-aware styles** using CSS selectors, conditional rule helpers, and size-mapped configuration variables.
+```
 
 ### `stripped-variant` (Irregular: Flags Only, No Factor, Custom Tokens)
+
+```md
 # @reusable-ui/stripped-variant 📦
 
 **stripped-variant** varies component appearance for seamless embedding (frameless, minimal layout) within parent layouts.
@@ -63,12 +74,15 @@ With **stripped-variant**, you can:
 - **Build seamlessly embedded components** such as lists, cards, tables, and frameless layout elements.
 - **Support flexible `stripped` prop modes** including boolean states (`true` / `false`), or custom string tokens (`'flat'`, `'flush'`, `'joined'`, etc.).
 - **Drive conditional styles** using boolean-like flag gates, CSS selectors, and conditional rule helpers.
+```
 
 ---
 
 ## State Packages
 
 ### `disabled-state` (Standard State Flow)
+
+```md
 # @reusable-ui/disabled-state 📦
 
 **disabled-state** allows components to become disabled to signal that interaction is unavailable.
@@ -81,8 +95,11 @@ With **disabled-state**, you can:
 - **Signal unavailable interaction** clearly on buttons, inputs, toggles, and form controls with supporting transition animations.
 - **Propagate or override disabled state** cleanly across component hierarchies with context cascading and controlled prop.
 - **Drive conditional styles** using boolean-like flag gates or a numeric factor formula.
+```
 
 ### `drag-state` (Irregular: External Dependency + Pointer Offsets)
+
+```md
 # @reusable-ui/drag-state 📦
 
 **drag-state** allows components to enter a drag state to show that the element is actively being moved or repositioned.
@@ -97,8 +114,11 @@ With **drag-state**, you can:
 - **Signal active dragging** clearly on pick items, thumb buttons, grip handles, and draggable controls with supporting transition animations.
 - **Support flexible `dragged` prop modes** with explicit control (`true` / `false`), or let the system manage drag (`'auto'`) using external `computedDrag` backed by `press-state`.
 - **Drive conditional styles** using boolean-like flag gates, a numeric factor formula, or pointer position variables.
+```
 
 ### `sort-state` (Irregular: Extra Context Paragraphs + Two Bullets)
+
+```md
 # @reusable-ui/sort-state 📦
 
 **sort-state** allows component items to reorder smoothly to give users clear visual confirmation of sorting.
@@ -115,3 +135,4 @@ With **sort-state**, you can:
 
 - **Animate sorting transitions smoothly** in lists, galleries, grids, and other sortable components.
 - **Follow a declarative sorting workflow** using staged data, commit, and clear callbacks.
+```
