@@ -1,6 +1,6 @@
 # @reusable-ui/switch-variant 📦
 
-**switch-variant** creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.
+**switch-variant** applies the selected variant option by switching CSS flag gates and a numeric factor.
 
 It provides a reactive CSS helper (`usingSwitchVariant`) that exposes CSS variables signaling active variant states — powering `*-variant` packages across the ecosystem (such as `orientation-variant`, `mild-variant`, and `outlined-variant`).
 Downstream features and styles can then consume either flag gates or numeric factors (`0` or `1`) to drive target CSS properties (e.g., via algebraic formulas like `opacity: calc(100% * var(--factor));`).

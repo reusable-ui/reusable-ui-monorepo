@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/switch-variant",
   "version": "7.0.0",
-  "description": "Creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.",
+  "description": "Applies the selected variant option by switching CSS flag gates and a numeric factor.",
   "keywords": [
     "switch-variant",
     "variant-base",
