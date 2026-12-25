@@ -1,5 +1,49 @@
 # README Intro Patterns & Irregularities
 
+## Intro Template
+
+```md
+# @reusable-ui/<package-name> 📦
+
+**<package-name>** <one-line-description>.
+
+<!-- Optional contrast beat -->
+It <what-it-does>, rather than <what-it-was-or-abrupt-alternative>.
+
+<!-- Optional pain/solution beat -->
+Without <package-name>, <painful-manual-wiring>.  
+With <package-name>, <concise-coordinated-outcome> or <coordinated-setup-via-definition-and-inputs>.
+
+<!-- Role-specific wiring & boundary summary (pick or adapt the closest shape) -->
+[resolver]
+It provides <hooks-or-helpers> — powering `<family>` packages across the ecosystem.
+
+[base-state]
+From <trigger-or-input>, it drives <state-outputs-and-classname>.  
+It also exposes CSS variables — <flags-factors-or-animations> — for <styling-or-motion>.
+[or]
+It tracks <primary-state-or-intent> alongside <active-or-secondary-state> to <coordination-goal>.  
+[optional] It does not <execute-animations-or-render> itself — <consumers> react to <outputs> to <decide-behavior>.  
+[optional] `<package-name>` also provides `<usingXxxState>()` for <mapping-rules-and-transient-factors>.
+
+[implementation-variant]
+It resolves <value-or-mode> and exposes CSS variables (<vars>) for <conditional-styling-or-animation>.  
+[optional] It does not implement visual styling or animation itself — <consumers> consume <outputs> to <purpose>.
+
+[implementation-state]
+It tracks <state-or-intent> and exposes CSS variables (<vars>) for <conditional-styling-or-animation>.  
+[optional] It does not implement visual styling or animation itself — <consumers> consume <outputs> to <purpose>.
+
+With **<package-name>**, you can:
+
+- **<Capability>:** <benefit or use cases>.
+- **<Capability>:** <benefit or use cases>.
+
+<!-- Optional domain/design sections (e.g., API comparison, selective rendering, workflow rationale) -->
+```
+
+> Treat this template as a preferred starting point, not a strict contract. Adapt, merge, or drop sections whenever a package's role or mechanics would otherwise feel forced (e.g., pure CSS bases without runtime state, or resolvers without styling boundaries).
+
 ## `*-variant` Packages
 - **Variant bases / helpers (`effective-variant`, `switch-variant`, `config-variant`)**:
   - Focus on the helper/hook/resolver APIs and how they power downstream `*-variant` packages and expose flags, factors, or config overrides.
