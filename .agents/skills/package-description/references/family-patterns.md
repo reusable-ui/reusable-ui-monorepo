@@ -4,7 +4,7 @@
 - **Pattern**: `Configures <system/tokens> across all UI components.` (optionally noting key dimensions in parentheses).
 
 ## `*-variant`
-- **Bases / resolvers**: Typically `Resolves effective variant values ...` or `Creates <switch-based / config-driven> variants ...`.
+- **Bases / resolvers**: Typically `Resolves effective variant values ...` or `Applies the selected variant option by <switching / overriding / other-method> ...`.
 - **Implementations**: Typically `Varies component appearance by <dimension or mode> ...` or `Varies component appearance for <purpose> ...`.
 
 ## `*-feature`
@@ -12,7 +12,7 @@
 - **Stack / registry features**: Typically `Composes a unified <effect> stack from custom and registered state packages.`
 
 ## `*-state`
-- **Bases / factories / observers**: Typically `Resolves ...`, `Observes ...`, `Tracks ...`, or `Creates <one-shot / ongoing / discrete / system-driven / user-driven> ...`.
+- **Bases / factories / observers**: Typically `Resolves ...`, `Observes ...`, `Animates ...`, `Signals ...`, `Switches ...`, or `Tracks ...`.
 - **Concrete states**: Typically `Allows components to <become / enter / switch / collapse ...> to <purpose/visual signal>.` (or `Allows component items to ...` when scoped to items).
 
 ## `*-effect`
