@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/config-variant",
   "version": "7.0.0",
-  "description": "Creates config-driven variants that override base CSS configuration variables with variant-specific counterparts.",
+  "description": "Applies the selected variant option by overriding base CSS config variables with matching token variants.",
   "keywords": [
     "config-variant",
     "configuration-variants",
