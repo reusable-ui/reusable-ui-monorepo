@@ -11,8 +11,8 @@
 ## `*-variant`
 ### Bases & Resolvers
 - `Resolves effective variant values from component props — with optional contextual inheritance and inversion.`
-- `Creates switch-based variants for driving boolean-like flag variables and a numeric factor variable.`
-- `Creates config-driven variants that override base CSS configuration variables with variant-specific counterparts.`
+- `Applies the selected variant option by switching CSS flag gates and a numeric factor.`
+- `Applies the selected variant option by overriding base CSS config variables with matching token variants.`
 
 ### Implementations
 - `Varies component appearance by horizontal or vertical orientation.`
