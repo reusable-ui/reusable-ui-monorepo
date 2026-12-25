@@ -43,12 +43,12 @@
 ### Bases, Factories & Observers
 - `Resolves effective state values from component props — with optional range clamping, contextual cascading, and external observation.`
 - `Observes live DOM or external conditions and reactively emits state updates — with controlled-mode and restriction handling.`
-- `Tracks animation lifecycle phases (started, running, ended, canceled) to coordinate state progression.`
-- `Creates one-shot notification states for brief events or completions (e.g., saved, copied, deleted).`
-- `Creates ongoing states while an operation or condition remains in progress (e.g., saving, downloading, processing).`
-- `Creates discrete transition states that track value changes between distinct modes or statuses.`
-- `Creates system-driven feedback states that reflect external or system condition updates (e.g., offline → online, enabled → disabled).`
-- `Creates user-driven interaction states that respond to direct user intent to change (e.g., unselected → selected, collapsed → expanded).`
+- `Animates component state changes to give users clear visual confirmation of what changed.`
+- `Signals brief, one-shot completion or event cues (e.g., saved, copied, deleted, liked).`
+- `Signals ongoing operations or attention cues (e.g., saving, downloading, processing, blinking).`
+- `Switches component state, animating intermediate transitions as brief visual feedback for what changed.`
+- `Tracks component state driven by system or external conditions, animating intermediate transitions as brief visual feedback for what changed.`
+- `Tracks component state driven by direct user intent, animating intermediate transitions as brief visual feedback for what changed.`
 
 ### Concrete States
 - `Allows component items to reorder smoothly to give users clear visual confirmation of sorting.`
