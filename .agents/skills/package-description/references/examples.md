@@ -66,7 +66,7 @@
 
 ## `*-effect`
 ### Bases / Factor Appliers
-- `Applies configured CSS filter values proportionally to the given active factor (0 → unapplied, 0.5 → partially applied, 1 → fully applied), smoothly animating as the factor progresses.`
+- `Applies configured CSS filter values proportionally to the given state factor for smooth filter transitions.`
 
 ### Implementations
 - `Styles and animates item reordering smoothly to give users clear visual confirmation of sorting.`
@@ -78,5 +78,5 @@
 - `Styles and animates editable components to show whether user input or selection is valid or invalid.`
 - `Styles and animates dragged components to show that the element is actively being moved or repositioned.`
 - `Styles and animates active components to show that the element is currently engaged.`
-- `Styles and animates collapsed components to save space cleanly.`
+- `Styles and animates expanded/collapsed components to save space cleanly.`
 - `Styles and animates view transitions to support clear in-component navigation.`
