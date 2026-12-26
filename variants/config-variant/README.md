@@ -8,11 +8,11 @@ With **config-variant**, you can:
 
 - **Reduce boilerplate** when defining size-aware or configuration-aware variants.
 - **Keep behavior consistent** across config-driven variant packages.
-- **Declaratively map variant tokens** to suffixed CSS variable overrides.
+- **Declaratively map variant tokens** (binary or multi-value, e.g. `sm | md | lg` or `eco | regular | premium`) to suffixed CSS variable overrides.
 
 ## ✨ Features
 ✔ Declarative configuration API for defining config-driven variants  
-✔ Automatically maps variant-specific variables to their base counterparts  
+✔ Automatically overrides base CSS configuration variables with matching token-suffixed counterparts  
 ✔ Works with any union of string literal tokens (e.g. `sm | md | lg` or `eco | regular | premium`)  
 
 ## 📦 Installation
