@@ -151,7 +151,7 @@ export * from '@reusable-ui/interaction-state'                  // Tracks compon
 
 // Effect interpolations:
 // - Not directly ready-to-use to be implemented in components.
-export * from '@reusable-ui/filter-effect'                      // Applies configured CSS filter values proportionally to the given state factor for smooth filter transitions.
+export * from '@reusable-ui/filter-effect'                      // Applies configured CSS filter values proportionally to a state factor for smooth filter transitions.
 
 // Effect implementations:
 // - Ready-to-use to be implemented in components.

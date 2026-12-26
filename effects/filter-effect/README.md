@@ -1,38 +1,29 @@
-# @reusable-ui/filter-effect 📦  
+# @reusable-ui/filter-effect 📦
 
-**filter-effect** provides a **foundational layer of visual effects** for how components visually respond as their state changes.  
-It offers styling authors a **common foundation** for state-driven effects that adjust the component's visual presentation,
-making components **visually adapt their appearance** in response to state changes.
+**filter-effect** applies configured CSS filter values proportionally to a state factor for smooth filter transitions.
 
-The effects are designed to feel natural to users:  
-- Components smoothly adjust their look as they move between states (disabled, focus, hover, active, pressed, etc.).  
-- Visual cues remain consistent across components, ensuring a predictable and cohesive user experience.  
+It offers a declarative way to drive a set of CSS filters from a progress factor — rather than hand-authoring brittle `calc()` formulas.
 
-By using `composeFilterEffect()`, you can apply these effects consistently across your components — making them appear clearer and more distinct — with optional customization for color effects.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without filter-effect, coordinating opacity, brightness, contrast, saturation, and other filters with a progress factor — while accounting for light/dark mode and safe ranges — takes a lot of manual math.  
+With filter-effect, everything is coordinated out of the box through `activeFactor` and filter `options`.
 
-## 🔗 Integration with State Logic
+From the given `activeFactor` and your filter `options`, it interpolates configured CSS filters between neutral and target values.  
+It powers `*-effect` packages across the ecosystem — such as `disabled-effect`, `focus-effect`, `hover-effect`, and `press-effect` — while leaving state tracking and animation timing to the corresponding `*-state` packages.
 
-`filter-effect` cannot operate in isolation.  
-It relies on a **state logic provider** to drive the `activeFactor` CSS variable, which reflects the progression of the active state (from inactive → fully active).  
+With **filter-effect**, you can:
 
-- **State logic provider** tracks whether a component is in a given condition (disabled, focus, hover, active, pressed, etc.).  
-- `filter-effect` consumes that state and applies visual adjustments (opacity, brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: the **state logic provider** supplies the factor, and `filter-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic provider** lives in the state provider (such as `disabled-state`, `focus-state`, `hover-state`, etc.).  
-- **Visual effect** lives in `filter-effect`.  
+- **Build consistent `*-effect` packages** across states like disabled, focus, hover, active, and pressed.
+- **Blend multi-filter stacks smoothly** from `0` (neutral) to `1` (target) without hand-written interpolation math.
+- **Adapt effects to context and intent** with light/dark brightness handling, clamping safeguards, and reverse intent.
 
 ## ✨ Features
-✔ Smooth transitions across component states changes  
-✔ Customizable options for filter-based visual adjustments  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Supports **reverse intent**:  
-   - Positive configurations → effect gradually **applies** as the component becomes active  
-   - Negative configurations → effect gradually **withdraws** as the component becomes active (fully un-applied at full active state)  
+✔ Supports `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow` with range clamping  
+✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor progresses  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Supports **reverse intent** (negative values gradually withdraw as the component becomes active)  
+✔ Composes cleanly with the unified filter stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/filter-effect** via npm or yarn:

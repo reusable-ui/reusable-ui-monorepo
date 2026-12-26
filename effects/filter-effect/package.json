@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/filter-effect",
   "version": "7.0.0",
-  "description": "Provides default visual effects for components when their active state changes. Adjusts the component's visual presentation to make components visually adapt their appearance in response to state changes.",
+  "description": "Applies configured CSS filter values proportionally to a state factor for smooth filter transitions.",
   "keywords": [
     "transition",
     "filter-effect",
