@@ -151,7 +151,7 @@ export * from '@reusable-ui/interaction-state'                  // Tracks compon
 
 // Effect interpolations:
 // - Not directly ready-to-use to be implemented in components.
-export * from '@reusable-ui/filter-effect'                      // Applies configured CSS filter values proportionally to the given active factor (0 → unapplied, 0.5 → partially applied, 1 → fully applied), smoothly animating as the factor progresses.
+export * from '@reusable-ui/filter-effect'                      // Applies configured CSS filter values proportionally to the given state factor for smooth filter transitions.
 
 // Effect implementations:
 // - Ready-to-use to be implemented in components.
@@ -164,7 +164,7 @@ export * from '@reusable-ui/press-effect'                       // Styles and an
 export * from '@reusable-ui/validity-effect'                    // Styles and animates editable components to show whether user input or selection is valid or invalid.
 export * from '@reusable-ui/drag-effect'                        // Styles and animates dragged components to show that the element is actively being moved or repositioned.
 export * from '@reusable-ui/active-effect'                      // Styles and animates active components to show that the element is currently engaged.
-export * from '@reusable-ui/collapse-effect'                    // Styles and animates collapsed components to save space cleanly.
+export * from '@reusable-ui/collapse-effect'                    // Styles and animates expanded/collapsed transitions to save space cleanly.
 export * from '@reusable-ui/view-effect'                        // Styles and animates view transitions to support clear in-component navigation.
 
 
