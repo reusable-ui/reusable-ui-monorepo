@@ -164,7 +164,7 @@ export * from '@reusable-ui/press-effect'                       // Styles and an
 export * from '@reusable-ui/validity-effect'                    // Styles and animates editable components to show whether user input or selection is valid or invalid.
 export * from '@reusable-ui/drag-effect'                        // Styles and animates dragged components to show that the element is actively being moved or repositioned.
 export * from '@reusable-ui/active-effect'                      // Styles and animates active components to show that the element is currently engaged.
-export * from '@reusable-ui/collapse-effect'                    // Styles and animates expanded/collapsed transitions to save space cleanly.
+export * from '@reusable-ui/collapse-effect'                    // Styles and animates expanded/collapsed components to save space cleanly.
 export * from '@reusable-ui/view-effect'                        // Styles and animates view transitions to support clear in-component navigation.
 
 
