@@ -7,9 +7,9 @@ Downstream features and styles can then consume either flag gates or numeric fac
 
 With **switch-variant**, you can:
 
-- **Reduce boilerplate** when defining prop-driven, mutually exclusive variants.
-- **Drive discrete conditional styles** via boolean-like variable gates (e.g., `opacity: var(--gate) 100%;`, `color: var(--gate) red;`).
-- **Drive discrete algebraic styles** via binary numeric factors (`0` or `1`) in CSS formulas (e.g., `opacity: calc(100% * var(--factor));`, `color: oklch(... * var(--factor));`).
+- **Reduce boilerplate** when defining prop-driven, mutually exclusive variants (binary or multi-value).
+- **Drive discrete conditional styles** via boolean-like CSS flag gates (e.g., `opacity: var(--gate) 100%;`, `color: var(--gate) red;`).
+- **Drive algebraic styles** via numeric factors (e.g., `0` or `1`) in CSS formulas (e.g., `opacity: calc(100% * var(--factor));`, `color: color-mix(... var(--factor) ...);`).
 
 ## ✨ Features
 ✔ Declarative configuration API for defining mutually exclusive, prop-driven variants  
