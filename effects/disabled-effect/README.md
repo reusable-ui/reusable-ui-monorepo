@@ -7,7 +7,7 @@ It de-emphasizes the entire component surface with smooth fading, desaturation, 
 Without disabled-effect, coordinating opacity and saturation transitions alongside cursor toggling takes complex `calc()` formulas and repetitive wiring.  
 With disabled-effect, everything is coordinated out of the box through your `options` while `disabled-state` supplies `disabledFactor` under the hood.
 
-Following that `disabledFactor` progression and your `options`, it smoothly interpolates configured effects (default: reducing opacity and saturation) along the progression and toggles a restrictive cursor,
+Following that `disabledFactor` progression and your `options`, it smoothly interpolates configured effects (default: reducing opacity and saturation) and toggles a restrictive cursor,
 manipulating CSS `filter` and `cursor` under the hood.
 
 With **disabled-effect**, you can:
