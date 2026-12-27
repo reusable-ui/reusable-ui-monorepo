@@ -1,39 +1,30 @@
-# @reusable-ui/excited-effect 📦  
+# @reusable-ui/excited-effect 📦
 
-**excited-effect** provides **default visual effects** for how components visually respond while in the excited state.  
-It offers styling authors a **common foundation** for excitement effects that blink by zooming in and flashing color,
-making components **visually highlighted** when excited.
+**excited-effect** styles and animates components to draw user attention with lively visual emphasis.
 
-The effects are designed to feel natural to users:  
-- Components draw attention through rhythmic pulses while in the excited state.  
-- Visual cues remain consistent across components, ensuring a predictable and cohesive user experience.  
+It highlights active moments with rhythmic color flashes and scale pulses — rather than relying on static emphasis that is easy to miss.
 
-By using `usingExcitedEffect()`, you can apply these effects consistently across your components — grabbing user attention through rhythmic pulses and color shifts — with optional customization for color effects.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without excited-effect, coordinating filter and scale effects with a motion factor takes complex `calc()` formulas.  
+With excited-effect, everything is coordinated out of the box through effect `options` and a controlled `excitedFactor`.
 
-## 🔗 Integration with Excited State
+From that controlled `excitedFactor` motion and your effect `options`, it interpolates configured effects (default: color invert and subtle zoom) along the rhythm,
+manipulating CSS `filter` and `scale` under the hood.
 
-`excited-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/excited-state`](https://www.npmjs.com/package/@reusable-ui/excited-state) package to drive the `excitedFactorCond` CSS variable, which reflects the dynamic rhythm of the excitement state (a continuously oscillating activity driver).  
+With **excited-effect**, you can:
 
-- `excited-state` tracks the excitement activity.  
-- `excited-effect` consumes that state and applies visual adjustments (opacity, brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: `excited-state` supplies the factor, and `excited-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `excited-state`.  
-- **Visual effect** lives in `excited-effect`.  
+- **Draw attention to lively cues** such as alerts, unread badges, modal dialog blinks, or celebratory actions.
+- **Customize the pulse and flash** by overriding `scale`, `invert`, or any filter effect options (or setting them to `null` / `0` / `1` to disable).
+- **Integrate seamlessly** with `filter-feature` and `transform-feature` to form unified CSS `filter` and `transform` stacks.
 
 ## ✨ Features
-✔ Smooth rhythmic movement while excited  
-✔ Customizable options for color effects  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Provides clear attention feedback, most visible on surfaces and subtly applied to text for consistent interaction cues  
-✔ Supports **reverse intent**:  
-   - Positive configurations → effect gradually **applies** while the component is in the excited state  
-   - Negative configurations → effect gradually **withdraws** while the component is excited (fully un-applied once idle)  
+✔ Ready-to-use excitement effect with default highlight behavior (color flash and subtle zoom pulse), while staying extensible for custom effects  
+✔ Full customization and opt-in/opt-out for `scale`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor oscillates  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Supports **reverse intent** (negative values gradually withdraw as the motion factor peaks)  
+✔ Composes cleanly with unified `filter` and `transform` stacks across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/excited-effect** via npm or yarn:

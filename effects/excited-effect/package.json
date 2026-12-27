@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/excited-effect",
   "version": "7.0.0",
-  "description": "Provides default visual effects for components when in the excited state. Blinks by zooming in and flashing color to make components visually highlighted when excited.",
+  "description": "Styles and animates components to draw user attention with lively visual emphasis.",
   "keywords": [
     "excitement",
     "excited",
