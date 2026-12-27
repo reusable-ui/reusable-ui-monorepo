@@ -20,7 +20,7 @@ With **filter-effect**, you can:
 
 ## ✨ Features
 ✔ Supports `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow` with range clamping  
-✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor progresses  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the factor progresses  
 ✔ Adapts brightness automatically across light and dark modes  
 ✔ Supports **reverse intent** (negative values gradually withdraw as the component becomes active)  
 ✔ Composes cleanly with the unified `filter` stack across state-driven effects  

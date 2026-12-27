@@ -19,7 +19,7 @@ With **excited-effect**, you can:
 ## ✨ Features
 ✔ Ready-to-use excitement effect with sensible defaults (color flash and subtle zoom pulse), while staying extensible for custom effects  
 ✔ Full customization and opt-in/opt-out for `scale`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
-✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor oscillates  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the factor oscillates  
 ✔ Adapts brightness automatically across light and dark modes  
 ✔ Supports **reverse intent** (negative values gradually withdraw as the motion factor peaks)  
 ✔ Composes cleanly with unified `filter` and `transform` stacks across state-driven effects  
