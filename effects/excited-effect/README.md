@@ -7,7 +7,7 @@ It highlights active moments with rhythmic color flashes and scale pulses — ra
 Without excited-effect, coordinating filter and scale effects with a motion factor takes complex `calc()` formulas.  
 With excited-effect, everything is coordinated out of the box through your `options` while `excited-state` supplies `excitedFactor` under the hood.
 
-Following that `excitedFactor` motion and your `options`, it interpolates configured effects (default: color invert and subtle zoom) along the rhythm,
+Following that `excitedFactor` motion and your `options`, it smoothly interpolates configured effects (default: color invert and subtle zoom) along the rhythm,
 manipulating CSS `filter` and `scale` under the hood.
 
 With **excited-effect**, you can:

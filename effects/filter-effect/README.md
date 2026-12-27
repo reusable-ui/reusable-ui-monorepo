@@ -7,7 +7,7 @@ It offers a declarative way to drive a set of CSS filters from a progress factor
 Without filter-effect, coordinating opacity, brightness, contrast, saturation, and other filters with a progress factor — while accounting for light/dark mode and safe ranges — takes a lot of manual math.  
 With filter-effect, everything is coordinated out of the box through your `options` and the `activeFactor` you pass in.
 
-Following that `activeFactor` and your `options`, it interpolates configured effects along the factor,
+Following that `activeFactor` and your `options`, it smoothly interpolates configured effects along the factor,
 manipulating CSS `filter` under the hood.
 
 It powers `*-effect` packages across the ecosystem — such as `disabled-effect`, `focus-effect`, `hover-effect`, and `press-effect` — while leaving state tracking and animation timing to the corresponding `*-state` packages.
