@@ -17,7 +17,7 @@ With **excited-effect**, you can:
 - **Integrate seamlessly** with `filter-feature` and `transform-feature` to form unified CSS `filter` and `transform` stacks.
 
 ## ✨ Features
-✔ Ready-to-use excitement effect with default highlight behavior (color flash and subtle zoom pulse), while staying extensible for custom effects  
+✔ Ready-to-use excitement effect with sensible defaults (color flash and subtle zoom pulse), while staying extensible for custom effects  
 ✔ Full customization and opt-in/opt-out for `scale`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
 ✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor oscillates  
 ✔ Adapts brightness automatically across light and dark modes  
