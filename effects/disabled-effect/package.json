@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/disabled-effect",
   "version": "7.0.0",
-  "description": "Provides default visual effects for components when their disabled state changes. De-emphasizes the entire component surface to make components visually muted when disabled.",
+  "description": "Styles and animates disabled components to show that interaction is unavailable.",
   "keywords": [
     "transition",
     "disabled",

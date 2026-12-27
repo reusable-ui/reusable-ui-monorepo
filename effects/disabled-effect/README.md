@@ -1,36 +1,31 @@
-# @reusable-ui/disabled-effect 📦  
+# @reusable-ui/disabled-effect 📦
 
-**disabled-effect** provides **default visual effects** for how components visually respond when the disabled state changes.  
-It offers styling authors a **common foundation** for disabled effects that de-emphasize the entire component surface,
-making components **visually muted** when disabled.
+**disabled-effect** styles and animates disabled components to show that interaction is unavailable.
 
-The effects are designed to feel natural to users:  
-- Components smoothly fade and desaturate as they become disabled.  
-- The cursor switches to indicate non-interactivity (default: `not-allowed`).  
-- Disabled components continue to block interaction with elements behind them (no `pointer-events: none`).  
+It de-emphasizes the entire component surface with smooth fading, desaturation, and a restrictive cursor — rather than abrupt state jumps or inconsistent visual changes.
 
-By using `usingDisabledEffect()`, you can apply these effects consistently across your components — fading and desaturating the entire component surface — with optional customization for opacity, saturation, and cursor.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without disabled-effect, coordinating opacity and saturation transitions alongside cursor toggling takes complex `calc()` formulas and repetitive wiring.  
+With disabled-effect, everything is coordinated out of the box through your `options` while `disabled-state` supplies `disabledFactor` under the hood.
 
-## 🔗 Integration with Disabled State
+Following that `disabledFactor` progression and your `options`, it smoothly interpolates configured effects (default: reducing opacity and saturation) along the progression and toggles a restrictive cursor,
+manipulating CSS `filter` and `cursor` under the hood.
 
-`disabled-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/disabled-state`](https://www.npmjs.com/package/@reusable-ui/disabled-state) package to drive the `disabledFactorCond` CSS variable, which reflects the progression of the disabled state (from enabled → fully disabled).  
+With **disabled-effect**, you can:
 
-- `disabled-state` tracks whether a component is disabled.  
-- `disabled-effect` consumes that state and applies visual adjustments (opacity, saturation, cursor).  
-- Together, they form a unified system: `disabled-state` supplies the factor, and `disabled-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `disabled-state`.  
-- **Visual effect** lives in `disabled-effect`.  
+- **Signal unavailable controls clearly** by fading and desaturating component surfaces.
+- **Customize the muted look and cursor** by overriding `opacity`, `saturate`, `cursor`, or any filter effect options (or setting them to `null` / `0` / `1` to neutralize).
+- **Integrate seamlessly** with `filter-feature` to form a unified CSS `filter` stack.
 
 ## ✨ Features
-✔ Smooth transition between enabled and disabled states  
-✔ Customizable options for opacity, saturation, and cursor  
-✔ Disabled components continue to block interaction behind them  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
+✔ Ready-to-use disabled effect with sensible defaults (fading, desaturation, and restrictive cursor), while staying extensible for custom effects  
+✔ Full customization and opt-in/opt-out for `cursor`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the factor progresses  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Discrete restrictive cursor toggling that switches cleanly without interpolation  
+✔ Blocks element interactions behind the disabled component (no `pointer-events: none`)  
+✔ Composes cleanly with the unified `filter` stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/disabled-effect** via npm or yarn:
