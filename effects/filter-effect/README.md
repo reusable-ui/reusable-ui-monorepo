@@ -23,7 +23,7 @@ With **filter-effect**, you can:
 ✔ Smoothly interpolates between neutral (`0`) and target (`1`) values as the factor progresses  
 ✔ Adapts brightness automatically across light and dark modes  
 ✔ Supports **reverse intent** (negative values gradually withdraw as the component becomes active)  
-✔ Composes cleanly with the unified filter stack across state-driven effects  
+✔ Composes cleanly with the unified `filter` stack across state-driven effects  
 ✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
 ✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
