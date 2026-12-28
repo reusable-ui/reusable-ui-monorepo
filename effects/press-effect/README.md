@@ -1,39 +1,30 @@
-# @reusable-ui/press-effect 📦  
+# @reusable-ui/press-effect 📦
 
-**press-effect** provides **default visual effects** for how components visually respond when the press state changes.  
-It offers styling authors a **common foundation** for press effects that acknowledge user input,
-making components **visually confirming command** when pressed (clicked).
+**press-effect** styles and animates pressed components to confirm user input.
 
-The effects are designed to feel natural to users:  
-- Components smoothly highlight and emphasize as they move into the pressed state.  
-- Visual cues remain consistent across components, ensuring a predictable and cohesive user experience.  
+It highlights the entire component surface with smooth brightness shifts — rather than abrupt state jumps or inconsistent visual changes.
 
-By using `usingPressEffect()`, you can apply these effects consistently across your components — enhancing emphasis through filters across the entire component surface — with optional customization for color effects.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without press-effect, coordinating brightness transitions with a press factor takes complex `calc()` formulas and repetitive wiring.  
+With press-effect, everything is coordinated out of the box through your `options` while `press-state` supplies `pressFactor` under the hood.
 
-## 🔗 Integration with Press State
+Following that `pressFactor` progression and your `options`, it smoothly interpolates configured effects (default: reducing brightness),
+manipulating CSS `filter` under the hood.
 
-`press-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/press-state`](https://www.npmjs.com/package/@reusable-ui/press-state) package to drive the `pressFactorCond` CSS variable, which reflects the progression of the press state (from released → fully pressed).  
+With **press-effect**, you can:
 
-- `press-state` tracks whether a component is pressed.  
-- `press-effect` consumes that state and applies visual adjustments (opacity, brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: `press-state` supplies the factor, and `press-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `press-state`.  
-- **Visual effect** lives in `press-effect`.  
+- **Confirm pressed controls clearly** with responsive surface feedback when clicked or activated.
+- **Customize the pressed look** by overriding `brightness` or any filter effect options (or setting them to `null` / `0` / `1` to neutralize).
+- **Integrate seamlessly** with `filter-feature` to form a unified CSS `filter` stack.
 
 ## ✨ Features
-✔ Smooth transition between press and release states  
-✔ Customizable options for color effects  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Provides clear press feedback, most visible on surfaces and subtly applied to text for consistent interaction cues  
-✔ Supports **reverse intent**:  
-   - Positive configurations → effect gradually **applies** as the component becomes pressed  
-   - Negative configurations → effect gradually **withdraws** as the component becomes pressed (fully un-applied at full pressed state)  
+✔ Ready-to-use press effect with sensible default (brightness shift), while staying extensible for custom effects  
+✔ Full customization and opt-in/opt-out for `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the press state progresses  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Supports **reverse intent** (negative configurations gradually withdraw as the component becomes pressed)  
+✔ Composes cleanly with the unified `filter` stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/press-effect** via npm or yarn:

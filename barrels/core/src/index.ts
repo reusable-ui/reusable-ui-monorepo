@@ -160,7 +160,7 @@ export * from '@reusable-ui/excited-effect'                     // Styles and an
 export * from '@reusable-ui/disabled-effect'                    // Styles and animates disabled components to show that interaction is unavailable.
 export * from '@reusable-ui/focus-effect'                       // Styles and animates focused components to show which element is currently targeted for interaction.
 export * from '@reusable-ui/hover-effect'                       // Styles and animates hovered components to signal interactivity and distinguish them from static content.
-export * from '@reusable-ui/press-effect'                       // Styles and animates pressed components to give visual confirmation of a user action.
+export * from '@reusable-ui/press-effect'                       // Styles and animates pressed components to confirm user input.
 export * from '@reusable-ui/validity-effect'                    // Styles and animates editable components to show whether user input or selection is valid or invalid.
 export * from '@reusable-ui/drag-effect'                        // Styles and animates dragged components to show that the element is actively being moved or repositioned.
 export * from '@reusable-ui/active-effect'                      // Styles and animates active components to show that the element is currently engaged.
