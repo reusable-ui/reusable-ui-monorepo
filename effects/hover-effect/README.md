@@ -2,7 +2,7 @@
 
 **hover-effect** styles and animates hovered components to signal interactivity and distinguish them from static content.
 
-It highlights the entire component surface with smooth brightness shifts and optional text decoration — rather than abrupt state jumps or inconsistent visual changes.
+It highlights the entire component surface with subtle brightness shifts and optional text decoration — rather than abrupt state jumps or inconsistent visual changes.
 
 Without hover-effect, coordinating brightness transitions alongside text-decoration toggling takes complex `calc()` formulas and repetitive wiring.  
 With hover-effect, everything is coordinated out of the box through your `options` while `hover-state` supplies `hoverFactor` under the hood.
