@@ -1,40 +1,31 @@
-# @reusable-ui/hover-effect 📦  
+# @reusable-ui/hover-effect 📦
 
-**hover-effect** provides **default visual effects** for how components visually respond when the hover state changes.  
-It offers styling authors a **common foundation** for hover effects that signal interactivity,
-making components **visually responsive and clearly distinguishable from static content**.
+**hover-effect** styles and animates hovered components to signal interactivity and distinguish them from static content.
 
-The effects are designed to feel natural to users:  
-- Components smoothly highlight and emphasize as they move into the hovered state.  
-- Text decorations (such as underlines) can be applied to emphasize interactivity.  
-- Visual cues remain consistent across components, ensuring a predictable and cohesive user experience.  
+It highlights the entire component surface with smooth brightness shifts and optional text decoration — rather than abrupt state jumps or inconsistent visual changes.
 
-By using `usingHoverEffect()`, you can apply these effects consistently across your components — enhancing emphasis through filters across the entire component surface — with optional customization for color effects and text decoration.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without hover-effect, coordinating brightness transitions alongside text-decoration toggling takes complex `calc()` formulas and repetitive wiring.  
+With hover-effect, everything is coordinated out of the box through your `options` while `hover-state` supplies `hoverFactor` under the hood.
 
-## 🔗 Integration with Hover State
+Following that `hoverFactor` progression and your `options`, it smoothly interpolates configured effects (default: reducing brightness),
+manipulating CSS `filter` and `text-decoration` (optional) under the hood.
 
-`hover-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/hover-state`](https://www.npmjs.com/package/@reusable-ui/hover-state) package to drive the `hoverFactorCond` CSS variable, which reflects the progression of the hover state (from unhovered → fully hovered).  
+With **hover-effect**, you can:
 
-- `hover-state` tracks whether a component is hovered.  
-- `hover-effect` consumes that state and applies visual adjustments (opacity, brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: `hover-state` supplies the factor, and `hover-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `hover-state`.  
-- **Visual effect** lives in `hover-effect`.  
+- **Signal interactive controls clearly** with responsive surface highlights and optional text cues.
+- **Customize the hover look and decoration** by overriding `brightness`, `textDecoration`, or any filter effect options (or setting them to `null` / `0` / `1` to neutralize).
+- **Integrate seamlessly** with `filter-feature` to form a unified CSS `filter` stack.
 
 ## ✨ Features
-✔ Smooth transition between unhover and hover states  
-✔ Customizable options for color effects and text decorations  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Works across both text and surface elements for cohesive interactivity cues  
-✔ Supports **reverse intent**:  
-   - Positive configurations → effect gradually **applies** as the component becomes hovered  
-   - Negative configurations → effect gradually **withdraws** as the component becomes hovered (fully un-applied at full hovered state)  
+✔ Ready-to-use hover effect with sensible defaults (brightness shift and text-decoration toggling), while staying extensible for custom effects  
+✔ Full customization and opt-in/opt-out for `textDecoration`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the hover state progresses  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Supports **reverse intent** (negative configurations gradually withdraw as the component becomes hovered)  
+✔ Discrete text-decoration toggling that switches cleanly without interpolation  
+✔ Composes cleanly with the unified `filter` stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/hover-effect** via npm or yarn:
