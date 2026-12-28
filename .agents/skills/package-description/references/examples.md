@@ -74,7 +74,7 @@
 - `Styles and animates disabled components to show that interaction is unavailable.`
 - `Styles and animates focused components to show which element is currently targeted for interaction.`
 - `Styles and animates hovered components to signal interactivity and distinguish them from static content.`
-- `Styles and animates pressed components to give visual confirmation of a user action.`
+- `Styles and animates pressed components to confirm user input.`
 - `Styles and animates editable components to show whether user input or selection is valid or invalid.`
 - `Styles and animates dragged components to show that the element is actively being moved or repositioned.`
 - `Styles and animates active components to show that the element is currently engaged.`
