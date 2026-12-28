@@ -19,7 +19,7 @@ With **disabled-effect**, you can:
 ## ✨ Features
 ✔ Ready-to-use disabled effect with sensible defaults (fading, desaturation, and restrictive cursor), while staying extensible for custom effects  
 ✔ Full customization and opt-in/opt-out for `cursor`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
-✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the factor progresses  
+✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the disabled state progresses  
 ✔ Adapts brightness automatically across light and dark modes  
 ✔ Discrete restrictive cursor toggling that switches cleanly without interpolation  
 ✔ Blocks element interactions behind the disabled component (no `pointer-events: none`)  
