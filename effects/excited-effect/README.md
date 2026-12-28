@@ -21,7 +21,7 @@ With **excited-effect**, you can:
 ✔ Full customization and opt-in/opt-out for `scale`, `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
 ✔ Smoothly interpolates filter values between neutral (`0`) and target (`1`) as the factor oscillates  
 ✔ Adapts brightness automatically across light and dark modes  
-✔ Supports **reverse intent** (negative values gradually withdraw as the motion factor peaks)  
+✔ Supports **reverse intent** (negative configurations gradually withdraw as the motion factor peaks)  
 ✔ Composes cleanly with unified `filter` and `transform` stacks across state-driven effects  
 ✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
 ✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
