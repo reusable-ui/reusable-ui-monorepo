@@ -1,36 +1,29 @@
-# @reusable-ui/active-effect 📦  
+# @reusable-ui/active-effect 📦
 
-**active-effect** provides **default visual effects** for how components visually respond when the active (or selected) state changes.  
-It offers styling authors a **common foundation** for active effects that emphasize the current theme colors,
-making components **visually stand out** when active.
+**active-effect** styles and animates active (or selected) components to highlight them.
 
-The effects are designed to feel natural to users:  
-- **Regular variants** darken in light mode or lighten in dark mode, enhancing visual interest.  
-- **Mild and outlined variants** smoothly shift from their lighter appearance into the bolder regular style.  
+It shifts mild and outlined variants toward their regular styling (plus filter effects where needed) — rather than abrupt state jumps or inconsistent visual changes.
 
-By using `usingActiveEffect()`, you can apply these effects consistently across your components — making them appear stronger and more pronounced — with optional customization for brightness, contrast, and saturation.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without active-effect, interpolating between variant colors for each component surface alongside filter effects takes complex `color-mix()` and `calc()` formulas and repetitive wiring.  
+With active-effect, everything is coordinated out of the box through your `options` while `active-state` supplies `activeFactor` under the hood.
 
-## 🔗 Integration with Active State
+Following that `activeFactor` progression, it smoothly transitions `mild` and `outlined` variants toward regular styling, while applying your `options` to the filter effects (default: reducing brightness),
+manipulating both component color surfaces and CSS `filter` under the hood.
 
-`active-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/active-state) package to drive the `activeFactorCond` CSS variable, which reflects the progression of the active state (from inactive → fully active).  
+With **active-effect**, you can:
 
-- `active-state` tracks whether a component is active or selected.  
-- `active-effect` consumes that state and applies visual adjustments (brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: `active-state` supplies the factor, and `active-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `active-state`.  
-- **Visual effect** lives in `active-effect`.  
+- **Highlight active or selected controls** such as toggle buttons, active menus, selectable items, and toggleable components.
+- **Tune the fallback filter effect** by overriding `brightness` or any filter effect options (or setting them to `null` / `0` / `1` to neutralize).
+- **Integrate seamlessly** with `regular`, `mild`, and `outlined` variants alongside `filter-feature` to form a unified CSS `filter` stack.
 
 ## ✨ Features
-✔ Smooth transition between active and inactive states  
-✔ Variant-aware behavior for regular, mild, and outlined styles  
-✔ Customizable options for brightness, contrast, and saturation levels  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
+✔ Variant-aware highlights — smoothly transitions `mild` and `outlined` variants toward `regular` styling across component color surfaces  
+✔ Conditional filter effects — applies on `regular` variants and handles `activeFactor` overshoot (`> 1`) and undershoot (`< 0`) bumps across variants  
+✔ Customizable filter effects — opt-in/opt-out for `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Composes cleanly with the unified `filter` stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/active-effect** via npm or yarn:
