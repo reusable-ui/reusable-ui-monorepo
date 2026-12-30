@@ -137,7 +137,7 @@ import {
  */
 export const usingSortEffect = (_options?: CssSortEffectOptions): CssSortEffect => {
     // States:
-    const { sortStateVars : { sortOffsetX, sortOffsetY, sortFactorCond } } = usingSortState();
+    const { sortStateVars : { sortItemOffsetX, sortItemOffsetY, sortFactorCond } } = usingSortState();
     
     // Variables:
     const { sortTransform } = sortEffectVars;
@@ -149,10 +149,10 @@ export const usingSortEffect = (_options?: CssSortEffectOptions): CssSortEffect 
             ...vars({
                 // Sorting transform:
                 // - Translates each item from its unsorted position → sorted order.
-                // - `sortOffsetX` and `sortOffsetY` are applied per item (via sortStyles).
+                // - `sortItemOffsetX` and `sortItemOffsetY` are applied per item (via sortStyles).
                 // - `sortFactorCond` applies at the container level, interpolating offsets over time.
                 // - Once `sortFactorCond` reaches 0 (fully sorted), `sortTransform` becomes unset.
-                [sortTransform] : `translate(calc(${sortOffsetX} * 1px * ${sortFactorCond}), calc(${sortOffsetY} * 1px * ${sortFactorCond}))`,
+                [sortTransform] : `translate(calc(${sortItemOffsetX} * 1px * ${sortFactorCond}), calc(${sortItemOffsetY} * 1px * ${sortFactorCond}))`,
             }),
         }),
         
