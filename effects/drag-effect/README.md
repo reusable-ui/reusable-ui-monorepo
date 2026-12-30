@@ -2,23 +2,23 @@
 
 **drag-effect** styles and animates draggable components so they continuously follow the pointer while being dragged.
 
-It continuously follows the pointer movement and follows it (plus applying filter effects when configured) — rather than abrupt jumps or manual transform math.
+It moves the element to the pointer position (plus optional filter effects when configured) — rather than abrupt jumps or manual transform math.
 
-Without drag-effect, synchronizing component position to the pointer (alongside the configured filter effects) takes complex `calc()` formulas and repetitive wiring.  
+Without drag-effect, synchronizing component position to the pointer alongside optional filter effects takes complex `calc()` formulas and repetitive wiring.  
 With drag-effect, translation is wired out of the box with your configured `options` while `drag-state` supplies `dragFactor` under the hood.
 
-Following that `dragFactor` progression and your `options`, it smoothly follows toward the pointer position and smoothly applies the configured effects (default: no effect applied),
+Following that `dragFactor` progression, it smoothly moves the component toward the pointer position while applying your configured `options` to the filter effects (default: no effect applied),
 manipulating CSS `transform` and `filter` under the hood.
 
 With **drag-effect**, you can:
 
-- **Follow the pointer naturally** — translating from the original spot to pointer position during dragging, then restoring on release.
+- **Follow the pointer naturally** — translating from the original spot to the pointer position while being dragged, then restoring on release.
 - **Add optional visual cues** via `options` (such as `opacity` for semi-transparency, or `null` / `0` / `1` to neutralize filters).
 - **Integrate seamlessly** with `transform-feature` and `filter-feature` to form unified CSS `transform` and `filter` stacks.
 
 ## ✨ Features
-✔ Follows pointer position during dragging and smoothly leaves/restores the original/settled component position  
-✔ Optional filter effects — applies when configured  
+✔ Follows the pointer while being dragged and smoothly leaves/restores the original or settled position  
+✔ Optional filter effects — applies only when configured  
 ✔ Customizable filter effects — no effect applied by default; opt-in/opt-out for `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
 ✔ Adapts brightness automatically across light and dark modes  
 ✔ Composes cleanly with unified `transform` and `filter` stacks across state-driven effects  
