@@ -162,31 +162,28 @@ export const draggableBoxStyle = () => {
 
 #### 🧠 How CSS Drag Effect Works
 
-The [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-state) package drives the `dragFactorCond` CSS variable, which reflects the progression of the drag state (from dropped → fully dragged).  
+The [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-state) package drives the `dragFactorCond` CSS variable, reflecting how far a component has progressed from dropped to fully dragged, along with `dragOffsetX` and `dragOffsetY` providing a pointer coordinate relative to draggable's original placement.
 
-`drag-effect` consumes this factor and applies transform and filter formulas that follow the cursor movement,
-making components **visually carried and repositioned** while being dragged.
+`drag-effect` consumes those variables to gradually move the draggable component toward the pointer and additionally applies configured filter formulas.
 
-##### **Transform Formula**
+##### 1. **Primary Effect: Pointer-Tracking Translation (`dragTransform`)**
 
-- Gradually translates the component from its original placement toward the cursor position.  
-- At `factor = 0` → original placement (no translation).  
-- At `factor = 1` → fully aligned with the cursor position (and continuously follows it).  
-- Between `0` and `1` → smooth interpolation along the path.  
+- Gradually translates the component from its original placement toward the cursor position.
+- At `factor = 0` → original placement (no translation).
+- At `factor = 1` → fully aligned with the cursor position (and continuously follows it as `dragOffsetX` and `dragOffsetY` update).
+- Between `0` and `1` → smooth interpolation along the path.
 
-##### **Filter Formula (Optional)**
+##### 2. **Secondary Effect: Optional Filter Formula**
 
-- Gradually adjusts **visual filters** toward the configured target values.  
-- At `factor = 0` → neutral values (no adjustment).  
-- At `factor = 1` → configured target values.  
-- Between `0` and `1` → smooth interpolation.  
-- Negative configs reverse the direction (fade out instead of fade in).  
+- Gradually applies filter effects toward the configured targets (default: no effect applied).
+- At `factor = 0` → no adjustment.
+- At `factor = 1` → configured effects.
+- Between `0` and `1` → smooth interpolation.
 
 ##### ✨ Key Idea
 
-- **Drag-state** provides the *progress factor*.  
-- **Drag-effect** applies the *transform* and *filter* formulas based on that factor.  
-- Together, they ensure components smoothly transition from their original placement into the cursor position.  
+- **`drag-state`** supplies the *progress factor* (`dragFactor`) and the `(dragOffsetX, dragOffsetY)` offsets.
+- **`drag-effect`** moves the component toward the pointer, and gradually applies the provided filter effects.
 
 ## 📚 Related Packages
 
