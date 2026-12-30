@@ -191,32 +191,31 @@ export const activatableBoxStyle = () => {
 
 #### 🧠 How CSS Active Effect Works
 
-The [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/active-state) package drives the `activeFactorCond` CSS variable, which reflects the progression of the active state (from inactive → fully active).  
+The [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/active-state) package drives a `activeFactor` CSS variable, reflecting how far a component has progressed from inactive to active.
 
-`active-effect` consumes this factor and applies coordinated formulas that emphasize the current theme colors,
-making components **visually stand out** when active.
+`active-effect` consumes that factor to pick the right emphasis strategy for the component's current variant — prioritizing color interpolation when available, and falling back to CSS `filter` effects where colors alone can't go further.
 
-##### 1. **Filter Formula**
+##### 1. **Primary Effect: Variant-to-Regular Color Interpolation**
 
-- Gradually adjusts **brightness, contrast, and saturation** toward the configured target values.  
-- At `factor = 0` → neutral values (no adjustment).  
-- At `factor = 1` → configured target values.  
-- Between `0` and `1` → smooth interpolation.  
-- Disabled for **mild or outlined variants**.
+- Gradually shifts the **color shades** (background, foreground, decoration, and border color) from lighter variants (**mild** and **outlined**) toward the stronger **regular** variant using `color-mix()`.
+- At `factor = 0` → original variant color.
+- At `factor = 1` → stronger regular color.
+- Between `0` and `1` → smooth interpolation.
+- Skipped on **regular** variants (already at full strength, so no override is needed).
 
-##### 2. **Color Shades Formula**
+##### 2. **Secondary Effect: Filter Formula & Bump Handling**
 
-- Gradually shifts the **color shades** from lighter variants (**mild** and **outlined**) toward the stronger **regular** variant.  
-- At `factor = 0` → original color shades.  
-- At `factor = 1` → regular color shades.  
-- Between `0` and `1` → smooth interpolation.  
-- Disabled if the component is **already in regular variant**.
+- Gradually applies filter effects toward the configured effects (default: reducing brightness or increase one in dark mode).
+- At `factor = 0` → no adjustment.
+- At `factor = 1` → configured effects.
+- Between `0` and `1` → smooth interpolation.
+- **On regular variants (promoted to primary):** Driven directly by `activeFactor`, since color interpolation doesn't apply.
+- **On mild / outlined variants (bump-only):** Neutral (`0`) between `0` and `1`, then kicks in on overshoot (`factor > 1`, over-emphasizing) or undershoot (`factor < 0`, under-emphasizing) where color interpolation alone can't express extra travel.
 
 ##### ✨ Key Idea
 
-- **Active-state** provides the *progress factor*.  
-- **Active-effect** applies *filter and color shade formulas* based on that factor.  
-- Together, they ensure components smoothly highlight themselves when active.  
+- **`active-state`** supplies the *progress factor* (`activeFactor`).
+- **`active-effect`** shifts **mild/outlined** colors toward **regular** first, and uses **`filter`** to carry the transition on **regular** variants or during overshoot/undershoot bumps.
 
 ## 📚 Related Packages
 
