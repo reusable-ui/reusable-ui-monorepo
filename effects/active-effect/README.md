@@ -191,7 +191,7 @@ export const activatableBoxStyle = () => {
 
 #### 🧠 How CSS Active Effect Works
 
-The [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/active-state) package drives a `activeFactor` CSS variable, reflecting how far a component has progressed from inactive to active.
+The [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/active-state) package drives the `activeFactor` CSS variable, reflecting how far a component has progressed from inactive to active.
 
 `active-effect` consumes that factor to pick the right emphasis strategy for the component's current variant — prioritizing color interpolation when available, and falling back to CSS `filter` effects where colors alone can't go further.
 
@@ -205,7 +205,7 @@ The [`@reusable-ui/active-state`](https://www.npmjs.com/package/@reusable-ui/act
 
 ##### 2. **Secondary Effect: Filter Formula & Bump Handling**
 
-- Gradually applies filter effects toward the configured effects (default: reducing brightness or increase one in dark mode).
+- Gradually applies filter effects toward the configured targets (default: reducing brightness in light mode, or increasing it in dark mode).
 - At `factor = 0` → no adjustment.
 - At `factor = 1` → configured effects.
 - Between `0` and `1` → smooth interpolation.
