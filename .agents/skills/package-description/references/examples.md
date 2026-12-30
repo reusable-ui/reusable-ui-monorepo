@@ -76,7 +76,7 @@
 - `Styles and animates hovered components to signal interactivity and distinguish them from static content.`
 - `Styles and animates pressed components to confirm user input.`
 - `Styles and animates editable components to show whether user input or selection is valid or invalid.`
-- `Styles and animates dragged components to show that the element is actively being moved or repositioned.`
+- `Styles and animates draggable components so they continuously follow the pointer while being dragged.`
 - `Styles and animates active components to show that the element is currently engaged.`
 - `Styles and animates expanded/collapsed components to save space cleanly.`
 - `Styles and animates view transitions to support clear in-component navigation.`
