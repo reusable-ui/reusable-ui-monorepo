@@ -162,9 +162,9 @@ export const draggableBoxStyle = () => {
 
 #### 🧠 How CSS Drag Effect Works
 
-The [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-state) package drives the `dragFactorCond` CSS variable, reflecting how far a component has progressed from dropped to fully dragged, along with `dragOffsetX` and `dragOffsetY` providing a pointer coordinate relative to draggable's original placement.
+The [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-state) package drives the `dragFactor` CSS variable, reflecting how far a component has progressed from dropped to fully dragged, along with `dragOffsetX` and `dragOffsetY` providing unitless pixel offsets relative to the component's original placement.
 
-`drag-effect` consumes those variables to gradually move the draggable component toward the pointer and additionally applies configured filter formulas.
+`drag-effect` consumes those variables to gradually move the draggable component toward the pointer while optionally applying configured filter formulas.
 
 ##### 1. **Primary Effect: Pointer-Tracking Translation (`dragTransform`)**
 
@@ -183,7 +183,7 @@ The [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-
 ##### ✨ Key Idea
 
 - **`drag-state`** supplies the *progress factor* (`dragFactor`) and the `(dragOffsetX, dragOffsetY)` offsets.
-- **`drag-effect`** moves the component toward the pointer, and gradually applies the provided filter effects.
+- **`drag-effect`** moves the component toward the pointer and optionally applies any configured filter effects.
 
 ## 📚 Related Packages
 
