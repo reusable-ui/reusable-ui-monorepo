@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/drag-effect",
   "version": "7.0.0",
-  "description": "Provides default visual effects for components when their drag state changes. Follows the cursor movement to make components visually carried and repositioned while being dragged.",
+  "description": "Styles and animates draggable components so they continuously follow the pointer while being dragged.",
   "keywords": [
     "drag",
     "drop",

@@ -162,7 +162,7 @@ export * from '@reusable-ui/focus-effect'                       // Styles and an
 export * from '@reusable-ui/hover-effect'                       // Styles and animates hovered components to signal interactivity and distinguish them from static content.
 export * from '@reusable-ui/press-effect'                       // Styles and animates pressed components to confirm user input.
 export * from '@reusable-ui/validity-effect'                    // Styles and animates editable components to show whether user input or selection is valid or invalid.
-export * from '@reusable-ui/drag-effect'                        // Styles and animates dragged components to show that the element is actively being moved or repositioned.
+export * from '@reusable-ui/drag-effect'                        // Styles and animates draggable components so they continuously follow the pointer while being dragged.
 export * from '@reusable-ui/active-effect'                      // Styles and animates active (or selected) components to highlight them.
 export * from '@reusable-ui/collapse-effect'                    // Styles and animates expanded/collapsed components to save space cleanly.
 export * from '@reusable-ui/view-effect'                        // Styles and animates view transitions to support clear in-component navigation.

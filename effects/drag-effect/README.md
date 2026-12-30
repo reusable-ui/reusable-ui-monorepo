@@ -1,40 +1,29 @@
-# @reusable-ui/drag-effect 📦  
+# @reusable-ui/drag-effect 📦
 
-**drag-effect** provides **default visual effects** for how components visually respond when the drag state changes.  
-It offers styling authors a **common foundation** for drag effects that follow the cursor movement,
-making components **visually carried and repositioned** while being dragged.
+**drag-effect** styles and animates draggable components so they continuously follow the pointer while being dragged.
 
-The effects are designed to feel natural to users:  
-- Components smoothly transition from their original placement into the current cursor position and continuously follow it during dragging.  
-- Additional visual cues such as filter or color effects (e.g. semi‑transparency, brightness adjustments) may apply, reinforcing the sense of motion and maintaining consistent feedback across components.  
+It continuously follows the pointer movement and follows it (plus applying filter effects when configured) — rather than abrupt jumps or manual transform math.
 
-By using `usingDragEffect()`, you can apply these effects consistently across your components — with optional customization for filter and color effects.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without drag-effect, synchronizing component position to the pointer (alongside the configured filter effects) takes complex `calc()` formulas and repetitive wiring.  
+With drag-effect, translation is wired out of the box with your configured `options` while `drag-state` supplies `dragFactor` under the hood.
 
-## 🔗 Integration with Drag State
+Following that `dragFactor` progression and your `options`, it smoothly follows toward the pointer position and smoothly applies the configured effects (default: no effect applied),
+manipulating CSS `transform` and `filter` under the hood.
 
-`drag-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/drag-state`](https://www.npmjs.com/package/@reusable-ui/drag-state) package to drive the `dragFactorCond` CSS variable, which reflects the progression of the drag state (from dropped → fully dragged).  
+With **drag-effect**, you can:
 
-- `drag-state` tracks whether a component is dragged.  
-- `drag-effect` consumes that state and applies visual adjustments (transform, opacity, brightness, contrast, saturation, etc.).  
-- Together, they form a unified system: `drag-state` supplies the factor, and `drag-effect` renders the visual effect.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `drag-state`.  
-- **Visual effect** lives in `drag-effect`.  
+- **Follow the pointer naturally** — translating from the original spot to pointer position during dragging, then restoring on release.
+- **Add optional visual cues** via `options` (such as `opacity` for semi-transparency, or `null` / `0` / `1` to neutralize filters).
+- **Integrate seamlessly** with `transform-feature` and `filter-feature` to form unified CSS `transform` and `filter` stacks.
 
 ## ✨ Features
-✔ Smooth transition between drag and drop states  
-✔ Customizable options for filter and color effects  
-✔ Adaptive brightness that automatically adjusts for light and dark mode  
-✔ Unified transform stack that composes seamlessly with other state-driven effects  
-✔ Unified filter stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Provides clear drag feedback, reinforcing the sense of dragging motion  
-✔ Supports **reverse intent**:  
-   - Positive configurations → effect gradually **applies** as the component becomes dragged  
-   - Negative configurations → effect gradually **withdraws** as the component becomes dragged (fully un-applied at full dragged state)  
+✔ Follows pointer position during dragging and smoothly leaves/restores the original/settled component position  
+✔ Optional filter effects — applies when configured  
+✔ Customizable filter effects — no effect applied by default; opt-in/opt-out for `opacity`, `invert`, `sepia`, `brightness`, `contrast`, `saturate`, `hueRotate`, `blur`, and `dropShadow`  
+✔ Adapts brightness automatically across light and dark modes  
+✔ Composes cleanly with unified `transform` and `filter` stacks across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/drag-effect** via npm or yarn:
