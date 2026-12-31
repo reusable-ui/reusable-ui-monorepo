@@ -1,34 +1,27 @@
-# @reusable-ui/sort-effect 📦  
+# @reusable-ui/sort-effect 📦
 
-**sort-effect** provides **default visual effects** for how sortable components visually respond whenever a sorting action occurs.  
-It offers styling authors a **common foundation** for sorting effects that animate items from their previous positions into their new sorted order,
-making components **visually rearranged** during sorting.
+**sort-effect** styles and animates sortable items to confirm that the items have been rearranged.
 
-The effects are designed to feel natural to users:  
-- Component items smoothly transition from their original unsorted positions into their new sorted order as they are being sorted.  
+In the DOM, sorting happens instantly and can easily go unnoticed by the human eye — items simply snap into place.
+`sort-effect` slows that movement down visually, letting each item glide smoothly from its previous position into its new spot so the rearrangement process is noticeable.
 
-By using `usingSortEffect()`, you can apply these effects consistently across your components — with optional customization for sorting effects.  
-Authors who need more control can override or extend the defaults, but for most everyday cases this package provides a clean, reliable foundation.
+Without sort-effect, manually animating each item into place takes complex position computations, flip offset tracking, and repetitive wiring.  
+With sort-effect, that visual illusion is wired out of the box using `sortFactor`, `sortItemOffsetX`, and `sortItemOffsetY` supplied by `sort-state` under the hood.
 
-## 🔗 Integration with Sort State
+Following that `sortFactor` progression alongside the computed offsets for each item, it gradually moves each item from its unsorted position into its new sorted place (see *How CSS Sort Effect Works* for details),
+manipulating CSS `transform` for each item under the hood.
 
-`sort-effect` cannot operate in isolation.  
-It relies on the [`@reusable-ui/sort-state`](https://www.npmjs.com/package/@reusable-ui/sort-state) package to drive the `sortFactorCond` CSS variable, which reflects the sorting transition progress (from unsorted → fully sorted).  
+With **sort-effect**, you can:
 
-- `sort-state` tracks whether a component is currently being sorted.  
-- `sort-effect` consumes that state and applies visual transformation (translate) to animate items into place.  
-- Together, they form a unified system: `sort-state` supplies the factor, and `sort-effect` renders the visual motion.  
-
-This separation keeps responsibilities clear:
-- **State logic** lives in `sort-state`.  
-- **Visual effect** lives in `sort-effect`.  
+- **Confirm items reordering visually** — turning instant reorder DOM mutations into smooth, noticeable motion as items glide into their new order.
+- **Integrate seamlessly** with `transform-feature` on each sortable item to form a unified CSS `transform` stack.
 
 ## ✨ Features
-✔ Smooth transition between unsorted and sorted states  
-✔ Customizable options for sorting effects  
-✔ Unified transform stack that composes seamlessly with other state-driven effects  
-✔ Ready-to-use defaults for common scenarios, while remaining extensible for custom styling  
-✔ Provides clear sorting feedback, reinforcing the sense of rearranging motion  
+✔ Ready-to-use sort effect that clearly move each item into new sorted place
+✔ Smoothly move items from their unsorted illusions into the correct placements as the sort state progresses  
+✔ Composes cleanly with the unified `transform` stack across state-driven effects  
+✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
+✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
 
 ## 📦 Installation
 Install **@reusable-ui/sort-effect** via npm or yarn:

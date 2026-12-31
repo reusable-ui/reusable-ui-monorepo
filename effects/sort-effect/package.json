@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/sort-effect",
   "version": "7.0.0",
-  "description": "Provides default visual effects for sortable components whenever a sorting action occurs. Animates items into their new sorted order to make components visually rearranged during sorting.",
+  "description": "Styles and animates sortable items to confirm that the items have been rearranged.",
   "keywords": [
     "sorting",
     "sort",

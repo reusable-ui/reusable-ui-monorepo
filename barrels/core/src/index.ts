@@ -155,7 +155,7 @@ export * from '@reusable-ui/filter-effect'                      // Applies confi
 
 // Effect implementations:
 // - Ready-to-use to be implemented in components.
-export * from '@reusable-ui/sort-effect'                        // Styles and animates item reordering smoothly to give users clear visual confirmation of sorting.
+export * from '@reusable-ui/sort-effect'                        // Styles and animates sortable items to confirm that the items have been rearranged.
 export * from '@reusable-ui/excited-effect'                     // Styles and animates components to draw user attention with lively visual emphasis.
 export * from '@reusable-ui/disabled-effect'                    // Styles and animates disabled components to show that interaction is unavailable.
 export * from '@reusable-ui/focus-effect'                       // Styles and animates focused components to show which element is currently targeted for interaction.
