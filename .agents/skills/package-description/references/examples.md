@@ -69,7 +69,7 @@
 - `Applies configured CSS filter values proportionally to the given state factor for smooth filter transitions.`
 
 ### Implementations
-- `Styles and animates item reordering smoothly to give users clear visual confirmation of sorting.`
+- `Styles and animates sortable items to confirm that the items have been rearranged.`
 - `Styles and animates components to draw user attention with lively visual emphasis.`
 - `Styles and animates disabled components to show that interaction is unavailable.`
 - `Styles and animates focused components to show which element is currently targeted for interaction.`
