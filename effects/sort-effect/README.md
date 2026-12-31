@@ -13,12 +13,12 @@ manipulating CSS `transform` for each item under the hood.
 
 With **sort-effect**, you can:
 
-- **Confirm items reordering visually** — turning instant reorder DOM mutations into smooth, noticeable motion as items glide into their new order.
+- **Confirm reordering visually** — turning instant DOM reorder mutations into smooth, noticeable motion as items glide into their new order.
 - **Integrate seamlessly** with `transform-feature` on each sortable item to form a unified CSS `transform` stack.
 
 ## ✨ Features
-✔ Ready-to-use sort effect that clearly move each item into new sorted place
-✔ Smoothly move items from their unsorted illusions into the correct placements as the sort state progresses  
+✔ Ready-to-use sort effect that clearly moves each item into its new sorted place  
+✔ Smoothly moves items from their temporary unsorted offsets into their new placements as sort state progresses  
 ✔ Composes cleanly with the unified `transform` stack across state-driven effects  
 ✔ CSS-first reactivity — browser's CSS engine handles interpolation with zero JS runtime overhead  
 ✔ Powered by `@cssfn/core` — supports AOT for fast page loads and JIT for dynamic styling  
