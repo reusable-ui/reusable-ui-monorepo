@@ -8,7 +8,7 @@ In the DOM, sorting happens instantly and can easily go unnoticed by the human e
 Without sort-effect, manually animating each item into place takes complex position computations, flip offset tracking, and repetitive wiring.  
 With sort-effect, that visual illusion is wired out of the box using `sortFactor`, `sortItemOffsetX`, and `sortItemOffsetY` supplied by `sort-state` under the hood.
 
-Following that `sortFactor` progression alongside the computed offsets for each item, it gradually moves each item from its unsorted position into its new sorted place (see *How CSS Sort Effect Works* for details),
+Following that `sortFactor` progression alongside the computed offsets for each item, it gradually moves each item from its unsorted position into its new sorted place (see [How CSS Sort Effect Works](#-how-css-sort-effect-works) for details),
 manipulating CSS `transform` for each item under the hood.
 
 With **sort-effect**, you can:
