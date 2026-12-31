@@ -150,26 +150,22 @@ export const sortableListStyle = () => {
 In the DOM, sorting actually happens **instantly** — items are already placed in their new sorted positions before the browser paints.
 Without motion feedback, that reorder would look like an abrupt snap.
 
-The [`@reusable-ui/sort-state`](https://www.npmjs.com/package/@reusable-ui/sort-state) package drives the `sortFactor` CSS variable, which reflects the progression of the unsorted illusion state (from fully mocked → fully neutralized), alongside per-item pixel offsets (`sortItemOffsetX` and `sortItemOffsetY`) that record each item's previous unsorted position.  
+The [`@reusable-ui/sort-state`](https://www.npmjs.com/package/@reusable-ui/sort-state) package drives the `sortFactor` CSS variable, which reflects the progression of the unsorted illusion (from fully applied → fully neutralized), alongside per-item pixel offsets (`sortItemOffsetX` and `sortItemOffsetY`) that record each item's previous unsorted position.
 
-`sort-effect` consumes those variables and temporarily offsetting each item back to where it came from, then smoothly relaxing that offset to zero so it appears to glide into its new spot,
-creating a **slow-mo FLIP illusion**.
+`sort-effect` consumes those variables to temporarily offset each item back to where it came from, then smoothly relaxes that offset to zero so it appears to glide into its new spot — creating a **slow-mo FLIP illusion**.
 
-##### **Temporarily Transform Effect**
+##### **Temporary Transform Effect**
 
-After a sorting action occurs, actually the items are already placed in their new sorted positions.
-Before the browser paints, the effect temporarily translates them back to their unsorted positions, creating an unsorted illusion.
-Then, those offsets are gradually reduced to zero, so the items glide smoothly into their new places.
+Before the browser paints, each item is translated back to its previous unsorted position; as `sortFactor` drops to zero, that offset fades away and the item settles into its actual sorted layout:
 
-- Gradually translates each item from its original placement toward the unsorted position.
-- At `factor = 1` → full unsorted illusion (items are temporarily shifted back to their unsorted positions before paint).
+- At `factor = 1` → full unsorted illusion (items are temporarily shifted back to their previous positions before paint).
 - At `factor = 0` → settled sorted baseline (no offset; items sit in their actual sorted layout).
 - Between `1` and `0` → smooth interpolation as the illusion fades and items land in place.
 
 ##### ✨ Key Idea
 
 - **`sort-state`** provides the *progress factor* (`sortFactor`) and *unsorted offsets* (`sortItemOffsetX`, `sortItemOffsetY`).
-- **`sort-effect`** temporarily moves each items back to its unsorted position and then gradually fades the effect until sit to their actual placement.
+- **`sort-effect`** temporarily moves each item back to its unsorted position, then gradually fades that offset until it rests at its actual placement.
 
 ## 📚 Related Packages
 
