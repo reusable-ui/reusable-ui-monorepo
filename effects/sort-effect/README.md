@@ -149,9 +149,6 @@ export const sortableListStyle = () => {
 
 #### 🧠 How CSS Sort Effect Works
 
-In the DOM, sorting happens instantly and can easily go unnoticed by the human eye — items simply snap into place.
-We need a way to animate each item so it glides smoothly from its previous position into its new spot, making the rearrangement noticeable.
-
 The [`@reusable-ui/sort-state`](https://www.npmjs.com/package/@reusable-ui/sort-state) package drives the `sortFactor` CSS variable, which reflects the progression of the unsorted illusion (from fully applied → fully neutralized), alongside per-item pixel offsets (`sortItemOffsetX` and `sortItemOffsetY`) that record each item's previous unsorted position.
 
 `sort-effect` consumes those variables to temporarily offset each item back to where it came from, then smoothly relaxes that offset to zero so it appears to glide into its new spot — creating a **slow-mo FLIP illusion**.
