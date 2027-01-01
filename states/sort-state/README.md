@@ -5,7 +5,7 @@
 In the DOM, sorting happens instantly and can easily go unnoticed by the human eye — items simply snap into place.
 We need a way to animate each item so it glides smoothly from its previous position into its new spot, making the rearrangement noticeable.
 
-It measures each item's movement during the sort action and exposes transient CSS variables (`--sortItemOffsetX`, `--sortItemOffsetY`, and `--sortFactor`) to enable sorting animations.
+`sort-state` measures each item's movement during the sort action and exposes transient CSS variables (`--sortItemOffsetX`, `--sortItemOffsetY`, and `--sortFactor`) to enable sorting animations.
 It does not implement visual animation itself — styling authors and downstream features consume these variables to animate items from their previous positions into their new sorted order.
 
 With **sort-state**, you can:
