@@ -177,8 +177,6 @@ As `--sortFactor` gradually settles back to zero, those offsets fade away so the
 
 The result is a clear visual transition from *unsorted* → *sorted*, confirming that the items have been rearranged instead of snapping abruptly with no feedback.
 
----
-
 ## 🎨 CSS Selectors & Conditional Rule Helpers
 
 ```ts
