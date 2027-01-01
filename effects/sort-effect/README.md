@@ -3,6 +3,8 @@
 **sort-effect** styles and animates sortable items to confirm that the items have been rearranged.
 
 In the DOM, sorting happens instantly and can easily go unnoticed by the human eye — items simply snap into place.
+We need a way to animate each item so it glides smoothly from its previous position into its new spot, making the rearrangement noticeable.
+
 `sort-effect` slows that movement down visually, letting each item glide smoothly from its previous position into its new spot so the rearrangement process is noticeable.
 
 Without sort-effect, manually animating each item into place takes complex position computations, flip offset tracking, and repetitive wiring.  
