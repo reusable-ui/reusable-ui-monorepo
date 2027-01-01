@@ -165,14 +165,13 @@ export const SortableList: FC<SortableListProps> = (props) => {
 
 #### 🧠 How Sort State Works
 
-When you trigger a sort action, the system quickly takes a **before and after snapshot** of where each item sits on the screen.  
-From these snapshots, it calculates how far each item needs to move to reach its new position.  
+When you trigger a sort action, `sort-state` quickly takes a **before and after snapshot** of where each item sits on the screen.  
+From these snapshots, it calculates how far each item moved and exposes those pixel offsets (`--sortItemOffsetX`, `--sortItemOffsetY`) alongside a progress factor (`--sortFactor`).
 
-Instead of instantly jumping into the new order, the items first appear to stay in their old spots.  
-This is done by quickly applying translation offsets right before the browser paints the new sorted positions.  
-Then, those offsets are gradually reduced back to zero, so the items smoothly glide into their new places.  
+Before the browser paints the new sorted order, styling authors or downstream effects use those offsets to temporarily place items back in their old spots — creating a brief unsorted illusion.
+As `--sortFactor` gradually settles back to zero, those offsets fade away so the items glide smoothly into their new places.
 
-The result is a clear visual transition from *unsorted* → *sorted*, helping users see what changed instead of the list suddenly rearranging with no feedback.
+The result is a clear visual transition from *unsorted* → *sorted*, confirming that the items have been rearranged instead of snapping abruptly with no feedback.
 
 ---
 
