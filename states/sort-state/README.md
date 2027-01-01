@@ -1,13 +1,11 @@
 # @reusable-ui/sort-state 📦
 
-**sort-state** allows component items to reorder smoothly to give users clear visual confirmation of sorting.
+**sort-state** allows sortable items to reorder smoothly to confirm that the items have been rearranged.
 
-It makes sorting transitions feel visible and intuitive by animating items from their original unsorted positions into their new sorted order, rather than reordering them abruptly with no feedback.
+In the DOM, sorting happens instantly and can easily go unnoticed by the human eye — items simply snap into place.
+We need a way to animate each item so it glides smoothly from its previous position into its new spot, making the rearrangement noticeable.
 
-Without sort-state, updating items directly (e.g., `setItems(items.toSorted(...))`) reorders items immediately without showing *how* items moved.  
-With sort-state, item positions are snapshotted before and after the sort, and each item smoothly animates into place — clearly conveying what changed.
-
-It tracks sorting state and exposes CSS variables (`--sortItemOffsetX`, `--sortItemOffsetY`, `--sortFactor`) to drive item offset transitions.
+It measures each item's movement during the sort action and exposes transient CSS variables (`--sortItemOffsetX`, `--sortItemOffsetY`, and `--sortFactor`) to enable sorting animations.
 It does not implement visual animation itself — styling authors and downstream features consume these variables to animate items from their previous positions into their new sorted order.
 
 With **sort-state**, you can:
@@ -16,10 +14,10 @@ With **sort-state**, you can:
 - **Follow a declarative sorting workflow** using staged data, commit, and clear callbacks.
 
 ## ✨ Features
-✔ Animates item reordering smoothly whenever a sorting activity occurs  
+✔ Measures item positions before and after sorting to compute per-item offsets  
 ✔ Declarative workflow via staged sort data → commit callback → clear staged data  
 ✔ Queues consecutive sorting actions so rapid updates stay smooth and predictable  
-✔ Exposes per-item offset and sorting progress CSS variables for straightforward sorting animations  
+✔ Exposes per-item offset and sorting progress CSS variables for downstream effects  
 ✔ CSS selectors and conditional rule helpers for sort-aware styling  
 
 ## 📦 Installation

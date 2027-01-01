@@ -1,7 +1,7 @@
 {
   "name": "@reusable-ui/sort-state",
   "version": "7.0.0",
-  "description": "Allows component items to reorder smoothly to give users clear visual confirmation of sorting.",
+  "description": "Allows sortable items to reorder smoothly to confirm that the items have been rearranged.",
   "keywords": [
     "sort-state",
     "sortable-list",

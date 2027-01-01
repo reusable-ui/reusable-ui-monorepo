@@ -128,7 +128,7 @@ export * from '@reusable-ui/interaction-state'                  // Tracks compon
 // - Ready-to-use to be implemented in components.
 // - Requires to be installed as peer dependencies as these states act as single source of truth and may contain React Context for inheritance mechanism.
 // - Helping users understand what's happening on the component (user-aided state).
-/*peer*/ export * from '@reusable-ui/sort-state'                // Allows component items to reorder smoothly to give users clear visual confirmation of sorting.
+/*peer*/ export * from '@reusable-ui/sort-state'                // Allows sortable items to reorder smoothly to confirm that the items have been rearranged.
 /*peer*/ export * from '@reusable-ui/excited-state'             // Allows components to enter an excited state to draw user attention.
 /*peer*/ export * from '@reusable-ui/disabled-state'            // Allows components to become disabled to signal that interaction is unavailable.
 /*peer*/ export * from '@reusable-ui/read-only-state'           // Allows components to enter read-only mode to signal that content cannot be edited.
