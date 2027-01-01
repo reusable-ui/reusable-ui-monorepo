@@ -171,6 +171,10 @@ From these snapshots, it calculates how far each item moved and exposes those pi
 Before the browser paints the new sorted order, styling authors or downstream effects use those offsets to temporarily place items back in their old spots — creating a brief unsorted illusion.
 As `--sortFactor` gradually settles back to zero, those offsets fade away so the items glide smoothly into their new places.
 
+- At `factor = 1` → full unsorted illusion (items are temporarily shifted back to their previous positions before paint).
+- At `factor = 0` → settled sorted baseline (no offset; items sit in their actual sorted layout).
+- Between `1` and `0` → smooth interpolation as the illusion fades and items land in place.
+
 The result is a clear visual transition from *unsorted* → *sorted*, confirming that the items have been rearranged instead of snapping abruptly with no feedback.
 
 ---
