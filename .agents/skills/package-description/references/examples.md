@@ -51,7 +51,7 @@
 - `Tracks component state driven by direct user intent, animating intermediate transitions as brief visual feedback for what changed.`
 
 ### Concrete States
-- `Allows component items to reorder smoothly to give users clear visual confirmation of sorting.`
+- `Allows sortable items to reorder smoothly to confirm that the items have been rearranged.`
 - `Allows components to enter an excited state to draw user attention.`
 - `Allows components to become disabled to signal that interaction is unavailable.`
 - `Allows components to enter read-only mode to signal that content cannot be edited.`
